@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>阿吉的 AI 時間膠囊</title><style>
+body{margin:0;font-family:"Microsoft JhengHei",sans-serif;background:#0f1226;color:#eef}header{padding:48px 20px;text-align:center;background:radial-gradient(circle at 50% 0,#3b2d8f,#0f1226 70%)}h1{font-size:2.2rem}.sub{opacity:.85}.wrap{max-width:860px;margin:auto;padding:20px}.era{border-left:4px solid #8b7cff;margin:28px 0;padding:16px 20px;background:#1a1e3d;border-radius:0 16px 16px 0}.year{font-size:1.6rem;font-weight:900;color:#c9bfff}.quote{margin-top:10px;padding:12px;background:#262b55;border-radius:12px}.quote b{color:#ffd166}textarea{width:100%;min-height:90px;border-radius:12px;padding:12px;font-size:1rem}button{background:#ffd166;border:0;padding:12px 22px;border-radius:999px;font-weight:900;cursor:pointer}.note{opacity:.7;font-size:.9rem}
+</style></head><body><header><h1>⏳ 阿吉的 AI 時間膠囊</h1><p class="sub">1956 → 2026，每個年代一句阿吉說。最後一格，留給你。</p></header><div class="wrap" id="wrap"></div>
+<script>
+const eras=[
+[1956,"AI 這個詞誕生，達特茅斯會議","新興科技 – 每天在發生(別怕)"],
+[1974,"AI 寒冬，承諾跑太快","只有時間不能壓縮"],
+[1997,"深藍打敗西洋棋王","電腦可否超越”聽命行事”的侷限，自行學會：如何完成被交付的任務？"],
+[2012,"深度學習爆發，AlexNet","我在學習深度學習等這個領域，一開始真的非常痛苦，好比說你要拼個一千片拼圖"],
+[2016,"AlphaGo 贏李世乭","圍棋輸了，那來單挑星海爭霸!"],
+[2017,"Transformer 出現","大型語言模型最初的目的是翻譯，本質上是文字接龍"],
+[2022,"ChatGPT 走進每個人的口袋","有了Google之後，大家比的是誰會找資料，有了 ChatGPT 之後，比的是誰會問問題"],
+[2024,"AI 開始操作電腦、看懂世界","不用擔心AI取代你，要擔心會用AI的人取代你"],
+[2026,"Physical AI，機器人走進生活","AI 負責協助，教師負責判斷。"]];
+const w=document.getElementById('wrap');
+eras.forEach(([y,t,q])=>{w.innerHTML+=`<section class="era"><div class="year">${y}</div><h2>${t}</h2><div class="quote"><b>阿吉說：</b>${q}</div></section>`});
+w.innerHTML+=`<section class="era"><div class="year">2027</div><h2>這一格留白，給你寫</h2><p>你預測 2027 年 AI 會做到什麼？寫下來，封進膠囊。</p><textarea id="pred" placeholder="我預測 2027 年…"></textarea><p><button onclick="save()">封進時間膠囊 🔒</button></p><p class="note" id="msg">只存在你這台裝置的瀏覽器，不上傳。</p></section>`;
+const old=localStorage.getItem('capsule2027');if(old){document.getElementById('pred').value=old;document.getElementById('msg').textContent='膠囊裡已有你的預測，可修改後重新封存。'}
+function save(){localStorage.setItem('capsule2027',document.getElementById('pred').value);document.getElementById('msg').textContent='封好了 🔒 明年回來看你猜中沒。'}
+</script></body></html>
