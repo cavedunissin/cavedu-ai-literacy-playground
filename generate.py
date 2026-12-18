@@ -38,6 +38,8 @@ border-radius:20px;padding:2.2rem 2rem 1.8rem;margin:.4rem 0 1.2rem}
 .hero .stats{display:flex;flex-wrap:wrap;gap:1rem 2.6rem;margin-top:1.3rem}
 .hero .stat .num{font-size:3.2rem;font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
 .hero .stat .lbl{font-size:.95rem;color:#ddd6fe;margin-top:.25rem}
+.cta{display:inline-block;background:#fbbf24;color:#2e1065;font-weight:800;text-decoration:none;border-radius:999px;padding:.55rem 1.3rem;margin:.7rem .5rem 0 0}
+.cta.ghost{background:transparent;color:#f5f0ff;border:2px solid #c4b5fd}
 .papers-entry{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;text-decoration:none;
 background:#2e1065;color:#f5f0ff;border-radius:16px;padding:1.4rem 1.6rem;margin:0 0 1.4rem}
 .papers-entry:hover{background:#3b1478}
@@ -2568,10 +2570,10 @@ paper(era=4, slug="why-nano-banana", year=2025, nick="為什麼 Google Nano Bana
 SISTER_LINKS = """
 <div class="topbar"><nav>
 <span class="brand">CAVEDU Playground</span>
-<a href="__HOME__">AI Literacy（本站）</a>
+<a href="__HOME__" aria-current="page">AI Literacy</a>
 <a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
 <a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
-<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a>
 </nav></div>
 """
 
@@ -2590,17 +2592,19 @@ __TOPBAR__
 <section class="hero">
 <p class="kicker">CAVEDU PLAYGROUND</p>
 <h1>AI Literacy<br>看懂 AI、查證 AI、安全地用 AI</h1>
-<p>國中以上學生、教師、一般成人都能玩。每個 lab 動手調參數、即時看數字，打破一個常見誤解。</p>
+<p>每個 lab 動手調參數、即時看數字，打破一個常見誤解。</p>
+<p><span class="timechip">學生：3 分鐘玩一個</span> <span class="timechip">教師：每 lab 有課堂提問</span> <span class="timechip">成人：從 ChatGPT 的問題開始</span></p>
+<p><a class="cta" href="#grid">先玩一個 lab ↓</a> <a class="cta ghost" href="papers.html">看 AI 脈絡 →</a></p>
 <div class="stats">
-<div class="stat"><div class="num" id="totalCount">…</div><div class="lbl">個互動 lab，全部可玩</div></div>
-<div class="stat"><div class="num">__PAPER_COUNT__</div><div class="lbl">個 AI 脈絡節點（另外計算）</div></div>
+<div class="stat"><div class="num" id="totalCount">__LAB_COUNT__</div><div class="lbl">個互動 lab</div></div>
+<div class="stat"><div class="num">__PAPER_COUNT__</div><div class="lbl">個 AI 脈絡節點</div></div>
 <div class="stat"><div class="num">0</div><div class="lbl">帳號與 API Key，不需要</div></div>
 </div>
 </section>
 <a class="papers-entry" href="papers.html">
 <span class="big">__PAPER_COUNT__</span>
 <span><h2>AI 脈絡：大家最想問的問題</h2>
-<p>為什麼 ChatGPT 這麼厲害？Nano Banana 改圖為什麼強？什麼時候開始談 AI 代理？先回答問題，論文只是路標。</p></span>
+<p>為什麼 ChatGPT 這麼厲害？Nano Banana 改圖為什麼強？什麼時候開始談 AI 代理？先回答問題，再告訴你背後關鍵一步。</p></span>
 <span class="go">看時間軸 →</span>
 </a>
 <div class="toolbar">
@@ -2610,7 +2614,7 @@ __TOPBAR__
 <p class="showing" id="showing"></p>
 <div class="grid" id="grid"></div>
 <footer class="site">
-<p>CAVEDU Education｜四站互連：<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a>、<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a>、<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker Playground（姊妹站）</a>。本站 lab 數由清單資料自動計算，清單裡每一格都可玩；脈絡節點另外計算，不灌水。</p>
+<p>CAVEDU Education｜四站互連：<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a>、<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a>、<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker Playground</a>。</p>
 </footer>
 </main>
 <script>
@@ -2730,6 +2734,7 @@ def render_index():
     cats_json = json.dumps(CATS, ensure_ascii=False)
     return (INDEX_TEMPLATE
             .replace("__TOPBAR__", SISTER_LINKS.replace("__HOME__", "index.html"))
+            .replace("__LAB_COUNT__", str(len(LABS)))
             .replace("__PAPER_COUNT__", str(len(PAPERS)))
             .replace("__CATS_JSON__", cats_json)
             .replace("__LABS_JSON__", labs_json))
@@ -2758,7 +2763,7 @@ PAPERS_INDEX_TEMPLATE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 脈絡：大家最想問的問題｜CAVEDU AI Literacy Playground</title>
-<meta name="description" content="為什麼 ChatGPT 這麼厲害、Nano Banana 改圖為什麼強、什麼時候開始談 AI 代理？用大眾問題串起 AI 脈絡，論文只是路標。">
+<meta name="description" content="為什麼 ChatGPT 這麼厲害、Nano Banana 改圖為什麼強、什麼時候開始談 AI 代理？用大眾問題串起 AI 脈絡，先回答問題，再講背後關鍵一步。">
 <link rel="stylesheet" href="assets/lab.css">
 </head>
 <body>
@@ -2768,7 +2773,7 @@ PAPERS_INDEX_TEMPLATE = """<!DOCTYPE html>
 <section class="hero">
 <p class="kicker">AI TIMELINE</p>
 <h1>AI 脈絡：先回答<br>大家最想問的問題</h1>
-<p>這不是一起讀論文。每個節點先是一個問題，背後的論文只是路標，放在頁尾小字。</p>
+<p>每個節點先是一個大家會問的問題，再講背後關鍵一步；出處放在頁尾小字。</p>
 <div class="stats">
 <div class="stat"><div class="num">%d</div><div class="lbl">個脈絡節點（與 36 個 lab 分開計算）</div></div>
 <div class="stat"><div class="num">5</div><div class="lbl">個時代</div></div>
@@ -2881,7 +2886,7 @@ def render_readme():
         "",
         "四站互連：[STEAM](https://cavedunissin.github.io/cavedu-steam-playground/)、"
         "[Physical AI](https://cavedunissin.github.io/cavedu-physical-ai-playground/)、"
-        "[Maker（姊妹站）](https://cavedunissin.github.io/cavedu-maker-playground/)。",
+        "[Maker](https://cavedunissin.github.io/cavedu-maker-playground/)。",
         "",
         "## 本機開啟",
         "",
@@ -2899,7 +2904,7 @@ def render_readme():
         "python3 generate.py   # 資料驅動，可重跑，產出一致",
         "```",
         "",
-        "首頁 lab 數字由 lab 清單資料（JS array）自動計算，不手寫；清單裡每一格都可玩。",
+        "首頁數字由產生器依清單填入 HTML。",
         "",
         "## Lab 清單（%d 個）" % len(LABS),
         "",

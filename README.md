@@ -5,7 +5,7 @@
 本站回答的問題：AI 怎麼學、怎麼生成、怎麼判斷它對不對、怎麼安全地用？
 不訓練真模型、不需帳號、不需 API Key、無外部 CDN，純 HTML/CSS/JS，離線可跑。
 
-四站互連：[STEAM](https://cavedunissin.github.io/cavedu-steam-playground/)、[Physical AI](https://cavedunissin.github.io/cavedu-physical-ai-playground/)、[Maker（姊妹站）](https://cavedunissin.github.io/cavedu-maker-playground/)。
+四站互連：[STEAM](https://cavedunissin.github.io/cavedu-steam-playground/)、[Physical AI](https://cavedunissin.github.io/cavedu-physical-ai-playground/)、[Maker](https://cavedunissin.github.io/cavedu-maker-playground/)。
 
 ## 本機開啟
 
@@ -23,7 +23,7 @@ python3 -m http.server 8000
 python3 generate.py   # 資料驅動，可重跑，產出一致
 ```
 
-首頁 lab 數字由 lab 清單資料（JS array）自動計算，不手寫；清單裡每一格都可玩。
+首頁數字由產生器依清單填入 HTML。
 
 ## Lab 清單（36 個）
 
