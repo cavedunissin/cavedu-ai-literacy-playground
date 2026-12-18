@@ -132,11 +132,11 @@ python3 generate.py   # 資料驅動，可重跑，產出一致
 - 2021 會說話，為什麼不等於懂？（`papers/stochastic-parrots.html`）：大型語言模型像鸚鵡學舌：拼湊看過的語言形式，卻沒有在指涉任何意義——而代價由誰付，要算清楚。
 - 2022 AI 很會接話，為什麼還要教它聽人話？（`papers/instructgpt.html`）：用人類對回答的排序來微調模型，模型變得更聽指令、更少胡言亂語。
 - 2022 文字生圖為什麼突然跑得起、玩得起？（`papers/latent-diffusion.html`）：先把圖壓縮到小得多的潛在空間再做擴散，文字生圖便宜到一般人跑得起。
+- 2022 AI 什麼時候開始講全世界的語言？（`papers/when-multilingual.html`）：2022 年一個模型就能在 200 種語言之間直接翻譯；同年底 ChatGPT 讓中文使用者直接開口問。
+- 2022 AI 什麼時候開始聽得懂人話？（`papers/when-ai-listening.html`）：2022 年 Whisper 用 68 萬小時網路語音練出耐吵、耐口音的耳朵，語音轉文字變成免費工具。
 - 2022 為什麼 ChatGPT 讓大家覺得這麼厲害？（`papers/why-chatgpt.html`）：不是單一發明：大模型規模＋指令微調＋聊天介面，把能力變成人人打開就能用。
 - 2022 為什麼 AI 畫圖突然爆紅？（`papers/why-ai-art-boom.html`）：打一句話就生圖、模型又能下載回家跑，畫圖第一次變成人人能玩的即時玩具。
 - 2021 AI 什麼時候開始會寫程式？（`papers/when-ai-coding.html`）：2021 年起，AI 坐在編輯器裡幫你補完下一行、甚至整個函式——寫程式從打字變成審稿。
-- 2022 AI 什麼時候開始講全世界的語言？（`papers/when-multilingual.html`）：2022 年一個模型就能在 200 種語言之間直接翻譯；同年底 ChatGPT 讓中文使用者直接開口問。
-- 2022 AI 什麼時候開始聽得懂人話？（`papers/when-ai-listening.html`）：2022 年 Whisper 用 68 萬小時網路語音練出耐吵、耐口音的耳朵，語音轉文字變成免費工具。
 
 ### 開源、代理與算帳（2023–）
 
