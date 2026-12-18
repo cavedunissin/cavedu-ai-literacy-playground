@@ -2577,6 +2577,106 @@ paper(era=4, slug="why-nano-banana", year=2025, nick="為什麼 Google Nano Bana
  world="改圖門檻掉下來，創作與惡搞同時變容易。Google 表示 Gemini app 生成或編輯的圖片帶有可見浮水印與 SynthID 數位浮水印——看圖先問來源，變得更重要。",
  labs=["deepfake-verification", "resolution-recognition"])
 
+paper(era=3, slug="when-ai-coding", year=2021, nick="AI 什麼時候開始會寫程式？",
+ en="Muse（2021-06-29 預覽）｜路標：Codex、GPT-3",
+ authors="GitHub 官方公告 Introducing GitHub Copilot: your AI pair programmer",
+ venue="GitHub／OpenAI", url="https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/",
+ level="入門", icon="chat",
+ one="2021 年起，AI 坐在編輯器裡幫你補完下一行、甚至整個函式——寫程式從打字變成審稿。",
+ stuck="寫程式最花時間的常常不是想邏輯，而是查語法、抄樣板、記 API。以前的自動完成只會補單字，補不了「意圖」。",
+ insight="GitHub 與 OpenAI 在 2021 年 6 月 29 日推出 Copilot 預覽，背後是讀過大量公開程式碼的 Codex 模型：你寫註解或函式名，它猜你要的整段程式。Codex 在 HumanEval 測驗一次答對約 28.8%（GPT-3 是 0%）。2022 年 6 月 21 日 Copilot 正式上市。",
+ metaphor="像一位坐在旁邊的搭檔：你說「這裡要把名單排序」，他先寫一版給你，你改兩行就能用。",
+ world="程式設計的工作型態被改寫：產出變快，但看懂、測試、負責的人還是你。AI 寫的程式也會錯、也可能抄到不該抄的，審稿能力變得比打字速度重要。",
+ labs=["spec-acceptance", "prompt-specificity"])
+paper(era=3, slug="when-multilingual", year=2022, nick="AI 什麼時候開始講全世界的語言？",
+ en="NLLB-200（2022-07-06）→ ChatGPT 多語言｜路標：mT5（2020）",
+ authors="Meta 官方公告 New AI Model Translates 200 Languages",
+ venue="Meta", url="https://about.fb.com/news/2022/07/new-meta-ai-model-translates-200-languages-making-technology-more-accessible/",
+ level="入門", icon="dots",
+ one="2022 年一個模型就能在 200 種語言之間直接翻譯；同年底 ChatGPT 讓中文使用者直接開口問。",
+ stuck="網路上的 AI 資料以英文為主，小語言幾乎沒人做翻譯工具。中文使用者也常要先把問題翻成英文，AI 才答得好。",
+ insight="2022 年 7 月 6 日 Meta 發表 NLLB-200，單一模型翻譯 200 種語言（含 55 種非洲語言），品質比先前技術平均高 44%，而且不用先繞道英文。同年 11 月 ChatGPT 上線，中文直接問就能答——多語言從研究成果變成日常感受。",
+ metaphor="像櫃檯突然配了一位通曉 200 種語言的翻譯員：你用母語說話，他用母語回你，中間不用再過一手英文。",
+ world="語言門檻下降，知識與工具第一次大規模跨過英文牆。但小語言的資料仍少、錯誤仍多，翻譯品質的差距還在——「不落下任何語言」是目標，不是已完成。",
+ labs=["token-cost", "context-window"])
+paper(era=3, slug="when-ai-listening", year=2022, nick="AI 什麼時候開始聽得懂人話？",
+ en="Whisper（2022-09-21 開源）→ GPT-4o 即時語音（2024）",
+ authors="OpenAI 官方公告 Introducing Whisper",
+ venue="OpenAI", url="https://openai.com/index/whisper/",
+ level="入門", icon="curve",
+ one="2022 年 Whisper 用 68 萬小時網路語音練出耐吵、耐口音的耳朵，語音轉文字變成免費工具。",
+ stuck="語音辨識以前很挑環境：安靜房間、標準腔調才準，換個口音或背景有電視就垮，每種語言還要另外訓練。",
+ insight="2022 年 9 月 21 日 OpenAI 開源 Whisper：用網路上 68 萬小時「語音＋字幕」配對訓練（含 96 種非英文語言約 11.7 萬小時），一個模型同時做辨識、翻譯、判斷語言。資料不完美但夠多，耳朵因此耐操。2024 年 GPT-4o 再把聽、想、說合成即時語音對話。",
+ metaphor="像一位在菜市場長大的聽寫員：環境再吵、口音再重，他大多聽得懂，還能順手翻成英文。",
+ world="逐字稿、字幕、會議紀錄的成本直接掉下來，聽障者與跨語言溝通都受惠。提醒：Whisper 偶爾會在靜音處「幻聽」出不存在的句子，重要紀錄仍要人工核對。",
+ labs=["speech-noise", "hallucination-check"])
+paper(era=4, slug="when-long-context", year=2024, nick="AI 什麼時候開始一次讀完整本書？",
+ en="Gemini 1.5 Pro（2024-02-15，100 萬 token）｜路標：GPT-4 Turbo 128K（2023）",
+ authors="Google 官方部落格 Introducing Gemini 1.5",
+ venue="Google", url="https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/",
+ level="入門", icon="layers",
+ one="2024 年模型一次能讀進約 70 萬個英文單字——整本書、整個程式專案、一小時影片一起問。",
+ stuck="早期聊天 AI 的「桌面」很小：對話長一點就忘記開頭，文件要切成小塊分段餵，答案拼不起來。",
+ insight="上下文長度一路放大：2023 年底 128K token 已是主流，2024 年 2 月 15 日 Google Gemini 1.5 Pro 把上限推到 100 萬 token（約 70 萬個英文單字、3 萬行程式或 1 小時影片），藏在百萬字裡的一句話找得到約 99%。",
+ metaphor="像桌面從一張 A4 紙換成整面牆：所有資料同時攤開，問題可以跨文件問，不用一頁一頁翻給他看。",
+ world="長文件問答、整庫程式理解、長影片摘要變成日常。但讀得下不等於讀得準，塞越多雜訊答案越容易偏，挑資料的功夫還在人身上。",
+ labs=["context-window", "token-cost"])
+paper(era=4, slug="when-ai-video", year=2024, nick="AI 什麼時候開始會拍影片？",
+ en="Sora（2024-02-15 發表，2024-12-09 上市）｜路標：擴散模型、Transformer",
+ authors="OpenAI 技術報告 Video generation models as world simulators",
+ venue="OpenAI", url="https://openai.com/index/video-generation-models-as-world-simulators/",
+ level="入門", icon="noise",
+ one="2024 年打一句話，AI 就能生出長達一分鐘、鏡頭會動的影片——拍片門檻第一次掉到打字。",
+ stuck="文字生圖 2022 年就爆紅，但影片難得多：人物要前後一致、動作要連貫、鏡頭移動還不能穿幫，早期 AI 影片像融化的夢。",
+ insight="2024 年 2 月 15 日 OpenAI 發表 Sora，用擴散加 Transformer 處理「時空切塊」，能生出最長約一分鐘的影片；同年 12 月 9 日 Sora Turbo 正式給付費使用者。OpenAI 稱這是邁向「世界模擬器」的一步，但也明說物理與因果仍常出錯（咬過的餅乾沒有咬痕）。",
+ metaphor="像一位沒睡醒的攝影師：畫面漂亮、鏡頭流暢，但仔細看，手指數量和物理規則偶爾對不上。",
+ world="廣告、短影音、教學示範的製作成本被改寫，假影片的門檻也一起掉下來。看影片先問來源，從此是基本功。",
+ labs=["deepfake-verification", "resolution-recognition"])
+paper(era=4, slug="when-edge-ai", year=2024, nick="AI 什麼時候小到能跑進手機？",
+ en="Phi-3 mini（2024-04-23）＋ Apple Intelligence（2024-06-10）",
+ authors="Microsoft Phi-3 技術報告（arXiv:2404.14219）",
+ venue="Microsoft／Apple", url="https://arxiv.org/abs/2404.14219",
+ level="入門", icon="grid",
+ one="2024 年 38 億參數的小模型能在手機上離線跑，AI 從雲端機房搬進口袋與邊緣裝置。",
+ stuck="大模型又大又耗電，只能住在雲端機房：沒網路就不能用，資料還要送出去，機器人與工廠設備等不起來回傳輸。",
+ insight="2024 年 4 月 Microsoft 的 Phi-3 mini 只有 38 億參數，量化後約 1.8GB，在 iPhone 14 上離線每秒生成 12 個 token 以上，品質接近大它許多的模型；同年 6 月 Apple Intelligence 把約 30 億參數模型放進 iPhone 本機。關鍵是訓練資料挑得精，不是模型堆得大。",
+ metaphor="像把百科全書濃縮成一本口袋手冊：查不了所有事，但常見問題翻開就有，不用打電話回總部。",
+ world="手機、筆電、Jetson 這類邊緣裝置開始本機跑 AI：快、省電、資料不出門。代價是小模型知識與推理有限，難題仍要交給雲端大模型——大小分工成為常態。",
+ labs=["cost-speed-quality", "token-cost"])
+paper(era=4, slug="when-reasoning", year=2024, nick="AI 什麼時候學會想久一點再回答？",
+ en="OpenAI o1（2024-09-12）｜路標：思維鏈（2022）",
+ authors="OpenAI 官方公告 Learning to reason with LLMs",
+ venue="OpenAI", url="https://openai.com/index/learning-to-reason-with-llms/",
+ level="入門", icon="funnel",
+ one="2024 年 o1 學會先在心裡打草稿、檢查、換方法再回答，數學競賽答對率從約一成跳到七成多。",
+ stuck="聊天 AI 回答快得像反射：簡單問題沒問題，遇到多步驟數學、程式除錯，常常第一步就錯、後面全錯，還講得很有自信。",
+ insight="2024 年 9 月 12 日 OpenAI 推出 o1，用強化學習訓練模型在回答前產生長長的內部思維鏈：拆步驟、發現錯誤、換策略。美國數學競賽 AIME 2024，GPT-4o 平均答對約 12%，o1 約 74%（OpenAI 公布數字）。",
+ metaphor="像學生從「舉手搶答」變成「先在草稿紙算完再舉手」：慢一點，但難題答對率完全不同。",
+ world="推理模型讓 AI 在數學、程式、科學分析上跨了一大步，也開啟「想越久越準」的新競賽。提醒：想很久不等於想得對，草稿再長，結論仍要驗證。",
+ labs=["task-decomposition", "hallucination-check"])
+paper(era=4, slug="when-deep-research", year=2025, nick="AI 什麼時候開始會自己做研究？",
+ en="OpenAI deep research（2025-02-02）｜路標：o1 推理、代理迴圈",
+ authors="OpenAI 官方公告 Introducing deep research",
+ venue="OpenAI", url="https://openai.com/index/introducing-deep-research/",
+ level="入門", icon="focus",
+ one="2025 年起，給 AI 一個問題，它自己上網查幾百個來源、花 5 到 30 分鐘寫成附引用的報告。",
+ stuck="查資料最花時間的是來回：搜尋、開頁、比對、發現矛盾再重查。聊天 AI 只能即問即答，複雜問題的功課還是人在做。",
+ insight="2025 年 2 月 2 日 OpenAI 推出 deep research：推理模型加上瀏覽工具，自己規劃搜尋、讀網頁與 PDF、交叉比對，最後產出分析師等級的報告，一次約 5 到 30 分鐘。推理、工具、代理三條線在這裡合流。",
+ metaphor="像交代一位研究助理：「去把這件事查清楚」——他自己跑圖書館、做筆記，回來交一份有出處的報告，而不是一句話。",
+ world="知識工作的起點被改寫：人從「自己查」變成「出題＋審報告」。報告寫得再完整，引用的來源仍可能被誤讀，關鍵結論要點開原文核對。",
+ labs=["search-ranking", "agent-loop"])
+paper(era=4, slug="when-world-model", year=2025, nick="AI 什麼時候開始在腦中模擬整個世界？",
+ en="World Models（2018）→ JEPA（2023）→ Genie 3（2025-08-05）",
+ authors="Google DeepMind 官方部落格 Genie 3: A new frontier for world models",
+ venue="Google DeepMind", url="https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/",
+ level="進階", icon="eye",
+ one="從預測下一個字，走向預測「我往前走，世界會變怎樣」——2025 年已能即時生成可走動的世界，但還在路上。",
+ stuck="語言模型預測的是文字，影片模型預測的是畫面；但要讓 AI 在真實世界行動（機器人、自動駕駛），它需要在腦中先演練：這樣做，後果是什麼？",
+ insight="2018 年 Ha 與 Schmidhuber 的 World Models 論文提出讓代理在自己學到的「夢境」裡訓練；2023 年 LeCun 推動 JEPA，主張預測抽象表徵而非每個像素；2024 年 Sora 被稱為 world simulator 引發爭論；2025 年 8 月 5 日 DeepMind 的 Genie 3 能即時（720p、每秒 24 格）生成可走動、能維持數分鐘一致性的互動世界。",
+ metaphor="像飛行員的模擬艙：先在假世界裡練到熟，再上真飛機。只是現在的模擬艙，物理規則還偶爾寫錯。",
+ world="世界模型被視為機器人與具身 AI 的關鍵拼圖：能在想像中試錯，就不必在現實中付學費。誠實說：目前只能維持數分鐘、物理不完美，這條路還沒走完，不是已完成的能力。",
+ labs=["agent-loop", "resolution-recognition"])
+
 # ============ 模板與產出 ============
 SISTER_LINKS = """
 <div class="topbar"><nav>
@@ -2594,7 +2694,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAVEDU AI Literacy Playground｜看懂 AI、查證 AI、安全地用 AI</title>
-<meta name="description" content="36 個互動 lab＋31 個 AI 脈絡節點：AI 怎麼學、怎麼生成、怎麼判斷它對不對、怎麼安全地用。不需帳號、不需 API Key，瀏覽器打開就能玩。">
+<meta name="description" content="36 個互動 lab＋40 個 AI 脈絡節點：AI 怎麼學、怎麼生成、怎麼判斷它對不對、怎麼安全地用。不需帳號、不需 API Key，瀏覽器打開就能玩。">
 <link rel="stylesheet" href="assets/lab.css">
 </head>
 <body>
@@ -2936,7 +3036,7 @@ def render_readme():
         "入口：`papers.html`（頂部三個點名問題＋五時代時間軸）；每節點一頁在 `papers/<slug>.html`，問題式標題，論文只是路標。",
         "四塊：那時候卡在哪／關鍵一步（含生活比喻）／世界變了什麼／動手玩（連既有 lab）。",
         "定位是大眾科普問題驅動，不是學術站：先回答為什麼 ChatGPT 厲害、Nano Banana 改圖強、何時開始談 AI 代理；故事先行、白話零公式、圖為自製 SVG 示意，",
-        "原文／官方來源連結放在每篇頁尾小字。含兩篇批判線與七個產品／現象節點。",
+        "原文／官方來源連結放在每篇頁尾小字。含兩篇批判線與十六個產品／現象節點。",
         "",
     ]
     for idx, (name, years, _color, _q, _st) in enumerate(ERAS):
@@ -2964,7 +3064,7 @@ def main():
     for code, _n, _s, _c in CATS:
         n = sum(1 for l in LABS if l["cat"] == code)
         assert n == 6, "分類 %s 應為 6 個，實際 %d" % (code, n)
-    assert len(PAPERS) == 31, "脈絡節點應為 31 個，實際 %d" % len(PAPERS)
+    assert len(PAPERS) == 40, "脈絡節點應為 40 個，實際 %d" % len(PAPERS)
     pslugs = [pp["slug"] for pp in PAPERS]
     assert len(set(pslugs)) == len(pslugs), "論文 slug 重複"
     for pp in PAPERS:
