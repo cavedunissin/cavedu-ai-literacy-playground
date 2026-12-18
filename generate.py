@@ -2554,6 +2554,17 @@ paper(era=4, slug="when-ai-agents", year=2023, nick="什麼時候大家開始談
  metaphor="像助理從「只會出主意」進化到「有鑰匙、有電話、能自己跑流程」——關鍵不只是聰明，還要有標準化的工具接口。",
  world="之後電腦操作與 coding agent 逐漸實用化，代理從演示變成工作流的一部分。風險也同步放大：能做事的 AI，更需要權限閘門與人工核准。",
  labs=["agent-loop", "human-approval-gates"])
+paper(era=4, slug="when-computer-use", year=2024, nick="AI 什麼時候開始能操作我們的電腦？",
+ en="Claude computer use（2024-10-22）→ Project Mariner（2024-12-11）→ OpenAI Operator（2025-01-23）",
+ authors="Anthropic 官方公告 Introducing computer use, a new Claude 3.5 Sonnet, and Claude 3.5 Haiku",
+ venue="Anthropic／Google／OpenAI", url="https://www.anthropic.com/news/3-5-models-and-computer-use",
+ level="入門", icon="cursor",
+ one="2024 年 10 月起，AI 開始像人一樣看螢幕、動滑鼠、打鍵盤——不用專用接口，靠像素操作。",
+ stuck="AI 再聰明，也只能在聊天視窗裡說話。想讓它填表、訂票、整理檔案，每個軟體都要另外做專用接口，沒接上的就用不了。",
+ insight="原理是一個迴圈：截圖給模型看、判斷下一步、移動滑鼠點擊或打字、再截圖確認。2024 年 10 月 22 日 Anthropic 讓 Claude 3.5 Sonnet 公開測試 computer use，是第一個能這樣操作桌面的主流模型（OSWorld 測驗 14.9%）；同年 12 月 Google Project Mariner、2025 年 1 月 OpenAI Operator 把同樣的本事搬進瀏覽器（Operator 在 OSWorld 達 38.1%，人類約 72%）。",
+ metaphor="像一位坐在你電腦前的新助理：他看得懂螢幕、用得了滑鼠鍵盤，但動作慢、偶爾點錯，付款和登入這種事你還是得自己來。",
+ world="電腦操作讓代理從「會呼叫工具」變成「能用任何給人用的軟體」，自動化第一次不需要軟體配合。代價是慢、會點錯、可能被網頁內容騙，所以付款、登入、送出這類動作，仍要人確認把關。",
+ labs=["agent-loop", "human-approval-gates"])
 paper(era=4, slug="why-nano-banana", year=2025, nick="為什麼 Google Nano Banana 改圖這麼厲害？",
  en="Nano Banana（Gemini 2.5 Flash Image，2025-08-26）｜路標：CLIP、擴散、多模態",
  authors="Google 官方部落格 Nano Banana: Image editing in Google Gemini gets a major upgrade",
@@ -2583,7 +2594,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAVEDU AI Literacy Playground｜看懂 AI、查證 AI、安全地用 AI</title>
-<meta name="description" content="36 個互動 lab＋30 個 AI 脈絡節點：AI 怎麼學、怎麼生成、怎麼判斷它對不對、怎麼安全地用。不需帳號、不需 API Key，瀏覽器打開就能玩。">
+<meta name="description" content="36 個互動 lab＋31 個 AI 脈絡節點：AI 怎麼學、怎麼生成、怎麼判斷它對不對、怎麼安全地用。不需帳號、不需 API Key，瀏覽器打開就能玩。">
 <link rel="stylesheet" href="assets/lab.css">
 </head>
 <body>
@@ -2847,6 +2858,7 @@ def paper_svg(icon):
   "thumbs": '<rect x="70" y="25" width="85" height="60" rx="12" fill="#fff"/><path d="M92 68 L105 42 Q112 30 120 40 L116 52 H136 V72 H98Z" fill="#6d28d9"/><rect x="195" y="25" width="85" height="60" rx="12" fill="#ffffff66"/><path d="M217 42 L230 68 Q237 80 245 70 L241 58 H261 V38 H223Z" fill="#fff"/>',
   "open": '<rect x="95" y="30" width="110" height="70" rx="10" fill="#fff"/><path d="M205 42 L275 22 V82 L205 100Z" fill="#fbbf24"/><circle cx="150" cy="65" r="16" fill="#6d28d9"/>',
   "eye": '<path d="M35 55 Q170 -15 305 55 Q170 125 35 55Z" fill="#fff"/><circle cx="170" cy="55" r="30" fill="#6d28d9"/><circle cx="170" cy="55" r="13" fill="#fbbf24"/>',
+  "cursor": '<rect x="55" y="15" width="230" height="78" rx="10" fill="#fff"/><rect x="55" y="15" width="230" height="18" rx="9" fill="#ddd6fe"/><circle cx="72" cy="24" r="5" fill="#be185d"/><circle cx="90" cy="24" r="5" fill="#f59e0b"/><rect x="75" y="48" width="120" height="12" rx="6" fill="#c4b5fd"/><rect x="75" y="68" width="80" height="12" rx="6" fill="#e9e2fb"/><path d="M215 58 L215 98 L228 86 L236 102 L246 97 L238 82 L254 82Z" fill="#fbbf24" stroke="#2e1065" stroke-width="3"/>',
  }
  return '<svg viewBox="0 0 340 115" role="img" aria-label="示意圖">' + shapes.get(icon, shapes["dots"]) + '</svg>'
 
@@ -2924,7 +2936,7 @@ def render_readme():
         "入口：`papers.html`（頂部三個點名問題＋五時代時間軸）；每節點一頁在 `papers/<slug>.html`，問題式標題，論文只是路標。",
         "四塊：那時候卡在哪／關鍵一步（含生活比喻）／世界變了什麼／動手玩（連既有 lab）。",
         "定位是大眾科普問題驅動，不是學術站：先回答為什麼 ChatGPT 厲害、Nano Banana 改圖強、何時開始談 AI 代理；故事先行、白話零公式、圖為自製 SVG 示意，",
-        "原文／官方來源連結放在每篇頁尾小字。含兩篇批判線與六個產品／現象節點。",
+        "原文／官方來源連結放在每篇頁尾小字。含兩篇批判線與七個產品／現象節點。",
         "",
     ]
     for idx, (name, years, _color, _q, _st) in enumerate(ERAS):
@@ -2952,7 +2964,7 @@ def main():
     for code, _n, _s, _c in CATS:
         n = sum(1 for l in LABS if l["cat"] == code)
         assert n == 6, "分類 %s 應為 6 個，實際 %d" % (code, n)
-    assert len(PAPERS) == 30, "脈絡節點應為 30 個，實際 %d" % len(PAPERS)
+    assert len(PAPERS) == 31, "脈絡節點應為 31 個，實際 %d" % len(PAPERS)
     pslugs = [pp["slug"] for pp in PAPERS]
     assert len(set(pslugs)) == len(pslugs), "論文 slug 重複"
     for pp in PAPERS:
