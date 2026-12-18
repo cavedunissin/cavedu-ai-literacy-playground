@@ -61,7 +61,7 @@ text-decoration:none;color:var(--ink);display:block}
 display:flex;align-items:center;justify-content:space-between;gap:.6rem}
 .card-head svg{width:44px;height:44px;flex:none}
 .card-head .tag{font-size:.8rem;font-weight:700;letter-spacing:.04em;text-align:right}
-.card-body{padding:.85rem 1rem 1rem}
+.card-body{display:block;padding:.85rem 1.1rem 1rem}
 .card h3{margin:.1rem 0 .35rem;font-size:1.08rem;color:var(--violet)}
 .card p{margin:0;font-size:.92rem;color:var(--muted)}
 .card .meta{margin-top:.65rem}
