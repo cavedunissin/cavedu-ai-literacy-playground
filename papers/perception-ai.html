@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>機器看圖，分三種任務：是什麼、在哪、邊界在哪？（2015）｜AI 脈絡｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="圖像分類回答「這是什麼」，物件偵測回答「在哪」，圖像分割回答「邊界到哪」——Perception AI 的三件基本功。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html" aria-current="page">AI Literacy</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../papers.html">← 回 AI 脈絡時間軸</a>　<a href="../index.html">回首頁</a></p>
+<section class="paper-hero" style="background:#6d28d9">
+<div class="yr">2015</div>
+<h1>機器看圖，分三種任務：是什麼、在哪、邊界在哪？</h1>
+<p class="en">路標：Perception AI：分類／偵測／分割（YOLO、Mask R-CNN、SAM）｜爆發 2012–2016</p>
+
+<div class="art"><svg viewBox="0 0 340 115" role="img" aria-label="示意圖"><rect x="45" y="22" width="120" height="72" rx="8" fill="none" stroke="#fbbf24" stroke-width="6"/><rect x="185" y="38" width="105" height="58" rx="8" fill="none" stroke="#fff" stroke-width="6"/><circle cx="105" cy="58" r="17" fill="#fff"/><path d="M215 82 Q240 52 262 82Z" fill="#fbbf24"/></svg></div>
+</section>
+<section class="block interactive"><h2>動手玩參數：信心門檻拉多高，才不會亂框？</h2><p class="hint">畫面裡有 6 個候選物件，各有信心分數。拉門檻，看框留下幾個、漏掉幾個。（概念示範，數字是教學模型，不是論文數據。）</p><div class="controls"><label class="ctrl"><span>信心門檻 % <b id="thrVal"></b></span><input type="range" id="thr" min="10" max="95" step="1" value="50"></label></div><canvas class="viz" id="ixc" width="680" height="260"></canvas><div class="metrics" id="ixm"></div></section><script>
+function ixEl(id){return document.getElementById(id);}
+function ixV(id){return parseFloat(ixEl(id).value);}
+function ixMetric(k,v,sub){return '<div class="metric"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+sub+'</div></div>';}
+function ixBind(id,fn){var e=ixEl(id);function u(){ixEl(id+'Val').textContent=e.value;fn();}e.addEventListener('input',u);u();}
+function ixRng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+var OBJS=[['貓',92,60,50,150,110],['狗',78,280,90,170,100],['椅子',64,480,120,120,90],['影子?',41,150,160,110,60],['窗簾?',33,420,30,140,70],['真貓(小)',57,540,180,80,55]];
+function draw(){var th=ixV('thr'),cv=ixEl('ixc'),g=cv.getContext('2d');
+g.fillStyle='#f5f0ff';g.fillRect(0,0,680,260);
+var kept=0,missed=0;
+OBJS.forEach(function(o){var real=o[0].indexOf('?')<0;
+ if(o[1]>=th){kept++;g.strokeStyle=real?'#6d28d9':'#be185d';g.lineWidth=3;g.strokeRect(o[2],o[3],o[4],o[5]);
+  g.fillStyle=g.strokeStyle;g.font='bold 15px sans-serif';g.fillText(o[0]+' '+o[1]+'%',o[2]+4,o[3]-6);}
+ else{if(real)missed++;g.strokeStyle='#d6cdea';g.lineWidth=2;g.setLineDash([5,5]);g.strokeRect(o[2],o[3],o[4],o[5]);g.setLineDash([]);}});
+ixEl('ixm').innerHTML=ixMetric('留下的框',kept+' 個','門檻 '+th+'%')
++ixMetric('漏掉的真物件',missed+' 個','門檻太高會漏')
++ixMetric('取捨','精確率 vs 召回率','沒有免費的門檻');}
+ixBind('thr',draw);
+</script>
+<section class="block"><h2>那時候卡在哪</h2><p>AlexNet 證明機器能認圖，但真實應用要更多：自駕車要知道行人在哪、工廠檢測要知道瑕疵的形狀。只給一個標籤，遠遠不夠。</p></section>
+<section class="block"><h2>關鍵一步</h2><p><strong>YOLO（2015）把偵測變成一次看完直接出框，快到能即時跑；Mask R-CNN（2017）在框之外再描出每個物件的像素邊界；SAM（2023）更進一步，點一下就分割，幾乎不用重新訓練。</strong></p>
+<p class="metaphor">生活比喻：分類像看照片說「有貓」；偵測像用手指圈出「貓在這」；分割像沿著貓的輪廓剪下來，一根毛都不多。</p></section>
+<section class="block"><h2>世界變了什麼</h2><p>這是黃仁勳曲線的第一段 Perception AI：語音辨識、推薦、醫療影像都屬這類「感知」能力。自駕車、機器人要往 Physical AI 走，感知是地基——看不準，後面全免談。</p></section>
+<section class="block"><h2>動手玩</h2><p>不用先讀論文，先玩這兩個 lab，感覺會先到：</p>
+<div class="lab-links"><a href="../labs/face-recognition-threshold.html">人臉辨識門檻 →</a><a href="../labs/resolution-recognition.html">解析度與辨識 →</a></div></section>
+<p class="src">路標出處：Joseph Redmon 等（YOLO, 2015）；Kaiming He 等（Mask R-CNN, 2017）；Meta（SAM, 2023）（2015），CVPR 等。難度：入門。原文／官方來源：<a href="https://arxiv.org/abs/1506.02640">https://arxiv.org/abs/1506.02640</a><br>
+本頁為白話導讀，圖為自製示意，未使用論文圖文；細節與數字請以原文為準。</p>
+<p class="crumb"><a href="../papers.html">← 回時間軸看全部節點</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+</body>
+</html>

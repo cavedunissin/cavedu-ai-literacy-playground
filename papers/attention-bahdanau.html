@@ -24,8 +24,9 @@
 <h1>翻譯時，機器為什麼要回頭看？</h1>
 <p class="en">路標：Neural Machine Translation by Jointly Learning to Align and Translate｜爆發 2012–2016</p>
 
-<svg viewBox="0 0 340 115" role="img" aria-label="示意圖"><circle cx="170" cy="55" r="16" fill="#fbbf24"/><circle cx="60" cy="25" r="9" fill="#fff"/><circle cx="60" cy="85" r="9" fill="#fff"/><circle cx="285" cy="25" r="9" fill="#fff"/><circle cx="285" cy="85" r="9" fill="#fff"/><path d="M70 30 L152 48 M70 80 L152 62 M275 30 L188 48 M275 80 L188 62" stroke="#fff" stroke-width="3" opacity=".75"/></svg>
+<div class="art"><svg viewBox="0 0 340 115" role="img" aria-label="示意圖"><circle cx="170" cy="55" r="16" fill="#fbbf24"/><circle cx="60" cy="25" r="9" fill="#fff"/><circle cx="60" cy="85" r="9" fill="#fff"/><circle cx="285" cy="25" r="9" fill="#fff"/><circle cx="285" cy="85" r="9" fill="#fff"/><path d="M70 30 L152 48 M70 80 L152 62 M275 30 L188 48 M275 80 L188 62" stroke="#fff" stroke-width="3" opacity=".75"/></svg></div>
 </section>
+
 <section class="block"><h2>那時候卡在哪</h2><p>當時的翻譯模型要把整句原文壓成一串固定長度的數字，再從這串數字翻出譯文。句子一長，開頭的資訊就被擠掉，翻譯開始漏東漏西。</p></section>
 <section class="block"><h2>關鍵一步</h2><p><strong>不要只靠壓縮後的那一串數字；每翻一個詞，就即時計算原文每個位置該看多重，動態組出需要的資訊。</strong></p>
 <p class="metaphor">生活比喻：像同聲傳譯員邊聽邊翻，眼睛隨時掃回講稿的對應段落，而不是先把整篇背下來再開口。</p></section>

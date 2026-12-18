@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>只看筆桿傾斜，AI 能猜出你在寫什麼字？（2026）｜AI 脈絡｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="把紙與筆尖遮住、只拍手與筆桿，最新多模態模型能從傾斜軌跡與摩擦聲反推寫了什麼——多數是社群示範，未經獨立實驗室驗證。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html" aria-current="page">AI Literacy</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../papers.html">← 回 AI 脈絡時間軸</a>　<a href="../index.html">回首頁</a></p>
+<section class="paper-hero" style="background:#be185d">
+<div class="yr">2026</div>
+<h1>只看筆桿傾斜，AI 能猜出你在寫什麼字？</h1>
+<p class="en">路標：GPT-6.3 Astra 筆桿判字示範（2026 年 12 月，社群實測）｜開源、代理與算帳 2023–</p>
+
+<div class="art"><svg viewBox="0 0 340 115" role="img" aria-label="示意圖"><path d="M120 95 L215 18 L238 38 L150 105 L112 112Z" fill="#fbbf24" stroke="#2e1065" stroke-width="3" stroke-linejoin="round"/><path d="M215 18 L238 38 L226 50 L203 30Z" fill="#2e1065"/><path d="M60 102 Q110 82 160 100 T290 96" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 10"/></svg></div>
+</section>
+<section class="block interactive"><h2>動手玩參數：筆桿傾斜多少，猜得出筆畫方向？</h2><p class="hint">拉筆桿傾斜角度，看反推的筆尖軌跡方向。這是概念示範，不是真的判字。（概念示範，數字是教學模型，不是論文數據。）</p><div class="controls"><label class="ctrl"><span>筆桿傾斜角度（度） <b id="tiltVal"></b></span><input type="range" id="tilt" min="-60" max="60" step="1" value="20"></label></div><canvas class="viz" id="ixc" width="680" height="260"></canvas><div class="metrics" id="ixm"></div></section><script>
+function ixEl(id){return document.getElementById(id);}
+function ixV(id){return parseFloat(ixEl(id).value);}
+function ixMetric(k,v,sub){return '<div class="metric"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+sub+'</div></div>';}
+function ixBind(id,fn){var e=ixEl(id);function u(){ixEl(id+'Val').textContent=e.value;fn();}e.addEventListener('input',u);u();}
+function ixRng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+function draw(){var t=ixV('tilt')*Math.PI/180,cv=ixEl('ixc'),g=cv.getContext('2d');
+g.clearRect(0,0,680,260);
+g.fillStyle='#f5f0ff';g.fillRect(0,190,680,70);
+g.fillStyle='#6b5b7a';g.font='14px sans-serif';g.fillText('紙面（被遮住，看不到）',24,215);
+var tipx=340,tipy=195,topx=tipx+Math.sin(t)*170,topy=tipy-Math.cos(t)*170;
+g.strokeStyle='#f59e0b';g.lineWidth=13;g.lineCap='round';
+g.beginPath();g.moveTo(tipx,tipy);g.lineTo(topx,topy);g.stroke();
+g.strokeStyle='#2e1065';g.lineWidth=4;g.beginPath();g.moveTo(tipx,tipy);g.lineTo(tipx+Math.sin(t)*26,tipy-Math.cos(t)*26);g.stroke();
+g.strokeStyle='#be185d';g.setLineDash([6,6]);g.lineWidth=3;
+g.beginPath();g.moveTo(tipx,tipy);g.lineTo(tipx-Math.sin(t)*120,tipy+34);g.stroke();g.setLineDash([]);
+var dir=ixV('tilt')>12?'往右下運筆':(ixV('tilt')<-12?'往左下運筆':'接近垂直落筆');
+ixEl('ixm').innerHTML=ixMetric('傾斜角度',ixV('tilt')+'°','筆桿看得到、筆尖看不到')
++ixMetric('反推方向',dir,'角度變化→軌跡（概念）')
++ixMetric('證據等級','社群示範','非官方 benchmark');}
+ixBind('tilt',draw);
+</script>
+<section class="block"><h2>那時候卡在哪</h2><p>2026 年 12 月 GPT-6.3 Astra 發表後，網路上出現一波「間諜電影」式示範：遮住紙面猜手寫字、聽鍵盤聲猜按鍵。問題是：這是真能力，還是挑過的影片？</p></section>
+<section class="block"><h2>關鍵一步</h2><p><strong>原理不玄：筆桿角度變化能反推筆尖軌跡，摩擦聲能判斷筆尖何時觸紙，再加上語言模型猜最可能的詞。第三方實測（2026-12-17）用 12 段遮住筆尖的影片測試，Astra 全對、開源工具 PenReader 對一半；但原始示範多為單支自選影片、無成功率統計，獨立驗證仍不足。</strong></p>
+<p class="metaphor">生活比喻：像隔著門聽腳步聲猜誰走過去：線索一直都在，只是以前沒人（也沒機器）能同時聽這麼細、算這麼快。</p></section>
+<section class="block"><h2>世界變了什麼</h2><p>這類 SOTA 示範的正確讀法：能力方向是真的（多模態感知越來越細），數字要打折（示範不等於 benchmark）。同時它也是隱私提醒——你以為沒拍到的東西，模型可能推得出來。</p></section>
+<section class="block"><h2>動手玩</h2><p>不用先讀論文，先玩這兩個 lab，感覺會先到：</p>
+<div class="lab-links"><a href="../labs/deepfake-verification.html">深偽查證流程 →</a><a href="../labs/speech-noise.html">語音辨識與噪音 →</a></div></section>
+<p class="src">路標出處：社群使用者示範與第三方實測（非官方 benchmark）（2026），2026-12-11 GPT-6.3 Astra 發表後社群示範。難度：入門。原文／官方來源：<a href="https://maxintel.org/astra-viral-osint-demos-tested-2026.html">https://maxintel.org/astra-viral-osint-demos-tested-2026.html</a><br>
+本頁為白話導讀，圖為自製示意，未使用論文圖文；細節與數字請以原文為準。</p>
+<p class="crumb"><a href="../papers.html">← 回時間軸看全部節點</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+</body>
+</html>

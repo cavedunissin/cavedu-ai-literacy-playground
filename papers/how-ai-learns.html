@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 到底怎麼學？五種學法一次看懂（2000）｜AI 脈絡｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="有答案可對照、沒答案自己找規律、邊做邊被獎懲、看示範學——AI 的學法就這幾大類。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html" aria-current="page">AI Literacy</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../papers.html">← 回 AI 脈絡時間軸</a>　<a href="../index.html">回首頁</a></p>
+<section class="paper-hero" style="background:#7c6aae">
+<div class="yr">2000</div>
+<h1>AI 到底怎麼學？五種學法一次看懂</h1>
+<p class="en">路標：監督式／非監督／半監督／強化／模仿學習｜醞釀 2000–2011</p>
+
+<div class="art"><svg viewBox="0 0 340 115" role="img" aria-label="示意圖"><rect x="52" y="30" width="46" height="58" rx="9" fill="#fff"/><rect x="114" y="30" width="46" height="58" rx="9" fill="#fff"/><rect x="176" y="30" width="46" height="58" rx="9" fill="#fbbf24"/><rect x="238" y="30" width="46" height="58" rx="9" fill="#fff"/><path d="M75 52 h0 M137 52 h0 M199 52 h0 M261 52 h0" stroke="#6d28d9" stroke-width="10" stroke-linecap="round"/></svg></div>
+</section>
+<section class="block interactive"><h2>動手玩參數：五種學法，點一點看差別</h2><p class="hint">點每個學法，看它需要什麼資料、典型例子與代價。（概念示範，數字是教學模型，不是論文數據。）</p><div class="type-btns" id="typeBtns"></div><div class="out" id="typeOut"></div><div class="metrics" id="ixm"></div></section><script>
+function ixEl(id){return document.getElementById(id);}
+function ixV(id){return parseFloat(ixEl(id).value);}
+function ixMetric(k,v,sub){return '<div class="metric"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+sub+'</div></div>';}
+function ixBind(id,fn){var e=ixEl(id);function u(){ixEl(id+'Val').textContent=e.value;fn();}e.addEventListener('input',u);u();}
+function ixRng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+var TYPES=[
+['監督式學習','題目＋標準答案','垃圾郵件分類、人臉辨識','標註最貴，答案品質決定上限'],
+['非監督學習','只有資料，沒答案','顧客分群、異常偵測','便宜，但分出來的群要人來解讀'],
+['半監督學習','少量答案＋大量無標資料','少量標註的醫療影像','省標註成本，方法較複雜'],
+['強化學習','動作＋獎懲回饋','AlphaGo、機器人控制','要能試錯的環境，真實世界試錯很貴'],
+['模仿學習','專家示範','機器人學抓取、自駕車起步','學得快，但示範沒遇過的情況就傻眼']];
+var box=ixEl('typeBtns');
+TYPES.forEach(function(t,i){var b=document.createElement('button');b.textContent=t[0];
+b.onclick=function(){box.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');
+ixEl('typeOut').innerHTML='<strong>'+t[0]+'</strong>｜需要：'+t[1]+'<br>例子：'+t[2]+'<br>代價：'+t[3];};
+box.appendChild(b);if(i===0)b.click();});
+</script>
+<section class="block"><h2>那時候卡在哪</h2><p>新聞裡的「AI 學習」好像什麼都能學，但學法不同、需要的資料完全不同：有些要大量人工標註，有些要能試錯的環境，有些只要示範。分不清，就分不清一個 AI 系統的成本與限制在哪。</p></section>
+<section class="block"><h2>關鍵一步</h2><p><strong>監督式：給題目＋標準答案（垃圾郵件分類）。非監督：只給資料，自己分群找結構（顧客分群）。半監督：少量答案＋大量無標資料一起用。強化學習：做動作、拿獎懲回饋，學長期策略（下棋、機器人）。模仿學習：看專家示範照著做（機器人學抓取）。</strong></p>
+<p class="metaphor">生活比喻：監督式像有解答的習題本；非監督像把一箱照片自己分類；強化學習像訓練狗狗，作對給零食；模仿學習像跟著師傅看他怎麼做菜。</p></section>
+<section class="block"><h2>世界變了什麼</h2><p>今天的大模型是混血：先非監督式預訓練讀遍天下，再監督式微調學聽話，最後用強化學習式的回饋對齊偏好。看懂五種學法，就看懂一個 AI 產品背後在燒什麼資料。</p></section>
+<section class="block"><h2>動手玩</h2><p>不用先讀論文，先玩這兩個 lab，感覺會先到：</p>
+<div class="lab-links"><a href="../labs/label-noise.html">標籤標錯會怎樣 →</a><a href="../labs/training-data-bias.html">訓練資料偏了，模型就偏了 →</a></div></section>
+<p class="src">路標出處：機器學習基本分類（教科書概念）（2000），概念節點。難度：入門。原文／官方來源：<a href="https://en.wikipedia.org/wiki/Machine_learning">https://en.wikipedia.org/wiki/Machine_learning</a><br>
+本頁為白話導讀，圖為自製示意，未使用論文圖文；細節與數字請以原文為準。</p>
+<p class="crumb"><a href="../papers.html">← 回時間軸看全部節點</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+</body>
+</html>

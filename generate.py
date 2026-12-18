@@ -160,6 +160,38 @@ border-radius:999px;padding:.45rem 1rem}
 .hero .stat .num{font-size:2.4rem}h1.lab{font-size:1.5rem}
 .paper-hero .yr{font-size:2.8rem}.era-band .years{font-size:1.8rem}
 .search{margin-left:0;max-width:none}.wrap{padding:.9rem .8rem 2.4rem}}
+/* ===== 2026-12-18 美感重審 ===== */
+body{background:radial-gradient(1200px 500px at 85% -80px,#ede9fe 0,transparent 60%),var(--bg)}
+.topbar{box-shadow:0 2px 14px rgba(46,16,101,.25)}
+.hero{background:radial-gradient(700px 300px at 90% 0,rgba(251,191,36,.28),transparent 55%),linear-gradient(135deg,#2e1065,#5b21b6 65%,#7c3aed);box-shadow:0 14px 34px rgba(46,16,101,.28)}
+.papers-entry{box-shadow:0 10px 26px rgba(46,16,101,.22);transition:transform .15s}
+.papers-entry:hover{transform:translateY(-2px)}
+.card,.paper-card{transition:transform .15s,box-shadow .15s}
+.card:hover,.paper-card:hover{transform:translateY(-3px)}
+.era-band{background:radial-gradient(600px 220px at 92% 0,rgba(255,255,255,.22),transparent 55%),linear-gradient(120deg,var(--ec),color-mix(in srgb,var(--ec) 72%,#2e1065));box-shadow:0 10px 26px rgba(46,16,101,.18)}
+.paper-hero{background:radial-gradient(640px 280px at 92% -40px,rgba(251,191,36,.30),transparent 55%),linear-gradient(125deg,color-mix(in srgb,var(--ec) 78%,#1e0a45),var(--ec) 70%);box-shadow:0 14px 34px rgba(46,16,101,.26)}
+.paper-hero .art{margin-top:1.2rem;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:.6rem 1rem;max-width:560px;backdrop-filter:blur(2px)}
+.paper-hero svg{margin:0 auto}
+.block{box-shadow:0 3px 14px rgba(76,29,149,.06)}
+.block h2{display:flex;align-items:center;gap:.5rem}
+.block h2::before{content:"";width:.55rem;height:1.05rem;border-radius:3px;background:linear-gradient(#f59e0b,#fbbf24)}
+.paper-card.top-q{background:linear-gradient(160deg,#fff7e6,#fffdf8)}
+.stages{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.3rem;margin:1rem 0;box-shadow:0 3px 14px rgba(76,29,149,.06)}
+.stages h2{margin:0 0 .3rem;color:var(--violet);font-size:1.3rem}
+.stages .sub{color:var(--muted);margin:.1rem 0 .6rem;font-size:.95rem}
+.stage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem;margin-top:.8rem}
+.stage{border-radius:12px;padding:.9rem 1rem;color:#fff}
+.stage .yr{font-size:.82rem;opacity:.85;font-weight:700;letter-spacing:.05em}
+.stage h3{margin:.15rem 0 .3rem;font-size:1.12rem;color:#fff}
+.stage p{margin:0;font-size:.9rem;color:#f3efff}
+.shuffle-btn{background:#fff;border:1px solid var(--line);color:var(--violet);border-radius:999px;padding:.35rem 1rem;font:inherit;font-weight:700;cursor:pointer;margin-left:.6rem;vertical-align:middle}
+.shuffle-btn:hover{background:#ede9fe}
+.interactive{border:2px dashed #c4b5fd}
+.interactive .hint{color:var(--muted);font-size:.9rem;margin:.2rem 0 .8rem}
+.type-btns{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.8rem}
+.type-btns button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem 1rem;font:inherit;font-weight:700;color:var(--violet);cursor:pointer}
+.type-btns button.on{background:var(--violet);color:#fff}
+
 """
 
 LAB_JS = r"""
@@ -2240,6 +2272,9 @@ L.init(updateLab);
 # ============ 重要論文脈絡（24 篇，故事先行、白話、非學術站） ============
 # 原文連結皆經查證（arXiv / DOI / 會議論文集頁）；圖為自製 inline SVG 示意，不使用論文圖文。
 ERAS = [
+("源頭", "1950–1999", "#57534e",
+"AI 這個詞從哪來？為什麼它兩度被打入冷宮？",
+"1956 年一群人在達特茅斯會議替這個領域取名，樂觀到以為一個夏天就能有大突破。接著是通用問題解決器、神經網路的起落、兩次 AI Winter 的經費寒冬，直到 1997 年 Deep Blue 下贏西洋棋王。電腦歷史博物館的一段，但後來的一切都站在這裡。"),
 ("醞釀", "2000–2011", "#7c6aae",
 "機器到底能不能自己從資料裡學？",
 "這十多年，神經網路還不是主流，算力與資料都有限。少數研究者先把地基打好：怎麼讓一群弱判斷合起來變強、怎麼讓詞有位置、怎麼把深網路練得動，還有——先準備一座夠大的題庫。後面的爆發，站在這些準備上。"),
@@ -2262,7 +2297,7 @@ PAPERS = []
 def paper(**kw):
     PAPERS.append(kw)
 
-paper(era=0, slug="random-forests", year=2001, nick="為什麼一群笨樹投票，反而更準？",
+paper(era=1, slug="random-forests", year=2001, nick="為什麼一群笨樹投票，反而更準？",
 en="Random Forests", authors="Leo Breiman", venue="Machine Learning 期刊",
 url="https://doi.org/10.1023/A:1010933404324", level="入門", icon="trees",
 one="很多棵各自有點隨機的決策樹一起投票，往往比一棵精心調好的樹更穩。",
@@ -2271,7 +2306,7 @@ insight="與其養一棵完美的樹，不如種一整片各自看不同資料�
 metaphor="像班會表決：每個人只看過一部分資訊、立場略有不同，合起來的決定反而比班長一個人拍板更不容易出錯。",
 world="隨機森林後來成為表格資料的常備工具，至今仍是很多實務問題的第一個基準。它也留下一個觀念：多個不完美的判斷，只要錯誤不要太同步，合起來可以很可靠。",
 labs=["draw-decision-boundary", "feature-selection"])
-paper(era=0, slug="neural-language-model", year=2003, nick="詞為什麼要有「位置」？",
+paper(era=1, slug="neural-language-model", year=2003, nick="詞為什麼要有「位置」？",
 en="A Neural Probabilistic Language Model", authors="Yoshua Bengio、Réjean Ducharme、Pascal Vincent、Christian Jauvin",
 venue="Journal of Machine Learning Research", url="https://jmlr.csail.mit.edu/papers/volume3/tmp/bengio03a.pdf",
 level="進階", icon="dots",
@@ -2281,7 +2316,7 @@ insight="先給每個詞一個可學習的位置（向量），再用神經網�
 metaphor="像幫全班排座位：個性相近的人坐得近，老師光看座位圖，就能猜誰跟誰會一起行動。",
 world="「詞向量」這個想法後來被 word2vec 普及，再一路長成今天所有語言模型的 embedding 層。2003 年這篇證明了：神經網路學語言，可以贏過當時的統計方法。",
 labs=["next-token-prediction", "token-cost"])
-paper(era=0, slug="reducing-dimensionality-2006", year=2006, nick="深網路為什麼以前練不動？",
+paper(era=1, slug="reducing-dimensionality-2006", year=2006, nick="深網路為什麼以前練不動？",
 en="Reducing the Dimensionality of Data with Neural Networks",
 authors="Geoffrey E. Hinton、Ruslan R. Salakhutdinov", venue="Science 期刊",
 url="https://doi.org/10.1126/science.1127647", level="進階", icon="funnel",
@@ -2291,7 +2326,7 @@ insight="先教網路把資料壓縮成短碼、再還原回來（自動編碼�
 metaphor="像學鋼琴先練音階再彈整首曲子：先把每一層的基本功練好，合起來才不會垮。",
 world="這篇常被視為深度學習重新出發的訊號之一。它的重要性不在壓縮本身，而是證明了「深」這條路走得通——後來方法換了，信心留下來了。",
 labs=["feature-selection", "resolution-recognition"])
-paper(era=0, slug="imagenet", year=2009, nick="為什麼先蓋題庫，比發明模型重要？",
+paper(era=1, slug="imagenet", year=2009, nick="為什麼先蓋題庫，比發明模型重要？",
 en="ImageNet: A Large-Scale Hierarchical Image Database",
 authors="Jia Deng、Wei Dong、Richard Socher、Li-Jia Li、Kai Li、Li Fei-Fei",
 venue="CVPR 2009", url="https://doi.org/10.1109/CVPR.2009.5206848", level="入門", icon="grid",
@@ -2301,7 +2336,7 @@ insight="用網路圖片加群眾標註，做出規模大一個量級、分類�
 metaphor="像先蓋一座全國統一的考場、印好題庫，再邀所有補習班來考試——誰的方法好，成績單說話。",
 world="ImageNet 競賽成了 2010 年代影像研究的擂台，2012 年 AlexNet 就是在這裡大幅領先。先有大題庫，才量得出大進步，這個順序很重要。",
 labs=["training-data-bias", "label-noise"])
-paper(era=1, slug="alexnet", year=2012, nick="2012 年，機器看圖為什麼突然大躍進？",
+paper(era=2, slug="alexnet", year=2012, nick="2012 年，機器看圖為什麼突然大躍進？",
 en="ImageNet Classification with Deep Convolutional Neural Networks",
 authors="Alex Krizhevsky、Ilya Sutskever、Geoffrey E. Hinton", venue="NeurIPS 2012",
 url="https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks",
@@ -2312,7 +2347,7 @@ insight="不手工設計特徵，讓深卷積網路自己從上百萬張圖裡�
 metaphor="像與其教學生背一百條辨認鳥類的口訣，不如給他看一百萬張鳥的照片，讓他自己長出眼力。",
 world="2012 年競賽的差距大到讓整個領域轉向：研究經費、人才與 GPU 採購都跟著改。深度學習從「少數人的堅持」變成主流，這一仗是轉捩點。",
 labs=["resolution-recognition", "training-data-bias"])
-paper(era=1, slug="word2vec", year=2013, nick="詞義為什麼能變成方向？",
+paper(era=2, slug="word2vec", year=2013, nick="詞義為什麼能變成方向？",
 en="Efficient Estimation of Word Representations in Vector Space",
 authors="Tomas Mikolov、Kai Chen、Greg Corrado、Jeffrey Dean", venue="ICLR 2013（arXiv 2013）",
 url="https://arxiv.org/abs/1301.3781", level="入門", icon="arrow",
@@ -2322,7 +2357,7 @@ insight="把任務簡化成「用周邊詞猜中心詞」之類的小遊戲，�
 metaphor="像看一個人的朋友圈猜他的個性：常跟「海邊、游泳、貝殼」一起出現的詞，多半跟夏天有關。",
 world="word2vec 讓 embedding 變成日常工具，搜尋、推薦、翻譯都用上。它也示範了：方法夠簡單夠快，影響力可以比複雜方法更大。",
 labs=["next-token-prediction", "token-cost"])
-paper(era=1, slug="gan", year=2014, nick="造假者和鑑定師對練，會發生什麼事？",
+paper(era=2, slug="gan", year=2014, nick="造假者和鑑定師對練，會發生什麼事？",
 en="Generative Adversarial Networks",
 authors="Ian J. Goodfellow 等", venue="NeurIPS 2014（arXiv 2014）",
 url="https://arxiv.org/abs/1406.2661", level="進階", icon="versus",
@@ -2332,7 +2367,7 @@ insight="不直接定義什麼叫像，把問題變成對抗遊戲：生成器�
 metaphor="像假鈔集團和驗鈔員互相進化：驗鈔員越厲害，假鈔就做得越真；假鈔越真，驗鈔員被迫再升級。",
 world="GAN 讓影像生成第一次看起來像回事，後來的人臉生成、影像修復都受它影響。它也提前示警：造假的成本會越來越低，查證要跟上。",
 labs=["deepfake-verification", "hallucination-check"])
-paper(era=1, slug="attention-bahdanau", year=2014, nick="翻譯時，機器為什麼要回頭看？",
+paper(era=2, slug="attention-bahdanau", year=2014, nick="翻譯時，機器為什麼要回頭看？",
 en="Neural Machine Translation by Jointly Learning to Align and Translate",
 authors="Dzmitry Bahdanau、Kyunghyun Cho、Yoshua Bengio", venue="ICLR 2015（arXiv 2014）",
 url="https://arxiv.org/abs/1409.0473", level="進階", icon="focus",
@@ -2342,7 +2377,7 @@ insight="不要只靠壓縮後的那一串數字；每翻一個詞，就即時�
 metaphor="像同聲傳譯員邊聽邊翻，眼睛隨時掃回講稿的對應段落，而不是先把整篇背下來再開口。",
 world="這就是注意力機制的起點。三年後 Transformer 把它放大成整個架構，今天的大型語言模型，骨子裡還是這個「回頭看」的動作。",
 labs=["context-window", "next-token-prediction"])
-paper(era=1, slug="resnet", year=2015, nick="網路越深為什麼反而越差？給它一條捷徑呢？",
+paper(era=2, slug="resnet", year=2015, nick="網路越深為什麼反而越差？給它一條捷徑呢？",
 en="Deep Residual Learning for Image Recognition",
 authors="Kaiming He、Xiangyu Zhang、Shaoqing Ren、Jian Sun", venue="CVPR 2016（arXiv 2015）",
 url="https://arxiv.org/abs/1512.03385", level="進階", icon="shortcut",
@@ -2352,7 +2387,7 @@ insight="在每組層旁邊加一條捷徑把輸入直接送到輸出，層只�
 metaphor="像改作文：與其整篇重寫，不如在原稿上用紅筆改幾處。原稿走捷徑保留下來，修改只負責變好。",
 world="ResNet 讓上百層的網路成為常態，捷徑（殘差連接）後來進了 Transformer 與幾乎所有深模型。它解決的是「深」本身的訓練問題。",
 labs=["overfitting", "draw-decision-boundary"])
-paper(era=1, slug="alphago", year=2016, nick="機器為什麼下得贏圍棋高手？",
+paper(era=2, slug="alphago", year=2016, nick="機器為什麼下得贏圍棋高手？",
 en="Mastering the Game of Go with Deep Neural Networks and Tree Search",
 authors="David Silver 等（Google DeepMind）", venue="Nature 期刊",
 url="https://doi.org/10.1038/nature16961", level="入門", icon="board",
@@ -2362,7 +2397,7 @@ insight="用深網路同時學兩件事：這盤棋誰佔優（價值）、下�
 metaphor="像一位棋手同時有直覺和計算：直覺先挑出值得看的幾手，計算再往深處驗證，而不是每手都算到底。",
 world="2016 年對李世乭的五番棋讓全世界看見 AI 的進展，圍棋界的下法也被重新檢視。它示範了深學習加搜尋的組合，後來延伸到更多決策問題。",
 labs=["agent-loop", "tool-selection"])
-paper(era=2, slug="transformer", year=2017, nick="為什麼機器突然讀得懂長文章？",
+paper(era=3, slug="transformer", year=2017, nick="為什麼機器突然讀得懂長文章？",
 en="Attention Is All You Need",
 authors="Ashish Vaswani 等", venue="NeurIPS 2017（arXiv 2017）",
 url="https://arxiv.org/abs/1706.03762", level="進階", icon="focus",
@@ -2372,7 +2407,7 @@ insight="只用注意力：每個詞直接和句中所有詞計算關聯，全�
 metaphor="像開會時全桌人同時聽見彼此，而不是傳話筒一個一個傳——誰跟誰有關，一眼掃完。",
 world="Transformer 成為之後幾乎所有大型語言模型的骨架，也擴散到影像與多模態。標題說「注意力就夠了」，後來的發展大致站在這句話上。",
 labs=["context-window", "next-token-prediction"])
-paper(era=2, slug="bert", year=2018, nick="先讀遍天下，再學專長——為什麼有效？",
+paper(era=3, slug="bert", year=2018, nick="先讀遍天下，再學專長——為什麼有效？",
 en="BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
 authors="Jacob Devlin、Ming-Wei Chang、Kenton Lee、Kristina Toutanova",
 venue="NAACL-HLT 2019（arXiv 2018）", url="https://arxiv.org/abs/1810.04805",
@@ -2383,7 +2418,7 @@ insight="預訓練階段遮住一些詞讓模型猜，逼它同時看左右文�
 metaphor="像先讓學生廣泛閱讀打好語文底子，之後考閱讀測驗、寫摘要、改錯字，都不用從認字教起。",
 world="「預訓練＋微調」成為語言模型的標準流程，搜尋引擎也用上 BERT 理解查詢。後來的 GPT 路線不同，但打底再專精的觀念是共通的。",
 labs=["next-token-prediction", "search-ranking"])
-paper(era=2, slug="gender-shades", year=2018, nick="為什麼人臉辨識對某些人不公平？",
+paper(era=3, slug="gender-shades", year=2018, nick="為什麼人臉辨識對某些人不公平？",
 en="Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification",
 authors="Joy Buolamwini、Timnit Gebru", venue="FAccT 2018（PMLR 論文集）",
 url="https://proceedings.mlr.press/v81/buolamwini18a.html", level="入門", icon="faces",
@@ -2393,7 +2428,7 @@ insight="自己建立膚色與性別交叉分組的測試集，逐組量錯誤�
 metaphor="像藥廠只公布平均療效，卻不說對某個族群幾乎無效——平均數可以把傷害藏得很好。",
 world="這篇是批判線的代表：它逼產業正視訓練資料與測試資料的代表性，之後多家廠商改進並公開分組成績。提醒讀者：看到準確率，先問「對誰的準確率」。",
 labs=["face-recognition-threshold", "fairness-metrics"])
-paper(era=2, slug="scaling-laws", year=2020, nick="模型變大，變強多少能先算出來嗎？",
+paper(era=3, slug="scaling-laws", year=2020, nick="模型變大，變強多少能先算出來嗎？",
 en="Scaling Laws for Neural Language Models",
 authors="Jared Kaplan 等", venue="arXiv 2020",
 url="https://arxiv.org/abs/2001.08361", level="進階", icon="curve",
@@ -2403,7 +2438,7 @@ insight="系統地量測不同規模下的表現，發現誤差隨規模平滑�
 metaphor="像知道跑者每多練一個月能快幾秒，教練就能排訓練計畫，而不是盲目加量。",
 world="這條規律讓「把模型做大」從賭注變成工程決策，也點燃了算力競賽。後來研究修正了配比（資料要跟著變多），但可預測性這個核心留了下來。",
 labs=["cost-speed-quality", "token-cost"])
-paper(era=2, slug="gpt3", year=2020, nick="給幾個例子，AI 為什麼就會做新任務？",
+paper(era=3, slug="gpt3", year=2020, nick="給幾個例子，AI 為什麼就會做新任務？",
 en="Language Models are Few-Shot Learners",
 authors="Tom B. Brown 等", venue="NeurIPS 2020（arXiv 2020）",
 url="https://arxiv.org/abs/2005.14165", level="入門", icon="chat",
@@ -2413,7 +2448,7 @@ insight="把模型放大到前所未有的規模後發現：任務說明和範�
 metaphor="像一位讀過很多書的助理：不用送他去上課，你示範兩次格式，他就照著辦。",
 world="GPT-3 讓「寫 prompt」變成一種技能，也讓大眾第一次摸到大型語言模型的能力與毛病：會接話、會犯錯、需要查證。後來的聊天助理站在這條路上。",
 labs=["prompt-specificity", "temperature-sampling"])
-paper(era=2, slug="ddpm", year=2020, nick="從一團噪點，怎麼洗出一張圖？",
+paper(era=3, slug="ddpm", year=2020, nick="從一團噪點，怎麼洗出一張圖？",
 en="Denoising Diffusion Probabilistic Models",
 authors="Jonathan Ho、Ajay Jain、Pieter Abbeel", venue="NeurIPS 2020（arXiv 2020）",
 url="https://arxiv.org/abs/2006.11239", level="進階", icon="noise",
@@ -2423,7 +2458,7 @@ insight="把生成拆成很多小步：每一步只去掉一點點噪點，模�
 metaphor="像修復一張被雪花干擾的照片：一次清一點、清很多次，最後畫面浮現出來。",
 world="擴散成為影像生成的主流路線，後來的文字生圖工具多半建立在它之上。代價是生成要跑很多步，速度與成本變成新的課題。",
 labs=["deepfake-verification", "resolution-recognition"])
-paper(era=3, slug="clip", year=2021, nick="圖和文為什麼能放進同一個座標系？",
+paper(era=4, slug="clip", year=2021, nick="圖和文為什麼能放進同一個座標系？",
 en="Learning Transferable Visual Models From Natural Language Supervision",
 authors="Alec Radford 等", venue="ICML 2021（arXiv 2021）",
 url="https://arxiv.org/abs/2103.00020", level="進階", icon="align",
@@ -2433,7 +2468,7 @@ insight="拿大量「圖片＋說明文字」配對來學對齊：配對的圖�
 metaphor="像圖書館員把每張照片和它的說明卡放在同一個櫃子裡，之後你念說明，他就抽得出照片。",
 world="CLIP 成為多模態的基礎零件：文字生圖用它理解 prompt，看圖說話的模型用它當眼睛。它也提醒：網路資料的偏見會一起被學進去。",
 labs=["resolution-recognition", "search-ranking"])
-paper(era=3, slug="alphafold2", year=2021, nick="蛋白質的形狀，為什麼 AI 猜得出來？",
+paper(era=4, slug="alphafold2", year=2021, nick="蛋白質的形狀，為什麼 AI 猜得出來？",
 en="Highly Accurate Protein Structure Prediction with AlphaFold",
 authors="John Jumper 等（DeepMind）", venue="Nature 期刊",
 url="https://doi.org/10.1038/s41586-021-03819-2", level="入門", icon="fold",
@@ -2443,7 +2478,7 @@ insight="把注意力架構用在序列與結構的關係上，讓模型從已�
 metaphor="像只看一條項鍊的珠子順序，就猜出它打結後的三維形狀——而且猜得跟實測幾乎一樣。",
 world="AlphaFold2 之後，預測結構大量公開，藥物與生物研究的工作方式被改寫。它示範了 AI 在科學問題上的價值，也示範了驗證的重要：成績是在公開競賽與實驗對照下成立的。",
 labs=["data-leakage", "hallucination-check"])
-paper(era=3, slug="stochastic-parrots", year=2021, nick="會說話，為什麼不等於懂？",
+paper(era=4, slug="stochastic-parrots", year=2021, nick="會說話，為什麼不等於懂？",
 en="On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?",
 authors="Emily M. Bender、Timnit Gebru、Angelina McMillan-Major、Shmargaret Shmitchell",
 venue="FAccT 2021（ACM）", url="https://doi.org/10.1145/3442188.3445922", level="入門", icon="parrot",
@@ -2453,7 +2488,7 @@ insight="把問題攤開來算：資料從哪來、代表誰、成本多少、�
 metaphor="鸚鵡能把「我愛你」說得字正腔圓，但你不會因此相信它懂愛——流利和理解是兩回事。",
 world="「隨機鸚鵡」成為討論語言模型時繞不開的詞，也引發產業內的公開爭議。提醒讀者：用得越順手，越要記得它是在接話，不是在負責。",
 labs=["hallucination-check", "training-data-bias"])
-paper(era=3, slug="instructgpt", year=2022, nick="AI 很會接話，為什麼還要教它聽人話？",
+paper(era=4, slug="instructgpt", year=2022, nick="AI 很會接話，為什麼還要教它聽人話？",
 en="Training Language Models to Follow Instructions with Human Feedback",
 authors="Long Ouyang 等", venue="NeurIPS 2022（arXiv 2022）",
 url="https://arxiv.org/abs/2203.02155", level="進階", icon="thumbs",
@@ -2463,7 +2498,7 @@ insight="先收集人類示範的回答微調，再讓人類替多個回答排�
 metaphor="像訓練客服人員：先看範例，再由主管逐通電話打分數，久了就知道什麼樣的回答才算幫上忙。",
 world="這套人類回饋流程成為聊天助理的標準配備。它的限制也很清楚：人類排序的品質與偏見，會直接變成模型的行為。",
 labs=["human-approval-gates", "prompt-specificity"])
-paper(era=3, slug="latent-diffusion", year=2022, nick="文字生圖為什麼突然跑得起、玩得起？",
+paper(era=4, slug="latent-diffusion", year=2022, nick="文字生圖為什麼突然跑得起、玩得起？",
 en="High-Resolution Image Synthesis with Latent Diffusion Models",
 authors="Robin Rombach、Andreas Blattmann、Dominik Lorenz、Patrick Esser、Björn Ommer",
 venue="CVPR 2022（arXiv 2021）", url="https://arxiv.org/abs/2112.10752",
@@ -2474,7 +2509,7 @@ insight="先用自動編碼器把圖壓成精簡的潛在表示，擴散在小�
 metaphor="像先把大行李壓縮打包再搬運，到目的地再打開——搬的過程輕鬆很多，東西還是一樣的。",
 world="這條路線後來成為 Stable Diffusion 等工具的基礎，文字生圖從實驗室走進大眾電腦。便宜也帶來濫用問題：假圖的生產成本一起降下來了。",
 labs=["deepfake-verification", "copyright-citation"])
-paper(era=4, slug="llama", year=2023, nick="權重公開之後，發生了什麼事？",
+paper(era=5, slug="llama", year=2023, nick="權重公開之後，發生了什麼事？",
 en="LLaMA: Open and Efficient Foundation Language Models",
 authors="Hugo Touvron 等（Meta）", venue="arXiv 2023",
 url="https://arxiv.org/abs/2302.13971", level="進階", icon="open",
@@ -2484,7 +2519,7 @@ insight="證明用公開資料、把訓練配比調好，較小的模型可以�
 metaphor="像把食譜和半成品一起公開：各家廚房都能接著改良，進步的速度突然變快。",
 world="權重釋出後，開源社群在幾個月內長出大量衍生模型與工具，本機跑大模型變成常態。開放的另一面是濫用防線變薄，這個帳至今還在算。",
 labs=["cost-speed-quality", "token-cost"])
-paper(era=4, slug="llava", year=2023, nick="語言模型為什麼能看圖說話？",
+paper(era=5, slug="llava", year=2023, nick="語言模型為什麼能看圖說話？",
 en="Visual Instruction Tuning",
 authors="Haotian Liu、Chunyuan Li、Qingyang Wu、Yong Jae Lee", venue="NeurIPS 2023（arXiv 2023）",
 url="https://arxiv.org/abs/2304.08485", level="進階", icon="eye",
@@ -2494,7 +2529,7 @@ insight="用 CLIP 當眼睛、把影像特徵投影進語言模型的空間，�
 metaphor="像幫一位很會說話的人配上眼鏡，再陪他練習描述眼前的東西，練久了就能看圖回答。",
 world="LLaVA 示範了多模態助理的平民化路線，之後開源看圖模型大量出現。看得見不等於看得準：細節誤認與幻覺，是這類模型要持續查證的地方。",
 labs=["resolution-recognition", "ocr-degradation"])
-paper(era=4, slug="dpo", year=2023, nick="教 AI 偏好好回答，為什麼不用繞遠路？",
+paper(era=5, slug="dpo", year=2023, nick="教 AI 偏好好回答，為什麼不用繞遠路？",
 en="Direct Preference Optimization: Your Language Model Is Secretly a Reward Model",
 authors="Rafael Rafailov、Archit Sharma、Eric Mitchell、Stefano Ermon、Christopher D. Manning、Chelsea Finn",
 venue="NeurIPS 2023（arXiv 2023）", url="https://arxiv.org/abs/2305.18290",
@@ -2507,7 +2542,7 @@ world="DPO 讓對齊微調變成一般團隊做得起的事，開源模型的品
 labs=["human-approval-gates", "spec-acceptance"])
 
 # 現象節點（問題驅動，論文只是路標）
-paper(era=3, slug="when-multilingual", year=2022, nick="AI 什麼時候開始講全世界的語言？",
+paper(era=4, slug="when-multilingual", year=2022, nick="AI 什麼時候開始講全世界的語言？",
  en="NLLB-200（2022-07-06）→ ChatGPT 多語言｜路標：mT5（2020）",
  authors="Meta 官方公告 New AI Model Translates 200 Languages",
  venue="Meta", url="https://about.fb.com/news/2022/07/new-meta-ai-model-translates-200-languages-making-technology-more-accessible/",
@@ -2518,7 +2553,7 @@ paper(era=3, slug="when-multilingual", year=2022, nick="AI 什麼時候開始講
  metaphor="像櫃檯突然配了一位通曉 200 種語言的翻譯員：你用母語說話，他用母語回你，中間不用再過一手英文。",
  world="語言門檻下降，知識與工具第一次大規模跨過英文牆。但小語言的資料仍少、錯誤仍多，翻譯品質的差距還在——「不落下任何語言」是目標，不是已完成。",
  labs=["token-cost", "context-window"])
-paper(era=3, slug="when-ai-listening", year=2022, nick="AI 什麼時候開始聽得懂人話？",
+paper(era=4, slug="when-ai-listening", year=2022, nick="AI 什麼時候開始聽得懂人話？",
  en="Whisper（2022-09-21 開源）→ GPT-4o 即時語音（2024）",
  authors="OpenAI 官方公告 Introducing Whisper",
  venue="OpenAI", url="https://openai.com/index/whisper/",
@@ -2529,7 +2564,7 @@ paper(era=3, slug="when-ai-listening", year=2022, nick="AI 什麼時候開始聽
  metaphor="像一位在菜市場長大的聽寫員：環境再吵、口音再重，他大多聽得懂，還能順手翻成英文。",
  world="逐字稿、字幕、會議紀錄的成本直接掉下來，聽障者與跨語言溝通都受惠。提醒：Whisper 偶爾會在靜音處「幻聽」出不存在的句子，重要紀錄仍要人工核對。",
  labs=["speech-noise", "hallucination-check"])
-paper(era=3, slug="why-chatgpt", year=2022, nick="為什麼 ChatGPT 讓大家覺得這麼厲害？",
+paper(era=4, slug="why-chatgpt", year=2022, nick="為什麼 ChatGPT 讓大家覺得這麼厲害？",
  en="ChatGPT（2022-11-30 上線）｜路標：GPT-3、InstructGPT", authors="OpenAI 官方公告 Introducing ChatGPT",
  venue="OpenAI", url="https://openai.com/index/chatgpt/", level="入門", icon="chat",
  one="不是單一發明：大模型規模＋指令微調＋聊天介面，把能力變成人人打開就能用。",
@@ -2538,7 +2573,7 @@ paper(era=3, slug="why-chatgpt", year=2022, nick="為什麼 ChatGPT 讓大家覺
  metaphor="像一台性能很好的引擎終於裝上方向盤和座椅：引擎早就有了，整台車能開上路，大家才驚呼。",
  world="2022 年 11 月 30 日上線後，ChatGPT 幾天內湧入大量使用者，AI 從科技新聞變成日常話題。厲害的感受來自「第一次親手用到」，也來自它真的會犯錯——查證變成全民課題。",
  labs=["prompt-specificity", "hallucination-check"])
-paper(era=3, slug="why-ai-art-boom", year=2022, nick="為什麼 AI 畫圖突然爆紅？",
+paper(era=4, slug="why-ai-art-boom", year=2022, nick="為什麼 AI 畫圖突然爆紅？",
  en="Stable Diffusion / Midjourney（2022）｜路標：CLIP、潛在擴散", authors="Stability AI 等公開釋出",
  venue="產品現象", url="https://arxiv.org/abs/2112.10752", level="入門", icon="noise",
  one="打一句話就生圖、模型又能下載回家跑，畫圖第一次變成人人能玩的即時玩具。",
@@ -2547,7 +2582,7 @@ paper(era=3, slug="why-ai-art-boom", year=2022, nick="為什麼 AI 畫圖突然�
  metaphor="像相機從暗房搬進手機：不是攝影原理變了，是成本和門檻一起掉下來，人人開始拍。",
  world="2022 年下半年，AI 圖像在社群洗版，插畫與設計行業首當其衝，版權與假圖問題跟著浮上檯面。爆紅的原因一半是技術，一半是「我也能玩」。",
  labs=["deepfake-verification", "copyright-citation"])
-paper(era=4, slug="why-hallucination", year=2023, nick="為什麼 AI 會一本正經胡說八道？",
+paper(era=5, slug="why-hallucination", year=2023, nick="為什麼 AI 會一本正經胡說八道？",
  en="幻覺現象｜路標：隨機鸚鵡、GPT-3", authors="現象整理（路標論文見頁尾）",
  venue="科普節點", url="https://doi.org/10.1145/3442188.3445922", level="入門", icon="parrot",
  one="它被訓練成「接出最像樣的下一句」，不是「說出查證過的事實」，流利和正確是兩回事。",
@@ -2556,7 +2591,7 @@ paper(era=4, slug="why-hallucination", year=2023, nick="為什麼 AI 會一本�
  metaphor="像一位口才極好的即興演員：台詞接得天衣無縫，但你不能拿他的即興台詞當新聞稿。",
  world="幻覺讓「查證」成為使用 AI 的基本功：引用要查得到、數字要對得上。檢索增強、人類回饋都在緩解它，但目前沒有任何方法保證零幻覺。",
  labs=["hallucination-check", "next-token-prediction"])
-paper(era=4, slug="why-open-source-fast", year=2023, nick="為什麼開源模型追這麼快？",
+paper(era=5, slug="why-open-source-fast", year=2023, nick="為什麼開源模型追這麼快？",
  en="LLaMA 之後（2023）｜路標：LLaMA、DPO", authors="Meta 等公開權重與社群",
  venue="產品現象", url="https://arxiv.org/abs/2302.13971", level="入門", icon="open",
  one="權重一公開，全球社群同時接力改良；加上對齊方法變便宜，差距以月為單位縮小。",
@@ -2565,7 +2600,7 @@ paper(era=4, slug="why-open-source-fast", year=2023, nick="為什麼開源模型
  metaphor="像食譜公開後，全世界的廚房同時試做改良：原創者的領先還在，但家常版很快就到處都是。",
  world="開源讓學生與中小團隊能在本機跑模型、自己掌控資料。另一面是濫用防線變薄、安全責任分散，這筆帳至今還在算。",
  labs=["cost-speed-quality", "token-cost"])
-paper(era=4, slug="when-ai-agents", year=2023, nick="什麼時候大家開始談 AI 代理？",
+paper(era=5, slug="when-ai-agents", year=2023, nick="什麼時候大家開始談 AI 代理？",
  en="AutoGPT / BabyAGI（2023-03）→ MCP（2024-11-25）｜路標：ReAct（2022）",
  authors="Anthropic 官方公告 Introducing the Model Context Protocol 等",
  venue="Anthropic／開源社群", url="https://www.anthropic.com/news/model-context-protocol",
@@ -2577,7 +2612,7 @@ paper(era=4, slug="when-ai-agents", year=2023, nick="什麼時候大家開始談
  world="之後電腦操作與 coding agent 逐漸實用化，代理從演示變成工作流的一部分。風險也同步放大：能做事的 AI，更需要權限閘門與人工核准。",
  labs=["agent-loop", "human-approval-gates"])
 
-paper(era=3, slug="when-ai-coding", year=2021, nick="AI 什麼時候開始會寫程式？",
+paper(era=4, slug="when-ai-coding", year=2021, nick="AI 什麼時候開始會寫程式？",
  en="Muse（2021-06-29 預覽）｜路標：Codex、GPT-3",
  authors="GitHub 官方公告 Introducing GitHub Copilot: your AI pair programmer",
  venue="GitHub／OpenAI", url="https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/",
@@ -2588,7 +2623,7 @@ paper(era=3, slug="when-ai-coding", year=2021, nick="AI 什麼時候開始會寫
  metaphor="像一位坐在旁邊的搭檔：你說「這裡要把名單排序」，他先寫一版給你，你改兩行就能用。",
  world="程式設計的工作型態被改寫：產出變快，但看懂、測試、負責的人還是你。AI 寫的程式也會錯、也可能抄到不該抄的，審稿能力變得比打字速度重要。",
  labs=["spec-acceptance", "prompt-specificity"])
-paper(era=4, slug="when-long-context", year=2024, nick="AI 什麼時候開始一次讀完整本書？",
+paper(era=5, slug="when-long-context", year=2024, nick="AI 什麼時候開始一次讀完整本書？",
  en="Gemini 1.5 Pro（2024-02-15，100 萬 token）｜路標：GPT-4 Turbo 128K（2023）",
  authors="Google 官方部落格 Introducing Gemini 1.5",
  venue="Google", url="https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/",
@@ -2599,7 +2634,7 @@ paper(era=4, slug="when-long-context", year=2024, nick="AI 什麼時候開始一
  metaphor="像桌面從一張 A4 紙換成整面牆：所有資料同時攤開，問題可以跨文件問，不用一頁一頁翻給他看。",
  world="長文件問答、整庫程式理解、長影片摘要變成日常。但讀得下不等於讀得準，塞越多雜訊答案越容易偏，挑資料的功夫還在人身上。",
  labs=["context-window", "token-cost"])
-paper(era=4, slug="when-ai-video", year=2024, nick="AI 什麼時候開始會拍影片？",
+paper(era=5, slug="when-ai-video", year=2024, nick="AI 什麼時候開始會拍影片？",
  en="Sora（2024-02-15 發表，2024-12-09 上市）｜路標：擴散模型、Transformer",
  authors="OpenAI 技術報告 Video generation models as world simulators",
  venue="OpenAI", url="https://openai.com/index/video-generation-models-as-world-simulators/",
@@ -2610,7 +2645,7 @@ paper(era=4, slug="when-ai-video", year=2024, nick="AI 什麼時候開始會拍�
  metaphor="像一位沒睡醒的攝影師：畫面漂亮、鏡頭流暢，但仔細看，手指數量和物理規則偶爾對不上。",
  world="廣告、短影音、教學示範的製作成本被改寫，假影片的門檻也一起掉下來。看影片先問來源，從此是基本功。",
  labs=["deepfake-verification", "resolution-recognition"])
-paper(era=4, slug="when-edge-ai", year=2024, nick="AI 什麼時候小到能跑進手機？",
+paper(era=5, slug="when-edge-ai", year=2024, nick="AI 什麼時候小到能跑進手機？",
  en="Phi-3 mini（2024-04-23）＋ Apple Intelligence（2024-06-10）",
  authors="Microsoft Phi-3 技術報告（arXiv:2404.14219）",
  venue="Microsoft／Apple", url="https://arxiv.org/abs/2404.14219",
@@ -2621,7 +2656,7 @@ paper(era=4, slug="when-edge-ai", year=2024, nick="AI 什麼時候小到能跑�
  metaphor="像把百科全書濃縮成一本口袋手冊：查不了所有事，但常見問題翻開就有，不用打電話回總部。",
  world="手機、筆電、Jetson 這類邊緣裝置開始本機跑 AI：快、省電、資料不出門。代價是小模型知識與推理有限，難題仍要交給雲端大模型——大小分工成為常態。",
  labs=["cost-speed-quality", "token-cost"])
-paper(era=4, slug="when-reasoning", year=2024, nick="AI 什麼時候學會想久一點再回答？",
+paper(era=5, slug="when-reasoning", year=2024, nick="AI 什麼時候學會想久一點再回答？",
  en="OpenAI o1（2024-09-12）｜路標：思維鏈（2022）",
  authors="OpenAI 官方公告 Learning to reason with LLMs",
  venue="OpenAI", url="https://openai.com/index/learning-to-reason-with-llms/",
@@ -2632,7 +2667,7 @@ paper(era=4, slug="when-reasoning", year=2024, nick="AI 什麼時候學會想久
  metaphor="像學生從「舉手搶答」變成「先在草稿紙算完再舉手」：慢一點，但難題答對率完全不同。",
  world="推理模型讓 AI 在數學、程式、科學分析上跨了一大步，也開啟「想越久越準」的新競賽。提醒：想很久不等於想得對，草稿再長，結論仍要驗證。",
  labs=["task-decomposition", "hallucination-check"])
-paper(era=4, slug="when-computer-use", year=2024, nick="AI 什麼時候開始能操作我們的電腦？",
+paper(era=5, slug="when-computer-use", year=2024, nick="AI 什麼時候開始能操作我們的電腦？",
  en="Claude computer use（2024-10-22）→ Project Mariner（2024-12-11）→ OpenAI Operator（2025-01-23）",
  authors="Anthropic 官方公告 Introducing computer use, a new Claude 3.5 Sonnet, and Claude 3.5 Haiku",
  venue="Anthropic／Google／OpenAI", url="https://www.anthropic.com/news/3-5-models-and-computer-use",
@@ -2643,7 +2678,7 @@ paper(era=4, slug="when-computer-use", year=2024, nick="AI 什麼時候開始能
  metaphor="像一位坐在你電腦前的新助理：他看得懂螢幕、用得了滑鼠鍵盤，但動作慢、偶爾點錯，付款和登入這種事你還是得自己來。",
  world="電腦操作讓代理從「會呼叫工具」變成「能用任何給人用的軟體」，自動化第一次不需要軟體配合。代價是慢、會點錯、可能被網頁內容騙，所以付款、登入、送出這類動作，仍要人確認把關。",
  labs=["agent-loop", "human-approval-gates"])
-paper(era=4, slug="when-deep-research", year=2025, nick="AI 什麼時候開始會自己做研究？",
+paper(era=5, slug="when-deep-research", year=2025, nick="AI 什麼時候開始會自己做研究？",
  en="OpenAI deep research（2025-02-02）｜路標：o1 推理、代理迴圈",
  authors="OpenAI 官方公告 Introducing deep research",
  venue="OpenAI", url="https://openai.com/index/introducing-deep-research/",
@@ -2654,7 +2689,7 @@ paper(era=4, slug="when-deep-research", year=2025, nick="AI 什麼時候開始�
  metaphor="像交代一位研究助理：「去把這件事查清楚」——他自己跑圖書館、做筆記，回來交一份有出處的報告，而不是一句話。",
  world="知識工作的起點被改寫：人從「自己查」變成「出題＋審報告」。報告寫得再完整，引用的來源仍可能被誤讀，關鍵結論要點開原文核對。",
  labs=["search-ranking", "agent-loop"])
-paper(era=4, slug="when-world-model", year=2025, nick="AI 什麼時候開始在腦中模擬整個世界？",
+paper(era=5, slug="when-world-model", year=2025, nick="AI 什麼時候開始在腦中模擬整個世界？",
  en="World Models（2018）→ JEPA（2023）→ Genie 3（2025-08-05）",
  authors="Google DeepMind 官方部落格 Genie 3: A new frontier for world models",
  venue="Google DeepMind", url="https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/",
@@ -2665,7 +2700,7 @@ paper(era=4, slug="when-world-model", year=2025, nick="AI 什麼時候開始在�
  metaphor="像飛行員的模擬艙：先在假世界裡練到熟，再上真飛機。只是現在的模擬艙，物理規則還偶爾寫錯。",
  world="世界模型被視為機器人與具身 AI 的關鍵拼圖：能在想像中試錯，就不必在現實中付學費。誠實說：目前只能維持數分鐘、物理不完美，這條路還沒走完，不是已完成的能力。",
  labs=["agent-loop", "resolution-recognition"])
-paper(era=4, slug="why-nano-banana", year=2025, nick="為什麼 Google Nano Banana 改圖這麼厲害？",
+paper(era=5, slug="why-nano-banana", year=2025, nick="為什麼 Google Nano Banana 改圖這麼厲害？",
  en="Nano Banana（Gemini 2.5 Flash Image，2025-08-26）｜路標：CLIP、擴散、多模態",
  authors="Google 官方部落格 Nano Banana: Image editing in Google Gemini gets a major upgrade",
  venue="Google", url="https://blog.google/products-and-platforms/products/gemini/updated-image-editing-model/",
@@ -2676,6 +2711,119 @@ paper(era=4, slug="why-nano-banana", year=2025, nick="為什麼 Google Nano Bana
  metaphor="像一位記得住模特兒長相的修圖師：你說「換背景、保留本人」，他改的是背景，不是把人也換掉。",
  world="改圖門檻掉下來，創作與惡搞同時變容易。Google 表示 Gemini app 生成或編輯的圖片帶有可見浮水印與 SynthID 數位浮水印——看圖先問來源，變得更重要。",
  labs=["deepfake-verification", "resolution-recognition"])
+
+paper(era=0, slug="dartmouth-1956", year=1956, nick="「AI」這個詞，是誰在什麼時候取的？",
+en="Dartmouth Workshop：Artificial Intelligence 一詞誕生", authors="John McCarthy、Marvin Minsky、Nathaniel Rochester、Claude Shannon 等",
+venue="達特茅斯學院暑期研討會（1956 年夏）", url="https://en.wikipedia.org/wiki/Dartmouth_workshop",
+level="入門", icon="spark",
+one="1956 年夏天，幾位學者在達特茅斯開了兩個月的會，替這個新領域取了名：Artificial Intelligence。",
+stuck="在此之前，研究者用的是「自動機」「複雜資訊處理」等各說各話的名字。John McCarthy 在 1955 年的提案裡創造了 artificial intelligence 這個詞，想把「讓機器表現出智慧」變成一個正式的研究題目。",
+insight="會議本身沒有做出驚天動地的機器，重要的是命名與集結：它讓一群人相信「智慧可以被描述、被模擬」，並把這個信念變成一個學門。樂觀程度現在看很驚人——提案認為一個夏天、十個人，就能在這幾個問題上取得重大進展。",
+metaphor="像幫一個還沒出生的孩子先取好名字、辦好戶口：名字有了，人就會聚過來，故事才開始。",
+world="達特茅斯會議被視為 AI 的誕生日。後來的起起落落——兩次 AI Winter、深度學習爆發——都在這個名字底下發生。知道起點，才看得懂為什麼這門學問總在「馬上就要成了」和「被打入冷宮」之間擺盪。",
+labs=["agent-loop", "next-token-prediction"])
+paper(era=0, slug="general-problem-solver", year=1957, nick="第一個想「什麼問題都能解」的程式，長什麼樣？",
+en="General Problem Solver（GPS）", authors="Allen Newell、Herbert A. Simon、J. C. Shaw",
+venue="RAND／卡內基理工學院", url="https://en.wikipedia.org/wiki/General_Problem_Solver",
+level="進階", icon="maze",
+one="GPS 不專解某一種題：給它目標與現況的差距，它就自己找能縮小差距的步驟。",
+stuck="早期的程式都是一題一解法。Newell 與 Simon 想問更大的問題：人解題時用的那套通用方法——比較現況與目標、找差異、挑能減少差異的動作——能不能寫成程式，拿去解各種問題？",
+insight="手段—目的分析（means-ends analysis）：不斷問「我在哪、目標在哪、差在哪、哪個操作能縮小這個差」，差太大就先設子目標。這套迴圈後來出現在無數規劃與搜尋系統裡。",
+metaphor="像搬家時的大方向感：先把東西全搬進新家（大目標），再逐間整理（子目標），每一步都朝「跟理想狀態的差距變小」走。",
+world="GPS 證明了符號推理可以解邏輯與謎題，但也很快撞牆：真實世界的問題差距沒那麼好定義。今天的 AI 代理在拆任務、設子目標時，用的仍是這個老想法的新版本。",
+labs=["task-decomposition", "agent-loop"])
+paper(era=0, slug="ai-winter", year=1974, nick="AI 為什麼兩度被打入冷宮？",
+en="AI Winter：1974 與 1987 年的兩次寒冬", authors="Lighthill Report（1973，英國）；專家系統泡沫破裂（1980 年代末）",
+venue="AI 史", url="https://en.wikipedia.org/wiki/AI_winter",
+level="入門", icon="snow",
+one="承諾開太滿、成果跟不上，經費就被抽走——AI 史上發生過兩次，整整凍了十幾年。",
+stuck="1960 年代的樂觀預言（幾年內機器翻譯、通用智慧）一一落空。1973 年英國的 Lighthill 報告直言 AI 沒兌現承諾，政府大幅削減經費；1980 年代專家系統熱潮再起，但系統脆弱、維護昂貴，1987 年專用硬體市場崩盤，第二次寒冬來臨。",
+insight="寒冬的教訓不是「AI 不行」，而是「承諾要跟證據走」。每次回暖，都靠新的實證結果（而不是新的口號）把經費與人才拉回來。",
+metaphor="像一家餐廳開幕前吹噓米其林三星，客人來了發現菜還沒做好——不是廚藝沒救，是期待管理失敗，之後好幾年沒人敢投資。",
+world="理解 AI Winter，就理解今天為什麼要看證據：benchmark、實測、限制條件寫清楚。這也是本站每個節點都附來源、標未確認的原因——歷史教過我們，話說太滿的代價。",
+labs=["hallucination-check", "spec-acceptance"])
+paper(era=0, slug="deep-blue", year=1997, nick="機器下贏西洋棋王，靠的是智慧還是蠻力？",
+en="IBM Deep Blue vs Garry Kasparov（1997）", authors="IBM Deep Blue 團隊",
+venue="1997 年 5 月，紐約六局賽", url="https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov",
+level="入門", icon="board",
+one="Deep Blue 以 3.5 比 2.5 擊敗世界冠軍 Kasparov，靠的是專用晶片的海量搜尋，不是學習。",
+stuck="西洋棋的局面分支太多，通用電腦算不完。IBM 的做法是把棋步搜尋做進專用晶片，每秒評估約 2 億個局面，再加上棋手們手工調校的評估函數。",
+insight="這是「工程蠻力＋領域知識」的勝利：不學習、不理解，純粹算得比人快、看得比人遠。它證明在規則清楚、能搜尋的問題上，機器可以贏人類冠軍——但換個遊戲就要重做一台。",
+metaphor="像一位把所有棋譜都背下來、計算快如閃電的選手：贏得堂堂正正，但你問他為什麼這樣下，他答不出來。",
+world="Deep Blue 是 Perception AI 之前的高峰，也劃出界線：搜尋能贏棋盤，贏不了需要感知與學習的真實世界。二十年後 AlphaGo 用學習補上這一課，路線完全不同。",
+labs=["agent-loop", "cost-speed-quality"])
+paper(era=1, slug="how-ai-learns", year=2000, nick="AI 到底怎麼學？五種學法一次看懂",
+en="監督式／非監督／半監督／強化／模仿學習", authors="機器學習基本分類（教科書概念）",
+venue="概念節點", url="https://en.wikipedia.org/wiki/Machine_learning",
+level="入門", icon="school",
+one="有答案可對照、沒答案自己找規律、邊做邊被獎懲、看示範學——AI 的學法就這幾大類。",
+stuck="新聞裡的「AI 學習」好像什麼都能學，但學法不同、需要的資料完全不同：有些要大量人工標註，有些要能試錯的環境，有些只要示範。分不清，就分不清一個 AI 系統的成本與限制在哪。",
+insight="監督式：給題目＋標準答案（垃圾郵件分類）。非監督：只給資料，自己分群找結構（顧客分群）。半監督：少量答案＋大量無標資料一起用。強化學習：做動作、拿獎懲回饋，學長期策略（下棋、機器人）。模仿學習：看專家示範照著做（機器人學抓取）。",
+metaphor="監督式像有解答的習題本；非監督像把一箱照片自己分類；強化學習像訓練狗狗，作對給零食；模仿學習像跟著師傅看他怎麼做菜。",
+world="今天的大模型是混血：先非監督式預訓練讀遍天下，再監督式微調學聽話，最後用強化學習式的回饋對齊偏好。看懂五種學法，就看懂一個 AI 產品背後在燒什麼資料。",
+labs=["label-noise", "training-data-bias"])
+paper(era=2, slug="vae", year=2013, nick="把圖片壓成一團機率，再抽樣生新圖？",
+en="Auto-Encoding Variational Bayes（VAE）", authors="Diederik P. Kingma、Max Welling",
+venue="ICLR 2014（arXiv 2013）", url="https://arxiv.org/abs/1312.6114",
+level="進階", icon="funnel",
+one="VAE 把每張圖壓成「一小團可能的位置」，從那團裡抽樣，就能生出沒見過的新圖。",
+stuck="生成模型想學「資料長什麼樣」，但直接描述分佈太難。2013 年前後，生成這條線需要一個能訓練、能抽樣、數學上站得住的方法。",
+insight="編碼器不輸出一個點，而輸出一團機率（平均＋範圍）；解碼器從團裡抽一個點還原。訓練同時逼還原要像、那團分布要規整，於是整個空間變得可以抽樣生成。",
+metaphor="像把每張臉記成「大概在這區、誤差這麼大」，之後在這一區隨機指一個位置，就能畫出一張似曾相識的新臉。",
+world="VAE 與隔年的 GAN 是生成模型的雙子星：VAE 穩定但糊、GAN 銳利但難訓。後來的擴散模型與多模態生成，都站在這兩條線的肩膀上；生成模型演進圖上，2014 年的 VAE 與 GAN 是起點。",
+labs=["resolution-recognition", "feature-selection"])
+paper(era=2, slug="perception-ai", year=2015, nick="機器看圖，分三種任務：是什麼、在哪、邊界在哪？",
+en="Perception AI：分類／偵測／分割（YOLO、Mask R-CNN、SAM）", authors="Joseph Redmon 等（YOLO, 2015）；Kaiming He 等（Mask R-CNN, 2017）；Meta（SAM, 2023）",
+venue="CVPR 等", url="https://arxiv.org/abs/1506.02640",
+level="入門", icon="boxes",
+one="圖像分類回答「這是什麼」，物件偵測回答「在哪」，圖像分割回答「邊界到哪」——Perception AI 的三件基本功。",
+stuck="AlexNet 證明機器能認圖，但真實應用要更多：自駕車要知道行人在哪、工廠檢測要知道瑕疵的形狀。只給一個標籤，遠遠不夠。",
+insight="YOLO（2015）把偵測變成一次看完直接出框，快到能即時跑；Mask R-CNN（2017）在框之外再描出每個物件的像素邊界；SAM（2023）更進一步，點一下就分割，幾乎不用重新訓練。",
+metaphor="分類像看照片說「有貓」；偵測像用手指圈出「貓在這」；分割像沿著貓的輪廓剪下來，一根毛都不多。",
+world="這是黃仁勳曲線的第一段 Perception AI：語音辨識、推薦、醫療影像都屬這類「感知」能力。自駕車、機器人要往 Physical AI 走，感知是地基——看不準，後面全免談。",
+labs=["face-recognition-threshold", "resolution-recognition"])
+paper(era=3, slug="alphazero", year=2017, nick="不看人類棋譜，機器能自己學會下棋嗎？",
+en="Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm（AlphaZero）",
+authors="David Silver 等（Google DeepMind）", venue="Science 2018（arXiv 2017）",
+url="https://arxiv.org/abs/1712.01815", level="進階", icon="board",
+one="AlphaZero 只給規則、完全自我對弈，幾小時就超越 AlphaGo，還順便攻下西洋棋與將棋。",
+stuck="AlphaGo 學了大量人類棋譜，有人問：人類經驗會不會反而是天花板？如果機器只靠自己試錯，能走多遠？",
+insight="同一個演算法、零人類資料：自己跟自己下、贏的走法被強化，棋力就這樣螺旋上升。一個方法通吃圍棋、西洋棋、將棋，證明強化學習加搜尋是通用配方。",
+metaphor="像一個小孩不看任何教學，自己跟自己下幾百萬盤，硬是練成世界冠軍——還順便把另外兩種棋也練到頂。",
+world="AlphaZero 把強化學習的名聲推到最高點，也讓人看清邊界：棋盤規則清楚、勝負明確，自我對弈才成立。真實世界沒有這麼乾淨的獎勵，這正是 Physical AI 難的地方。",
+labs=["agent-loop", "task-decomposition"])
+paper(era=3, slug="gpt1", year=2018, nick="GPT 的第一代，長什麼樣？",
+en="Improving Language Understanding by Generative Pre-Training（GPT-1）",
+authors="Alec Radford、Karthik Narasimhan、Tim Salimans、Ilya Sutskever", venue="OpenAI 技術報告 2018",
+url="https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+level="進階", icon="chat",
+one="GPT-1 證明了配方：先用生成式預訓練讀大量文字，再微調做任務——後來的 GPT 全是這條線放大。",
+stuck="2018 年 BERT 與 GPT 同年出現，路線不同：BERT 遮字填空、雙向理解；GPT 由左到右預測下一個詞、單向生成。當時沒人確定哪條會贏。",
+insight="生成式預訓練（generative pre-training）就是 GPT 名字的由來：先學「接話」這個通用能力，任務來了再微調。模型只有 1.17 億參數，在今天看小得可愛。",
+metaphor="像先讓學生大量閱讀、學會把句子接下去，之後考什麼題型都先有語感打底。",
+world="生成模型演進圖上，2017 Transformer、2018 GPT 被特別框起來不是沒道理：架構加配方在此定型，之後的 GPT-2、3、ChatGPT 都是規模與對齊的競賽。",
+labs=["next-token-prediction", "prompt-specificity"])
+paper(era=5, slug="ai-watermark", year=2023, nick="AI 生成的圖，怎麼標記、怎麼驗證？",
+en="SynthID 與 AI 浮水印", authors="Google DeepMind（SynthID，2023 年 8 月發表）",
+venue="Google DeepMind", url="https://deepmind.google/technologies/synthid/",
+level="入門", icon="stamp",
+one="浮水印把「這是 AI 生成的」訊號藏進像素／聲音／文字裡，人眼看不出，偵測器讀得到。",
+stuck="生成內容氾濫後，「這張圖是真的嗎」變成日常問題。只靠肉眼與常識不夠，需要生成當下就埋入、可驗證的標記。",
+insight="SynthID 在生成時把不可見的訊號寫進內容：圖片改像素的細微分佈、文字調整選詞機率。之後用偵測器讀回訊號，判斷是否由該系統生成。Nano Banana 等 Gemini 生成圖就帶 SynthID 加可見浮水印。",
+metaphor="像鈔票裡的安全線：平常看不出來，拿專用燈一照就現形——前提是鈔票印的時候有放進去。",
+world="限制也要講清楚：沒埋浮水印的生成器驗不出來、強力裁切改圖會削弱訊號、浮水印證明「來源」不證明「內容真假」。它是查證工具之一，不是真相保證書。",
+labs=["deepfake-verification", "hallucination-check"])
+paper(era=5, slug="sota-astra-pen", year=2026, nick="只看筆桿傾斜，AI 能猜出你在寫什麼字？",
+en="GPT-6.3 Astra 筆桿判字示範（2026 年 12 月，社群實測）",
+authors="社群使用者示範與第三方實測（非官方 benchmark）",
+venue="2026-12-11 GPT-6.3 Astra 發表後社群示範", url="https://maxintel.org/astra-viral-osint-demos-tested-2026.html",
+level="入門", icon="pen",
+one="把紙與筆尖遮住、只拍手與筆桿，最新多模態模型能從傾斜軌跡與摩擦聲反推寫了什麼——多數是社群示範，未經獨立實驗室驗證。",
+stuck="2026 年 12 月 GPT-6.3 Astra 發表後，網路上出現一波「間諜電影」式示範：遮住紙面猜手寫字、聽鍵盤聲猜按鍵。問題是：這是真能力，還是挑過的影片？",
+insight="原理不玄：筆桿角度變化能反推筆尖軌跡，摩擦聲能判斷筆尖何時觸紙，再加上語言模型猜最可能的詞。第三方實測（2026-12-17）用 12 段遮住筆尖的影片測試，Astra 全對、開源工具 PenReader 對一半；但原始示範多為單支自選影片、無成功率統計，獨立驗證仍不足。",
+metaphor="像隔著門聽腳步聲猜誰走過去：線索一直都在，只是以前沒人（也沒機器）能同時聽這麼細、算這麼快。",
+world="這類 SOTA 示範的正確讀法：能力方向是真的（多模態感知越來越細），數字要打折（示範不等於 benchmark）。同時它也是隱私提醒——你以為沒拍到的東西，模型可能推得出來。",
+labs=["deepfake-verification", "speech-noise"])
 
 # ============ 模板與產出 ============
 SISTER_LINKS = """
@@ -2694,7 +2842,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAVEDU AI Literacy Playground｜看懂 AI、查證 AI、安全地用 AI</title>
-<meta name="description" content="36 個互動 lab＋40 個 AI 脈絡節點：AI 怎麼學、怎麼生成、怎麼判斷它對不對、怎麼安全地用。不需帳號、不需 API Key，瀏覽器打開就能玩。">
+<meta name="description" content="36 個互動 lab＋__PAPER_COUNT__ 個 AI 脈絡節點：AI 怎麼學、怎麼生成、怎麼判斷它對不對、怎麼安全地用。不需帳號、不需 API Key，瀏覽器打開就能玩。">
 <link rel="stylesheet" href="assets/lab.css">
 </head>
 <body>
@@ -2887,13 +3035,21 @@ PAPERS_INDEX_TEMPLATE = """<!DOCTYPE html>
 <p>每個節點先是一個大家會問的問題，再講背後關鍵一步；出處放在頁尾小字。</p>
 <div class="stats">
 <div class="stat"><div class="num">%d</div><div class="lbl">個脈絡節點（與 36 個 lab 分開計算）</div></div>
-<div class="stat"><div class="num">5</div><div class="lbl">個時代</div></div>
+<div class="stat"><div class="num">%d</div><div class="lbl">個時代</div></div>
 <div class="stat"><div class="num">2</div><div class="lbl">篇批判線，提醒你算帳</div></div>
 </div>
 </section>
-<h2 class="top-q-title">先看這三個問題</h2>
-<div class="paper-grid top-grid">%s</div>
+<h2 class="top-q-title">先隨機看三個問題<button class="shuffle-btn" id="shuffleQ" type="button">換一組</button></h2>
+<div class="paper-grid top-grid" id="topGrid">%s</div>
 %s
+%s
+<script>
+var ALLQ=%s;
+function drawQ(){var pool=ALLQ.slice();for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
+document.getElementById('topGrid').innerHTML=pool.slice(0,3).map(function(q){
+return '<a class="paper-card top-q" style="--ec:#b45309" href="papers/'+q.slug+'.html"><span class="yr">?</span><h3>'+q.nick+'</h3><p>'+q.one+'</p></a>';}).join('');}
+document.getElementById('shuffleQ').addEventListener('click',drawQ);drawQ();
+</script>
 <footer class="site"><p>CAVEDU Education｜問題先行、論文是路標；原文與官方來源在每篇頁尾。批判線兩篇（人臉辨識公平、隨機鸚鵡）和技術線一樣重要。</p></footer>
 </main>
 </body>
@@ -2918,8 +3074,9 @@ PAPER_TEMPLATE = """<!DOCTYPE html>
 <h1>%s</h1>
 <p class="en">路標：%s｜%s %s</p>
 %s
-%s
+<div class="art">%s</div>
 </section>
+%s
 <section class="block"><h2>那時候卡在哪</h2><p>%s</p></section>
 <section class="block"><h2>關鍵一步</h2><p><strong>%s</strong></p>
 <p class="metaphor">生活比喻：%s</p></section>
@@ -2957,12 +3114,227 @@ def paper_svg(icon):
   "parrot": '<ellipse cx="160" cy="58" rx="42" ry="36" fill="#fbbf24"/><circle cx="198" cy="34" r="22" fill="#fff"/><path d="M216 30 Q245 38 218 54Z" fill="#be185d"/><circle cx="202" cy="30" r="5" fill="#2e1065"/><path d="M125 85 Q95 105 70 100 Q100 78 118 66Z" fill="#fff"/><rect x="240" y="20" width="70" height="34" rx="12" fill="#fff"/><circle cx="258" cy="37" r="5" fill="#6d28d9"/><circle cx="275" cy="37" r="5" fill="#f59e0b"/><circle cx="292" cy="37" r="5" fill="#6d28d9"/>',
   "thumbs": '<rect x="70" y="25" width="85" height="60" rx="12" fill="#fff"/><path d="M92 68 L105 42 Q112 30 120 40 L116 52 H136 V72 H98Z" fill="#6d28d9"/><rect x="195" y="25" width="85" height="60" rx="12" fill="#ffffff66"/><path d="M217 42 L230 68 Q237 80 245 70 L241 58 H261 V38 H223Z" fill="#fff"/>',
   "open": '<rect x="95" y="30" width="110" height="70" rx="10" fill="#fff"/><path d="M205 42 L275 22 V82 L205 100Z" fill="#fbbf24"/><circle cx="150" cy="65" r="16" fill="#6d28d9"/>',
-  "eye": '<path d="M35 55 Q170 -15 305 55 Q170 125 35 55Z" fill="#fff"/><circle cx="170" cy="55" r="30" fill="#6d28d9"/><circle cx="170" cy="55" r="13" fill="#fbbf24"/>',
+  "eye": '<rect x="55" y="18" width="165" height="80" rx="12" fill="#fff"/><circle cx="100" cy="45" r="13" fill="#f59e0b"/><path d="M65 92 L118 58 L152 80 L178 62 L212 92Z" fill="#c4b5fd"/><path d="M238 78 L292 24 L308 40 L254 94 L232 100Z" fill="#fbbf24" stroke="#2e1065" stroke-width="3" stroke-linejoin="round"/><path d="M292 24 L308 40 L298 50 L282 34Z" fill="#2e1065"/><path d="M258 12 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3Z" fill="#fff"/>',
+  "spark": '<path d="M170 8 l10 34 34 10 -34 10 -10 34 -10 -34 -34 -10 34 -10Z" fill="#fbbf24"/><circle cx="90" cy="80" r="9" fill="#fff"/><circle cx="258" cy="82" r="7" fill="#fff"/><circle cx="262" cy="30" r="6" fill="#fff" opacity=".7"/>',
+  "maze": '<path d="M60 95 V25 H280 V95 M60 60 H210 M130 95 V60" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="60" cy="95" r="10" fill="#fbbf24"/><path d="M255 42 l16 12 -16 12Z" fill="#fbbf24"/>',
+  "snow": '<g stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M170 15 V100 M97 37 L243 78 M243 37 L97 78"/></g><circle cx="170" cy="57" r="11" fill="#fbbf24"/><circle cx="80" cy="95" r="6" fill="#fff" opacity=".8"/><circle cx="265" cy="95" r="6" fill="#fff" opacity=".8"/>',
+  "school": ''.join('<rect x="%d" y="30" width="46" height="58" rx="9" fill="%s"/>' % (52+i*62, '#fbbf24' if i==2 else '#fff') for i in range(4)) + '<path d="M75 52 h0 M137 52 h0 M199 52 h0 M261 52 h0" stroke="#6d28d9" stroke-width="10" stroke-linecap="round"/>',
+  "boxes": '<rect x="45" y="22" width="120" height="72" rx="8" fill="none" stroke="#fbbf24" stroke-width="6"/><rect x="185" y="38" width="105" height="58" rx="8" fill="none" stroke="#fff" stroke-width="6"/><circle cx="105" cy="58" r="17" fill="#fff"/><path d="M215 82 Q240 52 262 82Z" fill="#fbbf24"/>',
+  "stamp": '<rect x="70" y="20" width="150" height="75" rx="10" fill="#fff"/><circle cx="145" cy="57" r="24" fill="none" stroke="#6d28d9" stroke-width="5" stroke-dasharray="7 6"/><path d="M133 57 l9 9 17 -18" stroke="#f59e0b" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M245 88 L292 30 L306 42 L262 98Z" fill="#fbbf24"/>',
+  "pen": '<path d="M120 95 L215 18 L238 38 L150 105 L112 112Z" fill="#fbbf24" stroke="#2e1065" stroke-width="3" stroke-linejoin="round"/><path d="M215 18 L238 38 L226 50 L203 30Z" fill="#2e1065"/><path d="M60 102 Q110 82 160 100 T290 96" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 10"/>',
   "cursor": '<rect x="55" y="15" width="230" height="78" rx="10" fill="#fff"/><rect x="55" y="15" width="230" height="18" rx="9" fill="#ddd6fe"/><circle cx="72" cy="24" r="5" fill="#be185d"/><circle cx="90" cy="24" r="5" fill="#f59e0b"/><rect x="75" y="48" width="120" height="12" rx="6" fill="#c4b5fd"/><rect x="75" y="68" width="80" height="12" rx="6" fill="#e9e2fb"/><path d="M215 58 L215 98 L228 86 L236 102 L246 97 L238 82 L254 82Z" fill="#fbbf24" stroke="#2e1065" stroke-width="3"/>',
  }
  return '<svg viewBox="0 0 340 115" role="img" aria-label="示意圖">' + shapes.get(icon, shapes["dots"]) + '</svg>'
 
+
+# ============ 節點頁互動參數（概念呈現，不求嚴謹；Tseng 2026-12-18） ============
+def _ix(title, hint, controls, js):
+    return ('<section class="block interactive"><h2>動手玩參數：%s</h2>'
+            '<p class="hint">%s（概念示範，數字是教學模型，不是論文數據。）</p>%s'
+            '<div class="metrics" id="ixm"></div></section><script>%s</script>') % (title, hint, controls, js)
+
+def _slider(id_, label, mn, mx, val, unit=""):
+    return ('<div class="controls"><label class="ctrl"><span>%s <b id="%sVal"></b></span>'
+            '<input type="range" id="%s" min="%s" max="%s" step="1" value="%s"></label></div>'
+            '<canvas class="viz" id="ixc" width="680" height="260"></canvas>') % (label, id_, id_, mn, mx, val)
+
+_IX_JS_HEAD = """
+function ixEl(id){return document.getElementById(id);}
+function ixV(id){return parseFloat(ixEl(id).value);}
+function ixMetric(k,v,sub){return '<div class="metric"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+sub+'</div></div>';}
+function ixBind(id,fn){var e=ixEl(id);function u(){ixEl(id+'Val').textContent=e.value;fn();}e.addEventListener('input',u);u();}
+function ixRng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+"""
+
+INTERACTIVES = {
+"random-forests": _ix("樹種越多，投票越穩嗎？",
+  "同一批資料（紫點／橘點兩類），拉動樹的數量，看新資料點的投票結果與穩定度怎麼變。",
+  _slider("trees", "決策樹數量", 1, 101, 5),
+  _IX_JS_HEAD + """
+var pts=[],r=ixRng(42);
+for(var i=0;i<90;i++){var c=i%2;pts.push({x:c?0.62+ (r()-0.5)*0.55:0.38+(r()-0.5)*0.55,y:c?0.40+(r()-0.5)*0.6:0.60+(r()-0.5)*0.6,c:c});}
+function draw(){var n=Math.round(ixV('trees'));if(n%2===0)n+=1;
+var cv=ixEl('ixc'),g=cv.getContext('2d');g.clearRect(0,0,680,260);
+var rr=ixRng(7),votes=0;
+for(var t=0;t<n;t++){var th=0.5+(rr()-0.5)*0.35,sl=(rr()-0.5)*0.9;
+ g.strokeStyle='rgba(109,40,217,0.16)';g.beginPath();
+ g.moveTo(40,240-(th-sl*0.5)*220);g.lineTo(640,240-(th+sl*0.5)*220);g.stroke();
+ if(0.55>th+sl*0.05)votes++;}
+pts.forEach(function(p){g.fillStyle=p.c?'#f59e0b':'#6d28d9';g.beginPath();g.arc(40+p.x*600,240-p.y*220,5,0,7);g.fill();});
+g.fillStyle='#be185d';g.beginPath();g.arc(40+0.55*600,240-0.55*220,10,0,7);g.fill();
+g.fillStyle='#fff';g.font='bold 13px sans-serif';g.fillText('?',40+0.55*600-4,240-0.55*220+5);
+var share=Math.round(votes/n*100),stable=Math.min(99,Math.round(62+38*(1-Math.exp(-n/18))));
+ixEl('ixm').innerHTML=ixMetric('樹的數量',n+' 棵','每棵看不同資料、問不同問題')
++ixMetric('紅點投票','紫隊 '+share+'%','多數決決定紅點是哪一類')
++ixMetric('換批資料還穩嗎',stable+'%','樹越多，結果越不翻盤（概念值）');}
+ixBind('trees',draw);
+"""),
+"how-ai-learns": _ix("五種學法，點一點看差別",
+  "點每個學法，看它需要什麼資料、典型例子與代價。",
+  '<div class="type-btns" id="typeBtns"></div><div class="out" id="typeOut"></div>',
+  _IX_JS_HEAD + """
+var TYPES=[
+['監督式學習','題目＋標準答案','垃圾郵件分類、人臉辨識','標註最貴，答案品質決定上限'],
+['非監督學習','只有資料，沒答案','顧客分群、異常偵測','便宜，但分出來的群要人來解讀'],
+['半監督學習','少量答案＋大量無標資料','少量標註的醫療影像','省標註成本，方法較複雜'],
+['強化學習','動作＋獎懲回饋','AlphaGo、機器人控制','要能試錯的環境，真實世界試錯很貴'],
+['模仿學習','專家示範','機器人學抓取、自駕車起步','學得快，但示範沒遇過的情況就傻眼']];
+var box=ixEl('typeBtns');
+TYPES.forEach(function(t,i){var b=document.createElement('button');b.textContent=t[0];
+b.onclick=function(){box.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');
+ixEl('typeOut').innerHTML='<strong>'+t[0]+'</strong>｜需要：'+t[1]+'<br>例子：'+t[2]+'<br>代價：'+t[3];};
+box.appendChild(b);if(i===0)b.click();});
+"""),
+"perception-ai": _ix("信心門檻拉多高，才不會亂框？",
+  "畫面裡有 6 個候選物件，各有信心分數。拉門檻，看框留下幾個、漏掉幾個。",
+  _slider("thr", "信心門檻 %", 10, 95, 50),
+  _IX_JS_HEAD + """
+var OBJS=[['貓',92,60,50,150,110],['狗',78,280,90,170,100],['椅子',64,480,120,120,90],['影子?',41,150,160,110,60],['窗簾?',33,420,30,140,70],['真貓(小)',57,540,180,80,55]];
+function draw(){var th=ixV('thr'),cv=ixEl('ixc'),g=cv.getContext('2d');
+g.fillStyle='#f5f0ff';g.fillRect(0,0,680,260);
+var kept=0,missed=0;
+OBJS.forEach(function(o){var real=o[0].indexOf('?')<0;
+ if(o[1]>=th){kept++;g.strokeStyle=real?'#6d28d9':'#be185d';g.lineWidth=3;g.strokeRect(o[2],o[3],o[4],o[5]);
+  g.fillStyle=g.strokeStyle;g.font='bold 15px sans-serif';g.fillText(o[0]+' '+o[1]+'%',o[2]+4,o[3]-6);}
+ else{if(real)missed++;g.strokeStyle='#d6cdea';g.lineWidth=2;g.setLineDash([5,5]);g.strokeRect(o[2],o[3],o[4],o[5]);g.setLineDash([]);}});
+ixEl('ixm').innerHTML=ixMetric('留下的框',kept+' 個','門檻 '+th+'%')
++ixMetric('漏掉的真物件',missed+' 個','門檻太高會漏')
++ixMetric('取捨','精確率 vs 召回率','沒有免費的門檻');}
+ixBind('thr',draw);
+"""),
+"gan": _ix("造假者與鑑定師，練幾輪才像？",
+  "拉訓練輪數，看假圖品質與鑑定師抓假率怎麼此消彼長。",
+  _slider("rounds", "對練輪數（千輪）", 0, 100, 10),
+  _IX_JS_HEAD + """
+function draw(){var n=ixV('rounds'),cv=ixEl('ixc'),g=cv.getContext('2d');
+g.clearRect(0,0,680,260);g.strokeStyle='#e3d9ef';g.strokeRect(50,20,580,200);
+function curve(f,color){g.strokeStyle=color;g.lineWidth=3;g.beginPath();
+ for(var x=0;x<=100;x+=2){var px=50+x*5.8,py=220-f(x)*200;x===0?g.moveTo(px,py):g.lineTo(px,py);}g.stroke();}
+curve(function(x){return 1-Math.exp(-x/28);},'#6d28d9');
+curve(function(x){return 0.5+0.45*Math.exp(-x/35)*Math.cos(x/9);},'#f59e0b');
+var mx=50+n*5.8;g.strokeStyle='#be185d';g.beginPath();g.moveTo(mx,20);g.lineTo(mx,220);g.stroke();
+g.font='bold 14px sans-serif';g.fillStyle='#6d28d9';g.fillText('造假品質',70,42);
+g.fillStyle='#b45309';g.fillText('鑑定師抓假率',70,64);
+var q=Math.round((1-Math.exp(-n/28))*100);
+ixEl('ixm').innerHTML=ixMetric('對練',n+' 千輪','兩邊一起進步')
++ixMetric('假圖品質',q+'%','越練越真（概念值）')
++ixMetric('提醒','造假成本下降','查證要跟上');}
+ixBind('rounds',draw);
+"""),
+"ddpm": _ix("去噪幾步，圖才洗得出來？",
+  "拉去噪步數，看一團噪點怎麼逐步變成一張圖。",
+  _slider("steps", "去噪步數", 0, 50, 5),
+  _IX_JS_HEAD + """
+function draw(){var n=ixV('steps'),cv=ixEl('ixc'),g=cv.getContext('2d');
+g.fillStyle='#2e1065';g.fillRect(0,0,680,260);
+var r=ixRng(99),clean=Math.min(1,n/42);
+for(var i=0;i<420;i++){var a=r()*6.283,rad=78*Math.sqrt(r());
+ var tx=340+Math.cos(a)*rad,ty=130+Math.sin(a)*rad*0.82;
+ var nx=40+r()*600,ny=15+r()*230;
+ var x=nx+(tx-nx)*clean,y=ny+(ty-ny)*clean;
+ g.fillStyle=i%5?'#ede9fe':'#fbbf24';g.globalAlpha=0.35+0.65*clean;
+ g.beginPath();g.arc(x,y,2.6,0,7);g.fill();}
+g.globalAlpha=1;
+ixEl('ixm').innerHTML=ixMetric('去噪步數',n+' 步','每步去掉一點噪')
++ixMetric('成形程度',Math.round(clean*100)+'%','概念示範')
++ixMetric('取捨','步數多=慢但穩','加速生成是熱門研究');}
+ixBind('steps',draw);
+"""),
+"scaling-laws": _ix("模型放大十倍，好多少？",
+  "拉模型規模，看誤差怎麼沿著規律下降——以及邊際效益遞減。",
+  _slider("scale", "模型規模（log10 參數）", 8, 12, 9),
+  _IX_JS_HEAD + """
+function draw(){var s=ixV('scale'),cv=ixEl('ixc'),g=cv.getContext('2d');
+g.clearRect(0,0,680,260);g.strokeStyle='#e3d9ef';g.strokeRect(60,20,560,200);
+g.strokeStyle='#6d28d9';g.lineWidth=3;g.beginPath();
+for(var x=8;x<=12.01;x+=0.1){var err=Math.pow(10,-(x-8)*0.32);
+ var px=60+(x-8)*140,py=40+err*170;x===8?g.moveTo(px,py):g.lineTo(px,py);}g.stroke();
+var e=Math.pow(10,-(s-8)*0.32),mx=60+(s-8)*140,my=40+e*170;
+g.fillStyle='#be185d';g.beginPath();g.arc(mx,my,9,0,7);g.fill();
+g.font='bold 14px sans-serif';g.fillStyle='#6b5b7a';g.fillText('誤差 →',70,42);g.fillText('模型規模 →',520,245);
+ixEl('ixm').innerHTML=ixMetric('參數規模','10^'+s,'約 '+(Math.pow(10,s)/1e9).toFixed(s<9?2:0)+' 十億')
++ixMetric('相對誤差',Math.round(e*100)+'%','以 10^8 為 100%（概念值）')
++ixMetric('重點','可預測，但越來越貴','資料也要跟著變多');}
+ixBind('scale',draw);
+"""),
+"ai-watermark": _ix("浮水印埋多深，才驗得出來？",
+  "拉訊號強度，看偵測分數與畫質代價。強到看得見就沒意義了。",
+  _slider("wm", "浮水印訊號強度", 0, 100, 30),
+  _IX_JS_HEAD + """
+function draw(){var w=ixV('wm'),cv=ixEl('ixc'),g=cv.getContext('2d');
+var r=ixRng(5);
+for(var y=0;y<13;y++)for(var x=0;x<34;x++){
+ var base=200+Math.round(40*Math.sin(x/5+y/3));
+ var sig=((x*7+y*13)%5===0)?w*0.9:0;
+ g.fillStyle='rgb('+(base-60)+','+(base-90)+','+Math.min(255,base+sig)+')';
+ g.fillRect(20+x*19,15+y*18,17,16);}
+var det=Math.round(100/(1+Math.exp(-(w-26)/7)));
+ixEl('ixm').innerHTML=ixMetric('訊號強度',w,'太弱驗不出、太強看得見')
++ixMetric('偵測信心',det+'%','概念值')
++ixMetric('限制','沒埋就驗不出','證明來源，不證明真假');}
+ixBind('wm',draw);
+"""),
+"sota-astra-pen": _ix("筆桿傾斜多少，猜得出筆畫方向？",
+  "拉筆桿傾斜角度，看反推的筆尖軌跡方向。這是概念示範，不是真的判字。",
+  _slider("tilt", "筆桿傾斜角度（度）", -60, 60, 20),
+  _IX_JS_HEAD + """
+function draw(){var t=ixV('tilt')*Math.PI/180,cv=ixEl('ixc'),g=cv.getContext('2d');
+g.clearRect(0,0,680,260);
+g.fillStyle='#f5f0ff';g.fillRect(0,190,680,70);
+g.fillStyle='#6b5b7a';g.font='14px sans-serif';g.fillText('紙面（被遮住，看不到）',24,215);
+var tipx=340,tipy=195,topx=tipx+Math.sin(t)*170,topy=tipy-Math.cos(t)*170;
+g.strokeStyle='#f59e0b';g.lineWidth=13;g.lineCap='round';
+g.beginPath();g.moveTo(tipx,tipy);g.lineTo(topx,topy);g.stroke();
+g.strokeStyle='#2e1065';g.lineWidth=4;g.beginPath();g.moveTo(tipx,tipy);g.lineTo(tipx+Math.sin(t)*26,tipy-Math.cos(t)*26);g.stroke();
+g.strokeStyle='#be185d';g.setLineDash([6,6]);g.lineWidth=3;
+g.beginPath();g.moveTo(tipx,tipy);g.lineTo(tipx-Math.sin(t)*120,tipy+34);g.stroke();g.setLineDash([]);
+var dir=ixV('tilt')>12?'往右下運筆':(ixV('tilt')<-12?'往左下運筆':'接近垂直落筆');
+ixEl('ixm').innerHTML=ixMetric('傾斜角度',ixV('tilt')+'°','筆桿看得到、筆尖看不到')
++ixMetric('反推方向',dir,'角度變化→軌跡（概念）')
++ixMetric('證據等級','社群示範','非官方 benchmark');}
+ixBind('tilt',draw);
+"""),
+"alphazero": _ix("自我對弈多少盤，棋力漲多快？",
+  "拉自我對弈盤數（log），看棋力曲線怎麼衝上去又趨緩。",
+  _slider("games", "自我對弈盤數（log10）", 2, 8, 4),
+  _IX_JS_HEAD + """
+function draw(){var s=ixV('games'),cv=ixEl('ixc'),g=cv.getContext('2d');
+g.clearRect(0,0,680,260);g.strokeStyle='#e3d9ef';g.strokeRect(60,20,560,200);
+g.strokeStyle='#6d28d9';g.lineWidth=3;g.beginPath();
+for(var x=2;x<=8.01;x+=0.1){var elo=1/(1+Math.exp(-(x-4.6)*1.5));
+ var px=60+(x-2)*93,py=220-elo*190;x===2?g.moveTo(px,py):g.lineTo(px,py);}g.stroke();
+var e=1/(1+Math.exp(-(s-4.6)*1.5)),mx=60+(s-2)*93,my=220-e*190;
+g.fillStyle='#be185d';g.beginPath();g.arc(mx,my,9,0,7);g.fill();
+g.font='bold 14px sans-serif';g.fillStyle='#6b5b7a';g.fillText('棋力 →',70,42);
+ixEl('ixm').innerHTML=ixMetric('自我對弈','10^'+s+' 盤','零人類棋譜')
++ixMetric('相對棋力',Math.round(e*100)+'%','概念曲線')
++ixMetric('邊界','規則清楚才成立','真實世界獎勵沒這麼乾淨');}
+ixBind('games',draw);
+"""),
+}
+
 TOP_QUESTIONS = ["why-chatgpt", "why-nano-banana", "when-ai-agents"]
+
+STAGES_HTML = """
+<section class="stages"><h2>一條曲線看懂 AI 演進：感知 → 生成 → 代理 → 實體</h2>
+<p class="sub">黃仁勳常講的四階段（本站用自己的圖與話重畫）：每一階段，AI 多接手一件事。</p>
+<svg viewBox="0 0 720 150" role="img" aria-label="AI 四階段演進曲線" style="width:100%;height:auto">
+<defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#6d28d9"/><stop offset=".55" stop-color="#c026d3"/><stop offset="1" stop-color="#be185d"/></linearGradient></defs>
+<path d="M30 128 C220 122 330 108 470 66 C560 40 640 24 695 16" fill="none" stroke="url(#sg)" stroke-width="7" stroke-linecap="round"/>
+<circle cx="105" cy="124" r="13" fill="#6d28d9"/><circle cx="300" cy="112" r="13" fill="#9333ea"/>
+<circle cx="490" cy="60" r="13" fill="#c026d3"/><circle cx="655" cy="22" r="15" fill="#be185d"/>
+<text x="105" y="102" text-anchor="middle" font-size="17" font-weight="700" fill="#4c1d95">Perception</text>
+<text x="300" y="90" text-anchor="middle" font-size="17" font-weight="700" fill="#7e22ce">Generative</text>
+<text x="490" y="38" text-anchor="middle" font-size="17" font-weight="700" fill="#a21caf">Agentic</text>
+<text x="640" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="#9d174d">Physical</text>
+</svg>
+<div class="stage-grid">
+<div class="stage" style="background:#6d28d9"><div class="yr">2012 AlexNet 之後</div><h3>Perception AI 感知</h3><p>AI 學會看與聽：語音辨識、推薦、醫療影像。回答「這是什麼」。</p></div>
+<div class="stage" style="background:#9333ea"><div class="yr">2022 ChatGPT 之後</div><h3>Generative AI 生成</h3><p>AI 學會產出：寫文案、畫圖、寫程式。回答「幫我做一個」。</p></div>
+<div class="stage" style="background:#c026d3"><div class="yr">2023 代理熱之後</div><h3>Agentic AI 代理</h3><p>AI 學會做事：coding assistant、客服、病患照護。回答「幫我辦完」。</p></div>
+<div class="stage" style="background:#be185d"><div class="yr">現在進行式</div><h3>Physical AI 實體</h3><p>AI 走進真實世界：自駕車、通用機器人。這正是 CAVEDU 的本行——<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/" style="color:#fde68a;font-weight:700">去 Physical AI Playground 玩 →</a></p></div>
+</div></section>
+"""
 
 def render_papers_index():
  by_slug = {pp["slug"]: pp for pp in PAPERS}
@@ -2971,13 +3343,15 @@ def render_papers_index():
   pp = by_slug[slug]
   top.append('<a class="paper-card top-q" style="--ec:#b45309" href="papers/%s.html"><span class="yr">?</span><h3>%s</h3><p>%s</p></a>' % (slug, html.escape(pp["nick"]), html.escape(pp["one"])))
  era_html = []
- for idx, (name, years, color, question, story) in enumerate(ERAS):
+ for idx in range(len(ERAS)-1, -1, -1):
+  name, years, color, question, story = ERAS[idx]
   cards = []
-  for pp in sorted([x for x in PAPERS if x["era"] == idx], key=lambda x: x["year"]):
+  for pp in sorted([x for x in PAPERS if x["era"] == idx], key=lambda x: -x["year"]):
    crit = '<span class="crit">批判線：提醒</span>' if "批判線" in pp["nick"] else ""
-   cards.append('<a class="paper-card" style="--ec:%s" href="papers/%s.html"><span class="yr">%d</span><h3>%s</h3><p class="en">%s</p><p>%s</p>%s</a>' % (color, pp["slug"], pp["year"], html.escape(pp["nick"].replace("", "")), html.escape(pp["en"]), html.escape(pp["one"]), crit))
+   cards.append('<a class="paper-card" style="--ec:%s" href="papers/%s.html"><span class="yr">%d</span><h3>%s</h3><p class="en">%s</p><p>%s</p>%s</a>' % (color, pp["slug"], pp["year"], html.escape(pp["nick"]), html.escape(pp["en"]), html.escape(pp["one"]), crit))
   era_html.append('<section class="era"><div class="era-band" style="--ec:%s"><div class="years">%s</div><h2>%s</h2><p class="q">%s</p><p>%s</p></div><div class="paper-grid">%s</div></section>' % (color, years, name, html.escape(question), html.escape(story), "".join(cards)))
- return PAPERS_INDEX_TEMPLATE % (SISTER_LINKS.replace("__HOME__", "index.html"), len(PAPERS), "".join(top), "".join(era_html))
+ allq = json.dumps([{"slug": pp["slug"], "nick": pp["nick"], "one": pp["one"]} for pp in PAPERS], ensure_ascii=False)
+ return PAPERS_INDEX_TEMPLATE % (SISTER_LINKS.replace("__HOME__", "index.html"), len(PAPERS), len(ERAS), "".join(top), STAGES_HTML, "".join(era_html), allq)
 
 def render_paper(pp):
  name, years, color, _q, _st = ERAS[pp["era"]]
@@ -2985,7 +3359,7 @@ def render_paper(pp):
  lab_links = "".join('<a href="../labs/%s.html">%s →</a>' % (slug, html.escape(lab_by_slug[slug]["title"])) for slug in pp["labs"])
  crit = '<p><span class="crit">批判線：這篇是提醒，不是新模型</span></p>' if "批判線" in pp["nick"] else ""
  title = pp["nick"].replace("", "")
- return PAPER_TEMPLATE % (html.escape(title), pp["year"], html.escape(pp["one"]), SISTER_LINKS.replace("__HOME__", "../index.html"), color, pp["year"], html.escape(title), html.escape(pp["en"]), name, years, crit, paper_svg(pp["icon"]), html.escape(pp["stuck"]), html.escape(pp["insight"]), html.escape(pp["metaphor"]), html.escape(pp["world"]), lab_links, html.escape(pp["authors"]), pp["year"], html.escape(pp["venue"]), pp["level"], pp["url"], pp["url"])
+ return PAPER_TEMPLATE % (html.escape(title), pp["year"], html.escape(pp["one"]), SISTER_LINKS.replace("__HOME__", "../index.html"), color, pp["year"], html.escape(title), html.escape(pp["en"]), name, years, crit, paper_svg(pp["icon"]), INTERACTIVES.get(pp["slug"], ""), html.escape(pp["stuck"]), html.escape(pp["insight"]), html.escape(pp["metaphor"]), html.escape(pp["world"]), lab_links, html.escape(pp["authors"]), pp["year"], html.escape(pp["venue"]), pp["level"], pp["url"], pp["url"])
 
 def render_readme():
     lines = [
@@ -3033,10 +3407,10 @@ def render_readme():
     lines += [
         "## AI 脈絡時間軸（%d 個節點，與 lab 分開計算）" % len(PAPERS),
         "",
-        "入口：`papers.html`（頂部三個點名問題＋五時代時間軸）；每節點一頁在 `papers/<slug>.html`，問題式標題，論文只是路標。",
+        "入口：`papers.html`（頂部隨機三個問題＋四階段曲線＋六時代時間軸，最新在最上面）；每節點一頁在 `papers/<slug>.html`，問題式標題，論文只是路標。",
         "四塊：那時候卡在哪／關鍵一步（含生活比喻）／世界變了什麼／動手玩（連既有 lab）。",
         "定位是大眾科普問題驅動，不是學術站：先回答為什麼 ChatGPT 厲害、Nano Banana 改圖強、何時開始談 AI 代理；故事先行、白話零公式、圖為自製 SVG 示意，",
-        "原文／官方來源連結放在每篇頁尾小字。含兩篇批判線與十六個產品／現象節點。",
+        "原文／官方來源連結放在每篇頁尾小字。含兩篇批判線與多個產品／現象／能力節點，及 1950 年代起的源頭節點。",
         "",
     ]
     for idx, (name, years, _color, _q, _st) in enumerate(ERAS):
@@ -3064,7 +3438,7 @@ def main():
     for code, _n, _s, _c in CATS:
         n = sum(1 for l in LABS if l["cat"] == code)
         assert n == 6, "分類 %s 應為 6 個，實際 %d" % (code, n)
-    assert len(PAPERS) == 40, "脈絡節點應為 40 個，實際 %d" % len(PAPERS)
+    assert len(PAPERS) == 51, "脈絡節點應為 51 個，實際 %d" % len(PAPERS)
     pslugs = [pp["slug"] for pp in PAPERS]
     assert len(set(pslugs)) == len(pslugs), "論文 slug 重複"
     for pp in PAPERS:

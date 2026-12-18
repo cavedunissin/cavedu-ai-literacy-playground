@@ -24,8 +24,28 @@
 <h1>模型變大，變強多少能先算出來嗎？</h1>
 <p class="en">路標：Scaling Laws for Neural Language Models｜語言 2017–2020</p>
 
-<svg viewBox="0 0 340 115" role="img" aria-label="示意圖"><path d="M40 15 Q120 85 300 95" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="75" cy="48" r="9" fill="#fbbf24"/><circle cx="150" cy="78" r="9" fill="#fbbf24"/><circle cx="240" cy="90" r="9" fill="#fbbf24"/><path d="M40 105 H305 M40 105 V10" stroke="#fff" stroke-width="3" opacity=".6"/></svg>
+<div class="art"><svg viewBox="0 0 340 115" role="img" aria-label="示意圖"><path d="M40 15 Q120 85 300 95" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="75" cy="48" r="9" fill="#fbbf24"/><circle cx="150" cy="78" r="9" fill="#fbbf24"/><circle cx="240" cy="90" r="9" fill="#fbbf24"/><path d="M40 105 H305 M40 105 V10" stroke="#fff" stroke-width="3" opacity=".6"/></svg></div>
 </section>
+<section class="block interactive"><h2>動手玩參數：模型放大十倍，好多少？</h2><p class="hint">拉模型規模，看誤差怎麼沿著規律下降——以及邊際效益遞減。（概念示範，數字是教學模型，不是論文數據。）</p><div class="controls"><label class="ctrl"><span>模型規模（log10 參數） <b id="scaleVal"></b></span><input type="range" id="scale" min="8" max="12" step="1" value="9"></label></div><canvas class="viz" id="ixc" width="680" height="260"></canvas><div class="metrics" id="ixm"></div></section><script>
+function ixEl(id){return document.getElementById(id);}
+function ixV(id){return parseFloat(ixEl(id).value);}
+function ixMetric(k,v,sub){return '<div class="metric"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+sub+'</div></div>';}
+function ixBind(id,fn){var e=ixEl(id);function u(){ixEl(id+'Val').textContent=e.value;fn();}e.addEventListener('input',u);u();}
+function ixRng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+function draw(){var s=ixV('scale'),cv=ixEl('ixc'),g=cv.getContext('2d');
+g.clearRect(0,0,680,260);g.strokeStyle='#e3d9ef';g.strokeRect(60,20,560,200);
+g.strokeStyle='#6d28d9';g.lineWidth=3;g.beginPath();
+for(var x=8;x<=12.01;x+=0.1){var err=Math.pow(10,-(x-8)*0.32);
+ var px=60+(x-8)*140,py=40+err*170;x===8?g.moveTo(px,py):g.lineTo(px,py);}g.stroke();
+var e=Math.pow(10,-(s-8)*0.32),mx=60+(s-8)*140,my=40+e*170;
+g.fillStyle='#be185d';g.beginPath();g.arc(mx,my,9,0,7);g.fill();
+g.font='bold 14px sans-serif';g.fillStyle='#6b5b7a';g.fillText('誤差 →',70,42);g.fillText('模型規模 →',520,245);
+ixEl('ixm').innerHTML=ixMetric('參數規模','10^'+s,'約 '+(Math.pow(10,s)/1e9).toFixed(s<9?2:0)+' 十億')
++ixMetric('相對誤差',Math.round(e*100)+'%','以 10^8 為 100%（概念值）')
++ixMetric('重點','可預測，但越來越貴','資料也要跟著變多');}
+ixBind('scale',draw);
+</script>
 <section class="block"><h2>那時候卡在哪</h2><p>做大模型像下注：花十倍的錢訓練，會好多少？沒人說得準，預算決策只能靠感覺。</p></section>
 <section class="block"><h2>關鍵一步</h2><p><strong>系統地量測不同規模下的表現，發現誤差隨規模平滑下降，規律穩定到可以外推預測。</strong></p>
 <p class="metaphor">生活比喻：像知道跑者每多練一個月能快幾秒，教練就能排訓練計畫，而不是盲目加量。</p></section>

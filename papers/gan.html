@@ -24,8 +24,30 @@
 <h1>造假者和鑑定師對練，會發生什麼事？</h1>
 <p class="en">路標：Generative Adversarial Networks｜爆發 2012–2016</p>
 
-<svg viewBox="0 0 340 115" role="img" aria-label="示意圖"><circle cx="95" cy="55" r="34" fill="#fff"/><circle cx="245" cy="55" r="34" fill="#fbbf24"/><path d="M140 55 H200 M185 40 L202 55 L185 70" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div class="art"><svg viewBox="0 0 340 115" role="img" aria-label="示意圖"><circle cx="95" cy="55" r="34" fill="#fff"/><circle cx="245" cy="55" r="34" fill="#fbbf24"/><path d="M140 55 H200 M185 40 L202 55 L185 70" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div>
 </section>
+<section class="block interactive"><h2>動手玩參數：造假者與鑑定師，練幾輪才像？</h2><p class="hint">拉訓練輪數，看假圖品質與鑑定師抓假率怎麼此消彼長。（概念示範，數字是教學模型，不是論文數據。）</p><div class="controls"><label class="ctrl"><span>對練輪數（千輪） <b id="roundsVal"></b></span><input type="range" id="rounds" min="0" max="100" step="1" value="10"></label></div><canvas class="viz" id="ixc" width="680" height="260"></canvas><div class="metrics" id="ixm"></div></section><script>
+function ixEl(id){return document.getElementById(id);}
+function ixV(id){return parseFloat(ixEl(id).value);}
+function ixMetric(k,v,sub){return '<div class="metric"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+sub+'</div></div>';}
+function ixBind(id,fn){var e=ixEl(id);function u(){ixEl(id+'Val').textContent=e.value;fn();}e.addEventListener('input',u);u();}
+function ixRng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+function draw(){var n=ixV('rounds'),cv=ixEl('ixc'),g=cv.getContext('2d');
+g.clearRect(0,0,680,260);g.strokeStyle='#e3d9ef';g.strokeRect(50,20,580,200);
+function curve(f,color){g.strokeStyle=color;g.lineWidth=3;g.beginPath();
+ for(var x=0;x<=100;x+=2){var px=50+x*5.8,py=220-f(x)*200;x===0?g.moveTo(px,py):g.lineTo(px,py);}g.stroke();}
+curve(function(x){return 1-Math.exp(-x/28);},'#6d28d9');
+curve(function(x){return 0.5+0.45*Math.exp(-x/35)*Math.cos(x/9);},'#f59e0b');
+var mx=50+n*5.8;g.strokeStyle='#be185d';g.beginPath();g.moveTo(mx,20);g.lineTo(mx,220);g.stroke();
+g.font='bold 14px sans-serif';g.fillStyle='#6d28d9';g.fillText('造假品質',70,42);
+g.fillStyle='#b45309';g.fillText('鑑定師抓假率',70,64);
+var q=Math.round((1-Math.exp(-n/28))*100);
+ixEl('ixm').innerHTML=ixMetric('對練',n+' 千輪','兩邊一起進步')
++ixMetric('假圖品質',q+'%','越練越真（概念值）')
++ixMetric('提醒','造假成本下降','查證要跟上');}
+ixBind('rounds',draw);
+</script>
 <section class="block"><h2>那時候卡在哪</h2><p>讓模型「生成」像真的資料很難：直接教它背分佈的數學太複雜，生成的東西總是糊糊的、不像樣。</p></section>
 <section class="block"><h2>關鍵一步</h2><p><strong>不直接定義什麼叫像，把問題變成對抗遊戲：生成器想騙過判別器，判別器想抓出假貨，兩邊一起進步。</strong></p>
 <p class="metaphor">生活比喻：像假鈔集團和驗鈔員互相進化：驗鈔員越厲害，假鈔就做得越真；假鈔越真，驗鈔員被迫再升級。</p></section>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把圖片壓成一團機率，再抽樣生新圖？（2013）｜AI 脈絡｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="VAE 把每張圖壓成「一小團可能的位置」，從那團裡抽樣，就能生出沒見過的新圖。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html" aria-current="page">AI Literacy</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../papers.html">← 回 AI 脈絡時間軸</a>　<a href="../index.html">回首頁</a></p>
+<section class="paper-hero" style="background:#6d28d9">
+<div class="yr">2013</div>
+<h1>把圖片壓成一團機率，再抽樣生新圖？</h1>
+<p class="en">路標：Auto-Encoding Variational Bayes（VAE）｜爆發 2012–2016</p>
+
+<div class="art"><svg viewBox="0 0 340 115" role="img" aria-label="示意圖"><rect x="40" y="25" width="70" height="60" rx="8" fill="#fff"/><rect x="150" y="40" width="40" height="30" rx="8" fill="#fbbf24"/><rect x="230" y="25" width="70" height="60" rx="8" fill="#fff"/><path d="M115 55 H145 M195 55 H225" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div>
+</section>
+
+<section class="block"><h2>那時候卡在哪</h2><p>生成模型想學「資料長什麼樣」，但直接描述分佈太難。2013 年前後，生成這條線需要一個能訓練、能抽樣、數學上站得住的方法。</p></section>
+<section class="block"><h2>關鍵一步</h2><p><strong>編碼器不輸出一個點，而輸出一團機率（平均＋範圍）；解碼器從團裡抽一個點還原。訓練同時逼還原要像、那團分布要規整，於是整個空間變得可以抽樣生成。</strong></p>
+<p class="metaphor">生活比喻：像把每張臉記成「大概在這區、誤差這麼大」，之後在這一區隨機指一個位置，就能畫出一張似曾相識的新臉。</p></section>
+<section class="block"><h2>世界變了什麼</h2><p>VAE 與隔年的 GAN 是生成模型的雙子星：VAE 穩定但糊、GAN 銳利但難訓。後來的擴散模型與多模態生成，都站在這兩條線的肩膀上；生成模型演進圖上，2014 年的 VAE 與 GAN 是起點。</p></section>
+<section class="block"><h2>動手玩</h2><p>不用先讀論文，先玩這兩個 lab，感覺會先到：</p>
+<div class="lab-links"><a href="../labs/resolution-recognition.html">解析度與辨識 →</a><a href="../labs/feature-selection.html">特徵選錯，全盤皆錯 →</a></div></section>
+<p class="src">路標出處：Diederik P. Kingma、Max Welling（2013），ICLR 2014（arXiv 2013）。難度：進階。原文／官方來源：<a href="https://arxiv.org/abs/1312.6114">https://arxiv.org/abs/1312.6114</a><br>
+本頁為白話導讀，圖為自製示意，未使用論文圖文；細節與數字請以原文為準。</p>
+<p class="crumb"><a href="../papers.html">← 回時間軸看全部節點</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+</body>
+</html>

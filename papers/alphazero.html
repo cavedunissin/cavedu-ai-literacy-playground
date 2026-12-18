@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>不看人類棋譜，機器能自己學會下棋嗎？（2017）｜AI 脈絡｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="AlphaZero 只給規則、完全自我對弈，幾小時就超越 AlphaGo，還順便攻下西洋棋與將棋。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html" aria-current="page">AI Literacy</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../papers.html">← 回 AI 脈絡時間軸</a>　<a href="../index.html">回首頁</a></p>
+<section class="paper-hero" style="background:#9333ea">
+<div class="yr">2017</div>
+<h1>不看人類棋譜，機器能自己學會下棋嗎？</h1>
+<p class="en">路標：Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm（AlphaZero）｜語言 2017–2020</p>
+
+<div class="art"><svg viewBox="0 0 340 115" role="img" aria-label="示意圖"><rect x="95" y="8" width="34" height="34" rx="5" fill="#ffffff55"/><rect x="131" y="8" width="34" height="34" rx="5" fill="#fff"/><rect x="167" y="8" width="34" height="34" rx="5" fill="#ffffff55"/><rect x="203" y="8" width="34" height="34" rx="5" fill="#fff"/><rect x="239" y="8" width="34" height="34" rx="5" fill="#ffffff55"/><rect x="95" y="44" width="34" height="34" rx="5" fill="#ffffff55"/><rect x="131" y="44" width="34" height="34" rx="5" fill="#fbbf24"/><rect x="167" y="44" width="34" height="34" rx="5" fill="#ffffff55"/><rect x="203" y="44" width="34" height="34" rx="5" fill="#fff"/><rect x="239" y="44" width="34" height="34" rx="5" fill="#ffffff55"/><rect x="95" y="80" width="34" height="34" rx="5" fill="#ffffff55"/><rect x="131" y="80" width="34" height="34" rx="5" fill="#fff"/><rect x="167" y="80" width="34" height="34" rx="5" fill="#fbbf24"/><rect x="203" y="80" width="34" height="34" rx="5" fill="#fff"/><rect x="239" y="80" width="34" height="34" rx="5" fill="#ffffff55"/><circle cx="189" cy="62" r="11" fill="#2e1065"/></svg></div>
+</section>
+<section class="block interactive"><h2>動手玩參數：自我對弈多少盤，棋力漲多快？</h2><p class="hint">拉自我對弈盤數（log），看棋力曲線怎麼衝上去又趨緩。（概念示範，數字是教學模型，不是論文數據。）</p><div class="controls"><label class="ctrl"><span>自我對弈盤數（log10） <b id="gamesVal"></b></span><input type="range" id="games" min="2" max="8" step="1" value="4"></label></div><canvas class="viz" id="ixc" width="680" height="260"></canvas><div class="metrics" id="ixm"></div></section><script>
+function ixEl(id){return document.getElementById(id);}
+function ixV(id){return parseFloat(ixEl(id).value);}
+function ixMetric(k,v,sub){return '<div class="metric"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+sub+'</div></div>';}
+function ixBind(id,fn){var e=ixEl(id);function u(){ixEl(id+'Val').textContent=e.value;fn();}e.addEventListener('input',u);u();}
+function ixRng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+function draw(){var s=ixV('games'),cv=ixEl('ixc'),g=cv.getContext('2d');
+g.clearRect(0,0,680,260);g.strokeStyle='#e3d9ef';g.strokeRect(60,20,560,200);
+g.strokeStyle='#6d28d9';g.lineWidth=3;g.beginPath();
+for(var x=2;x<=8.01;x+=0.1){var elo=1/(1+Math.exp(-(x-4.6)*1.5));
+ var px=60+(x-2)*93,py=220-elo*190;x===2?g.moveTo(px,py):g.lineTo(px,py);}g.stroke();
+var e=1/(1+Math.exp(-(s-4.6)*1.5)),mx=60+(s-2)*93,my=220-e*190;
+g.fillStyle='#be185d';g.beginPath();g.arc(mx,my,9,0,7);g.fill();
+g.font='bold 14px sans-serif';g.fillStyle='#6b5b7a';g.fillText('棋力 →',70,42);
+ixEl('ixm').innerHTML=ixMetric('自我對弈','10^'+s+' 盤','零人類棋譜')
++ixMetric('相對棋力',Math.round(e*100)+'%','概念曲線')
++ixMetric('邊界','規則清楚才成立','真實世界獎勵沒這麼乾淨');}
+ixBind('games',draw);
+</script>
+<section class="block"><h2>那時候卡在哪</h2><p>AlphaGo 學了大量人類棋譜，有人問：人類經驗會不會反而是天花板？如果機器只靠自己試錯，能走多遠？</p></section>
+<section class="block"><h2>關鍵一步</h2><p><strong>同一個演算法、零人類資料：自己跟自己下、贏的走法被強化，棋力就這樣螺旋上升。一個方法通吃圍棋、西洋棋、將棋，證明強化學習加搜尋是通用配方。</strong></p>
+<p class="metaphor">生活比喻：像一個小孩不看任何教學，自己跟自己下幾百萬盤，硬是練成世界冠軍——還順便把另外兩種棋也練到頂。</p></section>
+<section class="block"><h2>世界變了什麼</h2><p>AlphaZero 把強化學習的名聲推到最高點，也讓人看清邊界：棋盤規則清楚、勝負明確，自我對弈才成立。真實世界沒有這麼乾淨的獎勵，這正是 Physical AI 難的地方。</p></section>
+<section class="block"><h2>動手玩</h2><p>不用先讀論文，先玩這兩個 lab，感覺會先到：</p>
+<div class="lab-links"><a href="../labs/agent-loop.html">Agent 迴圈 →</a><a href="../labs/task-decomposition.html">任務拆解 →</a></div></section>
+<p class="src">路標出處：David Silver 等（Google DeepMind）（2017），Science 2018（arXiv 2017）。難度：進階。原文／官方來源：<a href="https://arxiv.org/abs/1712.01815">https://arxiv.org/abs/1712.01815</a><br>
+本頁為白話導讀，圖為自製示意，未使用論文圖文；細節與數字請以原文為準。</p>
+<p class="crumb"><a href="../papers.html">← 回時間軸看全部節點</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+</body>
+</html>
