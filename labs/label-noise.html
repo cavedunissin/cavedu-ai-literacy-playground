@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>標籤標錯會怎樣｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="注入標籤錯誤，看準確率在哪裡開始崩壞。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#0e7c86;font-weight:700">A．資料與學習</span>（AI 怎麼學）</p>
+<h1 class="lab">標籤標錯會怎樣</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>量化標籤錯誤率對模型最終準確率的傷害，知道品質控管的價值。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「標籤是真理」——標籤是人標的，標錯的比例直接變成模型的錯誤下限。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>標籤錯 10% 時，模型還救得回來嗎？錯 40% 呢？崩壞點在哪？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>10 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>標籤錯誤率 <b id="noiseVal"></b></span>
+<input type="range" id="noise" min="0" max="50" step="1" value="10" data-unit="%"></label>
+<label class="ctrl"><span>訓練樣本數 <b id="nVal"></b></span>
+<input type="range" id="n" min="200" max="5000" step="100" value="1000" data-unit=" 筆"></label>
+</div>
+<canvas class="viz" id="viz" width="680" height="380"></canvas>
+<div class="metrics" id="metrics"></div>
+<p class="note">假設乾淨標籤時模型可達 96% 準確率。隨機標籤噪聲會把有效訊號稀釋為 (1−2×錯誤率)，錯誤率 50% 時標籤完全沒資訊。樣本越多，模型越能靠多數訊號平均掉一部分噪聲。</p>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「標籤標錯會怎樣」這個 lab。頁面上有這些真實控制項：「標籤錯誤率」滑桿（0–50%）、「訓練樣本數」滑桿（200–5000 筆）。學習目標是：量化標籤錯誤率對模型最終準確率的傷害，知道品質控管的價值。 要打破的誤解是：「標籤是真理」——標籤是人標的，標錯的比例直接變成模型的錯誤下限。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">垃圾標籤進，垃圾判斷出——先顧標籤品質，再談模型。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+function accAt(noise,n){
+  var signal=Math.max(0,1-2*noise);
+  var averaging=1-Math.exp(-n/1500);
+  var effective=signal*(0.55+0.45*averaging);
+  return 0.5+0.46*Math.pow(effective,0.8);
+}
+function updateLab(){
+  var noise=L.v('noise')/100,n=L.v('n');
+  var curve=[];
+  for(var x=0;x<=50;x+=1)curve.push([x,accAt(x/100,n)*100]);
+  L.lines('viz',[{pts:curve,color:'#0e7c86',label:'測試準確率 %'}],
+    {xmax:50,ymax:100,ymin:40,markerX:noise*100,xlabel:'標籤錯誤率 %',ydec:0});
+  var acc=accAt(noise,n),clean=accAt(0,n);
+  L.el('metrics').innerHTML=
+    L.metric('測試準確率',L.pct(acc),'乾淨標籤時 '+L.pct(clean))+
+    L.metric('被標錯的樣本',Math.round(n*noise)+' 筆','共 '+n+' 筆')+
+    L.metric('有效訊號',L.pct(Math.max(0,1-2*noise)),'50% 錯誤率時歸零')+
+    L.metric('準確率損失',L.fmt((clean-acc)*100,1)+' 個百分點','靠加樣本只能救回一部分');
+}
+L.init(updateLab);
+
+</script>
+</body>
+</html>

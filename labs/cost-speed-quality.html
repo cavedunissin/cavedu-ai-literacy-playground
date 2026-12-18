@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成本×速度×品質｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="選模型規格跑任務，看三者取捨與總帳。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#3d7a3a;font-weight:700">F．用 AI 做事</span>（工作流與 Agent）</p>
+<h1 class="lab">成本×速度×品質</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>用總成本（模型費＋返工＋等待）比較模型規格，而非只看單價或最強。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「最強模型永遠最好」——任務簡單時，貴模型只是把錢燒在不需要的地方。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>哪種任務值得用最強模型？返工成本算進去後，答案變了嗎？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>12 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>任務難度 <b id="diffVal"></b></span>
+<input type="range" id="diff" min="1" max="5" step="1" value="3"></label>
+<label class="ctrl"><span>每月任務量 <b id="volumeVal"></b></span>
+<input type="range" id="volume" data-unit=" (log10)" min="2" max="5" step="0.1" value="3.3"></label>
+<label class="ctrl"><span>人工返工成本 <b id="reworkVal"></b></span>
+<input type="range" id="rework" data-unit=" (log10)" min="1" max="3.3" step="0.1" value="2.3"></label>
+</div>
+<canvas class="viz" id="viz" width="680" height="320"></canvas>
+<div class="metrics" id="metrics"></div>
+<p class="note">三種規格：小模型（快、便宜、品質低）、中模型、大模型（慢、貴、品質高）。總成本＝模型費用＋不合格率×返工成本。任務量與返工成本滑桿是 log10。</p>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「成本×速度×品質」這個 lab。頁面上有這些真實控制項：「任務難度」滑桿（1–5）、「每月任務量」滑桿（100–100,000 次，log）、「人工返工成本」滑桿（NT$10–2,000／次，log）。學習目標是：用總成本（模型費＋返工＋等待）比較模型規格，而非只看單價或最強。 要打破的誤解是：「最強模型永遠最好」——任務簡單時，貴模型只是把錢燒在不需要的地方。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">選模型看總帳：單價、返工、等待一起算，才知道誰便宜。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+var MODELS=[
+ {name:'小模型',price:0.06,latency:0.6,skill:2.2,color:'#8aa5b8'},
+ {name:'中模型',price:0.45,latency:2.2,skill:3.6,color:'#1d6fb8'},
+ {name:'大模型',price:2.8,latency:6.5,skill:4.7,color:'#3d7a3a'}
+];
+function updateLab(){
+  var diff=L.v('diff');
+  var volume=Math.round(Math.pow(10,L.v('volume')));
+  var reworkCost=Math.round(Math.pow(10,L.v('rework')));
+  var results=MODELS.map(function(m){
+    var pass=1/(1+Math.exp(-(m.skill-diff)*1.5));
+    var total=volume*(m.price+(1-pass)*reworkCost);
+    return {name:m.name,pass:pass,total:total,latency:m.latency,color:m.color,
+      modelFee:volume*m.price,reworkFee:volume*(1-pass)*reworkCost};
+  });
+  var maxTotal=Math.max.apply(null,results.map(function(r){return r.total;}));
+  L.bars('viz',results.map(function(r){
+    return {label:r.name+' 總成本/月',value:Math.log10(r.total+1),
+      max:Math.log10(maxTotal+1),color:r.color,
+      text:'NT$ '+Math.round(r.total).toLocaleString()+'（合格率 '+L.pct(r.pass,0)+'）'};
+  }));
+  var best=results.slice().sort(function(a,b){return a.total-b.total;})[0];
+  L.el('metrics').innerHTML=
+    L.metric('總成本最低',best.name,'NT$ '+Math.round(best.total).toLocaleString()+' / 月')+
+    L.metric('每月任務量',volume.toLocaleString()+' 次','難度 '+diff+' / 5')+
+    L.metric('返工成本','NT$ '+reworkCost.toLocaleString()+' / 次','不合格就付這筆')+
+    L.metric('判準','總帳，不是單價','模型費＋返工＋等待一起看');
+}
+L.init(updateLab);
+
+</script>
+</body>
+</html>

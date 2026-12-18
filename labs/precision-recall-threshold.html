@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>信心門檻怎麼設｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="調門檻看 precision 與 recall 的取捨曲線。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#7a5ea8;font-weight:700">C．影像、聲音與多模態</span>（AI 怎麼感知）</p>
+<h1 class="lab">信心門檻怎麼設</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>用門檻同時算出 precision、recall、F1，理解兩者此消彼長。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「準確率一個數字就夠」——門檻一動，誤報與漏報就換邊站。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>抓垃圾信與抓癌症篩檢，門檻各該偏哪邊？為什麼？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>15 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>信心門檻 <b id="thrVal"></b></span>
+<input type="range" id="thr" min="0.05" max="0.95" step="0.01" value="0.5"></label>
+<label class="ctrl"><span>陽性盛行率 <b id="prevVal"></b></span>
+<input type="range" id="prev" min="1" max="50" step="1" value="10" data-unit="%"></label>
+</div>
+<canvas class="viz" id="viz" width="680" height="380"></canvas>
+<div class="metrics" id="metrics"></div>
+<p class="note">模型給每個案例一個 0–1 分數：陽性案例分數平均 0.72、陰性平均 0.30（常態分布）。分數≥門檻判陽性。曲線是所有門檻下的 precision（青）與 recall（橘），紅虛線是你選的門檻，以 10,000 個案例計。</p>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「信心門檻怎麼設」這個 lab。頁面上有這些真實控制項：「信心門檻」滑桿（0.05–0.95）、「陽性盛行率」滑桿（1–50%）。學習目標是：用門檻同時算出 precision、recall、F1，理解兩者此消彼長。 要打破的誤解是：「準確率一個數字就夠」——門檻一動，誤報與漏報就換邊站。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">門檻是價值選擇：你比較怕誤報，還是比較怕漏掉？</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+function rates(thr,prev){
+  var recall=1-L.cdf((thr-0.72)/0.16);
+  var fpr=1-L.cdf((thr-0.30)/0.16);
+  var tp=10000*prev*recall,fp=10000*(1-prev)*fpr;
+  var fn=10000*prev*(1-recall),tn=10000*(1-prev)*(1-fpr);
+  var precision=(tp+fp)>0?tp/(tp+fp):1;
+  var f1=(precision+recall)>0?2*precision*recall/(precision+recall):0;
+  return {recall:recall,fpr:fpr,tp:tp,fp:fp,fn:fn,tn:tn,precision:precision,f1:f1};
+}
+function updateLab(){
+  var thr=L.v('thr'),prev=L.v('prev')/100;
+  var pCurve=[],rCurve=[];
+  for(var t=0.02;t<=0.98;t+=0.02){
+    var rr=rates(t,prev);
+    pCurve.push([t*100,rr.precision*100]);
+    rCurve.push([t*100,rr.recall*100]);
+  }
+  L.lines('viz',[
+    {pts:pCurve,color:'#0e7c86',label:'Precision',lx:0,ly:0},
+    {pts:rCurve,color:'#c2622d',label:'Recall',lx:100,ly:0}
+  ],{xmax:100,ymax:100,markerX:thr*100,xlabel:'信心門檻（×100）',ydec:0});
+  var r=rates(thr,prev);
+  L.el('metrics').innerHTML=
+    L.metric('Precision',L.pct(r.precision),'判陽性中真的陽性比例')+
+    L.metric('Recall',L.pct(r.recall),'真陽性被抓到的比例')+
+    L.metric('F1 分數',L.fmt(r.f1,3),'兩者的調和平均')+
+    L.metric('誤報 / 漏報',Math.round(r.fp)+' / '+Math.round(r.fn),'每 10,000 案例');
+}
+L.init(updateLab);
+
+</script>
+</body>
+</html>

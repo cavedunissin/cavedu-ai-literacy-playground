@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>檢測陽性≠真的有病｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="調盛行率與準確率，用貝氏定理算真陽性機率。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#c2622d;font-weight:700">D．判斷與查證</span>（數字素養）</p>
+<h1 class="lab">檢測陽性≠真的有病</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>用貝氏定理算出：陽性結果中真正有病的比例，取決於盛行率。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「99% 準確＝陽性幾乎確定」——盛行率低時，多數陽性其實是誤報。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>盛行率 0.1% 時陽性可信嗎？醫生為什麼還要安排複檢？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>15 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>盛行率 <b id="prevVal"></b></span>
+<input type="range" id="prev" min="0.1" max="20" step="0.1" value="1" data-unit="%"></label>
+<label class="ctrl"><span>敏感度（有病測出陽性） <b id="sensVal"></b></span>
+<input type="range" id="sens" min="80" max="99.9" step="0.1" value="99" data-unit="%"></label>
+<label class="ctrl"><span>特異度（沒病測出陰性） <b id="specVal"></b></span>
+<input type="range" id="spec" min="80" max="99.9" step="0.1" value="99" data-unit="%"></label>
+</div>
+<canvas class="viz" id="viz" width="680" height="260"></canvas>
+<div class="out" id="table"></div>
+<div class="metrics" id="metrics"></div>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「檢測陽性≠真的有病」這個 lab。頁面上有這些真實控制項：「盛行率」滑桿（0.1–20%）、「敏感度（真陽性率）」滑桿（80–99.9%）、「特異度（真陰性率）」滑桿（80–99.9%）。學習目標是：用貝氏定理算出：陽性結果中真正有病的比例，取決於盛行率。 要打破的誤解是：「99% 準確＝陽性幾乎確定」——盛行率低時，多數陽性其實是誤報。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">先問盛行率，再解讀檢測結果——這是貝氏定理的日常版。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+function updateLab(){
+  var prev=L.v('prev')/100,sens=L.v('sens')/100,spec=L.v('spec')/100;
+  var N=100000;
+  var sick=N*prev,healthy=N-sick;
+  var tp=sick*sens,fn=sick-tp,fp=healthy*(1-spec),tn=healthy-fp;
+  var ppv=tp/(tp+fp);
+  var npv=tn/(tn+fn);
+  L.bars('viz',[
+    {label:'陽性中真的有病',value:ppv*100,max:100,color:'#b03a5b',text:L.pct(ppv)},
+    {label:'陰性中真的沒病',value:npv*100,max:100,color:'#0e7c86',text:L.pct(npv,2)},
+    {label:'檢測標示準確率',value:(sens+spec)/2*100,max:100,color:'#8aa5b8',text:L.pct((sens+spec)/2)}
+  ]);
+  L.el('table').textContent='每 100,000 人：真的有病 '+Math.round(sick).toLocaleString()+' 人（測出陽性 '+Math.round(tp).toLocaleString()+'、漏掉 '+Math.round(fn).toLocaleString()+'）；沒病 '+Math.round(healthy).toLocaleString()+' 人（誤報陽性 '+Math.round(fp).toLocaleString()+'）。\n陽性總數 '+Math.round(tp+fp).toLocaleString()+' 人，其中真的有病只有 '+L.pct(ppv)+'。';
+  L.el('metrics').innerHTML=
+    L.metric('陽性預測值 PPV',L.pct(ppv),'貝氏定理：sens×prev / 全部陽性')+
+    L.metric('陰性預測值 NPV',L.pct(npv,2),'陰性通常很可信')+
+    L.metric('誤報人數',Math.round(fp).toLocaleString(),'每 100,000 人')+
+    L.metric('關鍵變數','盛行率','盛行率越低，陽性越不可信');
+}
+L.init(updateLab);
+
+</script>
+</body>
+</html>

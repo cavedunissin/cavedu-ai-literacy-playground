@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>給 AI 的規格與驗收｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="補齊規格欄位，看產出合格率怎麼變。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#3d7a3a;font-weight:700">F．用 AI 做事</span>（工作流與 Agent）</p>
+<h1 class="lab">給 AI 的規格與驗收</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>把驗收標準寫進規格，讓「好不好」變成可檢查的條件。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「AI 應該自己猜到我要什麼」——沒寫的規格，它猜錯了你也沒立場退貨。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>五個欄位裡，哪個是驗收時最先檢查的？沒寫會發生什麼事？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>12 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>任務複雜度 <b id="cxVal"></b></span>
+<input type="range" id="cx" min="1" max="5" step="1" value="3"></label>
+</div>
+<label class="check"><input type="checkbox" id="sInput"> 輸入資料：給什麼資料、格式為何</label>
+<label class="check"><input type="checkbox" id="sOutput"> 輸出格式：檔案型式、欄位、長度</label>
+<label class="check"><input type="checkbox" id="sLimit"> 限制條件：不能用什麼、必須遵守什麼</label>
+<label class="check"><input type="checkbox" id="sExample"> 範例：一個合格產出的樣子</label>
+<label class="check"><input type="checkbox" id="sAccept"> 驗收標準：怎樣算通過、怎樣退回</label>
+<canvas class="viz" id="viz" width="680" height="260" style="margin-top:1rem"></canvas>
+<div class="metrics" id="metrics"></div>
+<p class="note">合格率用 logistic 模型：規格完整度推高、複雜度拉低。「驗收標準」權重最高，因為它同時定義目標與檢查方法。</p>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「給 AI 的規格與驗收」這個 lab。頁面上有這些真實控制項：五個規格欄位勾選（輸入資料／輸出格式／限制條件／範例／驗收標準）、「任務複雜度」滑桿（1–5）。學習目標是：把驗收標準寫進規格，讓「好不好」變成可檢查的條件。 要打破的誤解是：「AI 應該自己猜到我要什麼」——沒寫的規格，它猜錯了你也沒立場退貨。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">規格寫多清楚，驗收就多輕鬆——先定義合格，再開始生成。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+var WEIGHTS={sInput:0.2,sOutput:0.2,sLimit:0.15,sExample:0.18,sAccept:0.27};
+function updateLab(){
+  var cx=L.v('cx'),score=0,missing=[];
+  var names={sInput:'輸入資料',sOutput:'輸出格式',sLimit:'限制條件',sExample:'範例',sAccept:'驗收標準'};
+  Object.keys(WEIGHTS).forEach(function(k){
+    if(L.chk(k))score+=WEIGHTS[k];else missing.push(names[k]);
+  });
+  var pass=1/(1+Math.exp(-(score*6.5-cx*1.05-0.6)));
+  var rounds=1/Math.max(pass,0.05);
+  var hours=rounds*(0.5+cx*0.4);
+  L.bars('viz',[
+    {label:'規格完整度',value:score*100,max:100,color:'#3d7a3a',text:L.pct(score,0)},
+    {label:'一次合格率',value:pass*100,max:100,color:'#0e7c86',text:L.pct(pass,0)},
+    {label:'預期來回次數',value:Math.min(rounds,10),max:10,color:'#c2622d',text:L.fmt(rounds,1)+' 次'}
+  ]);
+  L.el('metrics').innerHTML=
+    L.metric('一次合格率',L.pct(pass,0),'複雜度 '+cx+' 時')+
+    L.metric('預期來回',L.fmt(rounds,1)+' 次','約 '+L.fmt(hours,1)+' 小時')+
+    L.metric('缺的欄位',missing.length?missing.join('、'):'無，規格齊全','缺欄位＝用猜的')+
+    L.metric('最關鍵欄位','驗收標準','定義合格才有得驗');
+}
+L.init(updateLab);
+
+</script>
+</body>
+</html>

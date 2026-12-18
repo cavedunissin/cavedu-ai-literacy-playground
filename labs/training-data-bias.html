@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>訓練資料偏了，模型就偏了｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="挑訓練樣本組成，看錯誤集中在誰身上。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#0e7c86;font-weight:700">A．資料與學習</span>（AI 怎麼學）</p>
+<h1 class="lab">訓練資料偏了，模型就偏了</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>理解訓練資料的組成比例如何決定模型對不同族群的錯誤率。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「資料越多越好」——組成比數量重要，少數族群樣本太少，模型就學不好那一群。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>如果總樣本數加倍、但比例不變，少數族群的錯誤率會改善多少？為什麼？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>12 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>甲族群佔訓練資料比例 <b id="shareVal"></b></span>
+<input type="range" id="share" min="5" max="95" step="1" value="85" data-unit="%"></label>
+<label class="ctrl"><span>訓練樣本總數 <b id="totalVal"></b></span>
+<input type="range" id="total" min="50" max="2000" step="50" value="500" data-unit=" 筆"></label>
+</div>
+<canvas class="viz" id="viz" width="680" height="240"></canvas>
+<div class="metrics" id="metrics"></div>
+<p class="note">情境：辨識系統要服務甲、乙兩族群，實際使用時兩族群各佔一半。模型對某族群的準確率隨該族群樣本數增加而趨近上限（學習曲線 1−e<sup>−n/120</sup> 型），樣本太少就學不起來。</p>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「訓練資料偏了，模型就偏了」這個 lab。頁面上有這些真實控制項：「甲族群佔訓練資料比例」滑桿（5–95%）、「訓練樣本總數」滑桿（50–2000 筆）。學習目標是：理解訓練資料的組成比例如何決定模型對不同族群的錯誤率。 要打破的誤解是：「資料越多越好」——組成比數量重要，少數族群樣本太少，模型就學不好那一群。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">先問資料裡有誰、缺了誰，再問模型準不準。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+function accOf(n){return 0.55+0.43*(1-Math.exp(-n/120));}
+function updateLab(){
+  var share=L.v('share')/100,total=L.v('total');
+  var nA=total*share,nB=total*(1-share);
+  var accA=accOf(nA),accB=accOf(nB),overall=(accA+accB)/2;
+  L.bars('viz',[
+    {label:'甲族群準確率',value:accA*100,max:100,color:'#0e7c86',text:L.pct(accA)},
+    {label:'乙族群準確率',value:accB*100,max:100,color:'#c2622d',text:L.pct(accB)},
+    {label:'整體準確率（各半）',value:overall*100,max:100,color:'#0d2b45',text:L.pct(overall)},
+    {label:'兩族群差距',value:Math.abs(accA-accB)*100,max:100,color:'#b03a5b',text:L.fmt(Math.abs(accA-accB)*100,1)+' 個百分點'}
+  ]);
+  L.el('metrics').innerHTML=
+    L.metric('甲族群樣本',Math.round(nA)+' 筆','準確率 '+L.pct(accA))+
+    L.metric('乙族群樣本',Math.round(nB)+' 筆','準確率 '+L.pct(accB))+
+    L.metric('整體準確率',L.pct(overall),'使用情境兩族群各半')+
+    L.metric('錯誤集中度',L.pct((1-Math.min(accA,accB))/((1-accA)+(1-accB))),'全部錯誤中落在弱勢族群的比例');
+}
+L.init(updateLab);
+
+</script>
+</body>
+</html>

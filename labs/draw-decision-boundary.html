@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自己畫分類邊界｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="拖動直線與曲線，把兩類點分開，算準確率。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#0e7c86;font-weight:700">A．資料與學習</span>（AI 怎麼學）</p>
+<h1 class="lab">自己畫分類邊界</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>理解分類模型做的事是切出一條邊界，而不是「看懂」每個點。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「AI 分類是看懂了」——其實它只是在特徵空間裡切邊界，邊界切錯就整片錯。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>哪一條邊界準確率最高？它看起來「合理」嗎？換一批新資料還會準嗎？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>12 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>邊界斜率 <b id="slopeVal"></b></span>
+<input type="range" id="slope" min="-2" max="2" step="0.05" value="0.6"></label>
+<label class="ctrl"><span>邊界位置（截距） <b id="interceptVal"></b></span>
+<input type="range" id="intercept" min="0" max="1" step="0.01" value="0.25"></label>
+<label class="ctrl"><span>邊界彎曲程度 <b id="curveVal"></b></span>
+<input type="range" id="curve" min="-1.5" max="1.5" step="0.05" value="0"></label>
+</div>
+<canvas class="viz" id="viz" width="680" height="400"></canvas>
+<div class="metrics" id="metrics"></div>
+<p class="note">青色與橘色是兩類資料點（各 70 個，固定隨機種子）。紅線是你的分類邊界：線以上判青色、以下判橘色。調三個滑桿，把準確率推到最高。</p>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「自己畫分類邊界」這個 lab。頁面上有這些真實控制項：「邊界斜率」滑桿（−2 到 2）、「邊界位置」滑桿（0–1）、「邊界彎曲程度」滑桿（−1.5 到 1.5）。學習目標是：理解分類模型做的事是切出一條邊界，而不是「看懂」每個點。 要打破的誤解是：「AI 分類是看懂了」——其實它只是在特徵空間裡切邊界，邊界切錯就整片錯。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">分類＝切邊界；邊界的位置，就是模型的全部判斷。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+var pts=[];(function(){var r=L.rng(42);
+  for(var i=0;i<70;i++)pts.push({x:0.36+L.gauss(r)*0.15,y:0.66+L.gauss(r)*0.15,cls:1});
+  for(var j=0;j<70;j++)pts.push({x:0.64+L.gauss(r)*0.15,y:0.34+L.gauss(r)*0.15,cls:0});
+})();
+function updateLab(){
+  var m=L.v('slope'),b=L.v('intercept'),c=L.v('curve');
+  function boundary(x){return m*(x-0.5)+b+0.5+c*Math.pow(x-0.5,2)*2;}
+  var tp=0,fp=0,tn=0,fn=0;
+  var draw=pts.map(function(p){
+    var pred=p.y>boundary(p.x)?1:0;
+    if(pred===1&&p.cls===1)tp++;else if(pred===1)fp++;
+    else if(p.cls===1)fn++;else tn++;
+    var wrong=pred!==p.cls;
+    return {x:p.x,y:p.y,c:p.cls?'#0e7c86':'#c2622d',r:wrong?7:4.5,a:wrong?1:0.75};
+  });
+  L.scatter('viz',draw,{boundary:boundary,xlabel:'特徵 1',ylabel:'特徵 2'});
+  var acc=(tp+tn)/pts.length;
+  L.el('metrics').innerHTML=
+    L.metric('準確率',L.pct(acc),(tp+tn)+' / '+pts.length+' 個點分對')+
+    L.metric('青色被誤判',fn+' 個','假陰性')+
+    L.metric('橘色被誤判',fp+' 個','假陽性')+
+    L.metric('邊界型式',Math.abs(c)<0.05?'直線':'曲線','彎曲程度 '+L.fmt(c,2));
+}
+L.init(updateLab);
+
+</script>
+</body>
+</html>

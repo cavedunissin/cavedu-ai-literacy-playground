@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>任務拆解｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="把大任務拆成步驟，看依賴關係決定總時間。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#3d7a3a;font-weight:700">F．用 AI 做事</span>（工作流與 Agent）</p>
+<h1 class="lab">任務拆解</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>理解大任務要拆成有依賴關係的步驟，總時間由關鍵路徑決定。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「一句話就能完成大專案」——沒有拆解與依賴順序，AI 也只能亂做。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>步驟拆得更細，總時間一定更短嗎？哪一步是關鍵路徑？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>15 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>專案</span>
+<select id="project">
+<option value="0">做一份專題報告</option>
+<option value="1">辦一場校園活動</option>
+<option value="2">開發一個小網站</option>
+</select></label>
+<label class="ctrl"><span>同時進行的步驟數（並行線） <b id="parallelVal"></b></span>
+<input type="range" id="parallel" min="1" max="4" step="1" value="2" data-unit=" 條"></label>
+<label class="ctrl"><span>每步檢查時間 <b id="checkVal"></b></span>
+<input type="range" id="check" min="0" max="30" step="5" value="10" data-unit=" 分鐘"></label>
+</div>
+<canvas class="viz" id="viz" width="680" height="340"></canvas>
+<div class="metrics" id="metrics"></div>
+<p class="note">每格是一個步驟，長度是工時（分鐘）。有依賴的步驟必須等前一步完成；沒有依賴的可以並行。總時間由最長的那條依賴鏈（關鍵路徑）決定。</p>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「任務拆解」這個 lab。頁面上有這些真實控制項：「專案」選單（3 種）、「同時進行的步驟數」滑桿（1–4 條並行線）、「每步檢查時間」滑桿（0–30 分鐘）。學習目標是：理解大任務要拆成有依賴關係的步驟，總時間由關鍵路徑決定。 要打破的誤解是：「一句話就能完成大專案」——沒有拆解與依賴順序，AI 也只能亂做。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">先拆步驟、排依賴，再交給 AI——順序對了，速度才有意義。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+var PROJECTS=[
+ [{n:'定題目',t:30,dep:-1},{n:'找資料',t:90,dep:0},{n:'做實驗',t:120,dep:0},
+  {n:'整理數據',t:60,dep:2},{n:'寫內文',t:90,dep:1},{n:'做圖表',t:45,dep:3},
+  {n:'排版校對',t:40,dep:4}],
+ [{n:'定日期場地',t:40,dep:-1},{n:'邀講者',t:60,dep:0},{n:'宣傳報名',t:80,dep:0},
+  {n:'準備器材',t:70,dep:1},{n:'排流程表',t:35,dep:1},{n:'彩排',t:50,dep:3},
+  {n:'正式活動',t:120,dep:5}],
+ [{n:'需求訪談',t:60,dep:-1},{n:'畫版面草圖',t:70,dep:0},{n:'寫前端',t:150,dep:1},
+  {n:'寫後端',t:130,dep:0},{n:'串接測試',t:80,dep:2},{n:'修 bug',t:60,dep:4},
+  {n:'上線部署',t:30,dep:5}]
+];
+function updateLab(){
+  var steps=PROJECTS[parseInt(L.s('project'),10)];
+  var parallel=L.v('parallel'),check=L.v('check');
+  var start=[],end=[];
+  steps.forEach(function(s,i){
+    var depEnd=s.dep>=0?end[s.dep]:0;
+    var laneReady=0;
+    if(parallel<4){
+      var running=steps.slice(0,i).map(function(_,j){return end[j];})
+        .sort(function(a,b){return b-a;});
+      laneReady=running.length>=parallel?running[parallel-1]:0;
+    }
+    start[i]=Math.max(depEnd,laneReady);
+    end[i]=start[i]+s.t+check;
+  });
+  var total=Math.max.apply(null,end);
+  var serial=steps.reduce(function(a,s){return a+s.t+check;},0);
+  var c=L.el('viz'),g=c.getContext('2d');
+  g.clearRect(0,0,c.width,c.height);
+  var Lm=110,W=c.width-Lm-30,rowH=40;
+  g.font='13px sans-serif';
+  steps.forEach(function(s,i){
+    var y=18+i*rowH;
+    g.fillStyle='#33475c';g.textAlign='right';
+    g.fillText(s.n,Lm-8,y+20);
+    g.fillStyle='#e6eef3';g.fillRect(Lm,y,W,24);
+    g.fillStyle=i===steps.length-1?'#b03a5b':'#3d7a3a';
+    g.fillRect(Lm+W*start[i]/total,y,W*(s.t+check)/total,24);
+    g.fillStyle='#14202e';g.textAlign='left';
+    g.fillText((s.t+check)+' 分',Lm+W*end[i]/total+6,y+17);
+  });
+  L.el('metrics').innerHTML=
+    L.metric('總時間',total+' 分鐘','約 '+L.fmt(total/60,1)+' 小時')+
+    L.metric('全部串行要',serial+' 分鐘','並行省下 '+(serial-total)+' 分鐘')+
+    L.metric('並行線',parallel+' 條','受依賴關係限制')+
+    L.metric('檢查總成本',(check*steps.length)+' 分鐘','每步檢查換品質');
+}
+L.init(updateLab);
+
+</script>
+</body>
+</html>

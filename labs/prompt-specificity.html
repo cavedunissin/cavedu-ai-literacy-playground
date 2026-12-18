@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt 具體度對照｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="同一個任務，規格寫多完整，產出差多少。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#1d6fb8;font-weight:700">B．生成式 AI 與語言模型</span>（模型怎麼生成）</p>
+<h1 class="lab">Prompt 具體度對照</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>把「問得好不好」拆成可檢查的規格欄位，量化完整度與返工次數。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「問得短、答不好＝AI 不聰明」——多半是規格沒給，模型只能猜。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>五個欄位裡，哪一個對你們的任務最關鍵？缺了它會猜錯什麼？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>12 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>任務</span>
+<select id="task">
+<option value="0">寫一封活動邀請信</option>
+<option value="1">做一份簡報大綱</option>
+<option value="2">寫一個小程式</option>
+</select></label>
+<label class="ctrl"><span>任務複雜度 <b id="cxVal"></b></span>
+<input type="range" id="cx" min="1" max="5" step="1" value="3"></label>
+</div>
+<div id="fields">
+<label class="check"><input type="checkbox" id="fAudience"> 對象：寫給誰、對方背景</label>
+<label class="check"><input type="checkbox" id="fFormat"> 格式：段落／條列／表格等輸出形式</label>
+<label class="check"><input type="checkbox" id="fLength"> 長度：字數、頁數或行數上限</label>
+<label class="check"><input type="checkbox" id="fExample"> 範例：給一個想要的樣子</label>
+<label class="check"><input type="checkbox" id="fLimit"> 限制：不要什麼、必須包含什麼</label>
+</div>
+<canvas class="viz" id="viz" width="680" height="230"></canvas>
+<div class="out" id="assembled"></div>
+<div class="metrics" id="metrics"></div>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「Prompt 具體度對照」這個 lab。頁面上有這些真實控制項：「任務」選單（3 種）、五個規格欄位勾選（對象／格式／長度／範例／限制）、「任務複雜度」滑桿（1–5）。學習目標是：把「問得好不好」拆成可檢查的規格欄位，量化完整度與返工次數。 要打破的誤解是：「問得短、答不好＝AI 不聰明」——多半是規格沒給，模型只能猜。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">Prompt 不是咒語，是規格書——欄位齊全，返工自然少。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+var TASKS=[
+ {name:'寫一封活動邀請信',parts:{fAudience:'對象：社區家長，多數沒接觸過程式',fFormat:'格式：主旨一行＋內文三段',fLength:'長度：300 字以內',fExample:'範例：語氣像「親愛的家長您好」開頭',fLimit:'限制：不提價格、必須含日期地點'}},
+ {name:'做一份簡報大綱',parts:{fAudience:'對象：國中教師研習',fFormat:'格式：每頁標題＋3 個要點',fLength:'長度：10 頁以內',fExample:'範例：第一頁先丟一個問題',fLimit:'限制：不放程式碼、必須有討論頁'}},
+ {name:'寫一個小程式',parts:{fAudience:'對象：初學者，要能看懂註解',fFormat:'格式：單一 HTML 檔、附說明',fLength:'長度：150 行以內',fExample:'範例：按鈕按下去顯示計數',fLimit:'限制：不用外部函式庫、必須處理空白輸入'}}
+];
+var WEIGHTS={fAudience:0.24,fFormat:0.22,fLength:0.16,fExample:0.2,fLimit:0.18};
+function updateLab(){
+  var task=TASKS[parseInt(L.s('task'),10)],cx=L.v('cx');
+  var score=0,lines=['任務：'+task.name];
+  Object.keys(WEIGHTS).forEach(function(k){
+    if(L.chk(k)){score+=WEIGHTS[k];lines.push(task.parts[k]);}
+  });
+  var passProb=1/(1+Math.exp(-(score*6-cx*0.9-0.5)));
+  var rework=(1-passProb)*4;
+  L.bars('viz',[
+    {label:'規格完整度',value:score*100,max:100,color:'#1d6fb8',text:L.pct(score,0)},
+    {label:'一次合格機率',value:passProb*100,max:100,color:'#0e7c86',text:L.pct(passProb,0)},
+    {label:'預期返工次數',value:rework,max:4,color:'#c2622d',text:L.fmt(rework,1)+' 次'}
+  ]);
+  L.el('assembled').textContent=lines.join('\n');
+  L.el('metrics').innerHTML=
+    L.metric('規格完整度',L.pct(score,0),'五欄位加權')+
+    L.metric('一次合格機率',L.pct(passProb,0),'複雜度 '+cx+' 時')+
+    L.metric('預期返工',L.fmt(rework,1)+' 次','規格越齊返工越少')+
+    L.metric('缺的欄位',(5-lines.length+1)+' 個','模型要用猜的補上');
+}
+L.init(updateLab);
+
+</script>
+</body>
+</html>

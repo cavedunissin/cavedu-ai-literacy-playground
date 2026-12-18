@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>版權與引用｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="情境判斷：AI 生成、改寫、引用怎麼標示。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#b03a5b;font-weight:700">E．倫理、隱私與安全</span>（安全地用）</p>
+<h1 class="lab">版權與引用</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>依使用方式、取用比例、標示與否，判斷版權風險與正確標示做法。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「AI 生的就沒版權問題」——輸入素材、輸出近似、標示義務都要分開看。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>哪個情境風險最高？加了標示之後，風險降了還是只是比較誠實？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>12 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>使用情境</span>
+<select id="scene">
+<option value="0">用 AI 生成插圖放進校刊</option>
+<option value="1">請 AI 改寫新聞稿後刊登</option>
+<option value="2">AI 摘要論文並引用結論</option>
+<option value="3">AI 模仿某畫家風格做商品圖販售</option>
+</select></label>
+<label class="ctrl"><span>與原作相似／取用比例 <b id="amountVal"></b></span>
+<input type="range" id="amount" data-unit=" (log10)" min="0" max="100" step="1" value="30" data-unit="%"></label>
+<label class="check"><input type="checkbox" id="cite"> 有標示「AI 協助生成」與資料來源</label>
+</div>
+<canvas class="viz" id="viz" width="680" height="250"></canvas>
+<div class="out" id="advice"></div>
+<div class="metrics" id="metrics"></div>
+<p class="note">風險分數是教學用簡化模型（情境基礎風險＋相似比例，標示可降誠信風險但不能消除侵權風險），不是法律意見；正式使用請查授權條款。</p>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「版權與引用」這個 lab。頁面上有這些真實控制項：「使用情境」選單（4 種）、「取用原作比例」滑桿（0–100%）、「是否標示 AI 與來源」勾選。學習目標是：依使用方式、取用比例、標示與否，判斷版權風險與正確標示做法。 要打破的誤解是：「AI 生的就沒版權問題」——輸入素材、輸出近似、標示義務都要分開看。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">標示 AI 使用是誠實，取得授權才是合法——兩件事都要做。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+var SCENES=[
+ {base:25,advice:'校刊插圖：確認生成工具的使用條款允許出版使用，並標示 AI 生成；避免生成可辨識的真人或既有角色。'},
+ {base:55,advice:'改寫新聞：事實不受版權保護，但表達方式受保護。改寫幅度小、結構照抄仍有風險；應查證事實、自己組織並註明出處。'},
+ {base:35,advice:'摘要引用：摘要是合理使用常見型態，但結論與數字必須回原文核對，並完整引用作者、年份、出處。'},
+ {base:75,advice:'風格模仿販售：風格本身通常不受保護，但若輸出近似特定作品、或用畫家姓名行銷，風險大幅上升；商業使用先取得法律意見。'}
+];
+function updateLab(){
+  var sc=SCENES[parseInt(L.s('scene'),10)];
+  var amount=L.v('amount'),cite=L.chk('cite');
+  var legalRisk=Math.min(98,sc.base+amount*0.45);
+  var integrityRisk=Math.max(3,(sc.base*0.7+amount*0.3)*(cite?0.35:1));
+  L.bars('viz',[
+    {label:'法律風險（簡化模型）',value:legalRisk,max:100,color:'#b03a5b',text:L.fmt(legalRisk,0)+' / 100'},
+    {label:'誠信／標示風險',value:integrityRisk,max:100,color:'#c2622d',text:L.fmt(integrityRisk,0)+' / 100'}
+  ]);
+  L.el('advice').textContent=sc.advice+(cite?'':'\n目前未標示：加上 AI 使用與來源標示，可大幅降低誠信風險。');
+  L.el('metrics').innerHTML=
+    L.metric('法律風險',L.fmt(legalRisk,0)+' / 100',legalRisk>70?'高，先查授權':(legalRisk>45?'中，調整做法':'相對低'))+
+    L.metric('誠信風險',L.fmt(integrityRisk,0)+' / 100',cite?'已標示':'未標示')+
+    L.metric('相似比例',amount+'%','越高越接近重製')+
+    L.metric('原則','標示≠授權','兩件事分開處理');
+}
+L.init(updateLab);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>釣魚與 AI 詐騙｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="辨識訊息紅旗，選對查證動作。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#b03a5b;font-weight:700">E．倫理、隱私與安全</span>（安全地用）</p>
+<h1 class="lab">釣魚與 AI 詐騙</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>練習辨識釣魚訊息的紅旗訊號，並選擇不透過訊息本身的查證路徑。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「文法好、 logo 對＝可信」——AI 生成讓詐騙訊息的表面品質不再是判準。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>三封訊息裡哪封最危險？為什麼「打訊息裡的電話查證」是錯的？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>12 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>訊息</span>
+<select id="msg">
+<option value="0">簡訊：「您的包裹無法投遞，請於 24 小時內點連結補繳運費 35 元」</option>
+<option value="1">Email：「銀行通知：帳戶異常，請立即登入驗證，逾時凍結」附精美 logo</option>
+<option value="2">訊息：「媽媽我手機壞了，這是新號碼，急需 3 萬元匯到這個帳戶」</option>
+</select></label>
+<label class="ctrl"><span>你的查證動作</span>
+<select id="action">
+<option value="click">點訊息裡的連結看一看</option>
+<option value="callback">打訊息裡附的電話查證</option>
+<option value="official">自己查官方網站／App 查證</option>
+<option value="ignore">不理會並封鎖、通報</option>
+</select></label>
+</div>
+<label class="check"><input type="checkbox" id="rUrgent"> 紅旗：製造急迫感（限時、立即、逾時）</label>
+<label class="check"><input type="checkbox" id="rLink"> 紅旗：要求點連結輸入資料或付款</label>
+<label class="check"><input type="checkbox" id="rSender"> 紅旗：寄件者身分無法驗證（新號碼、怪網域）</label>
+<label class="check"><input type="checkbox" id="rMoney"> 紅旗：要求匯款或提供驗證碼</label>
+<label class="check"><input type="checkbox" id="rEmotion"> 紅旗：訴諸情緒（恐懼、親情、貪小便宜）</label>
+<div class="out" id="verdict" style="margin-top:.8rem"></div>
+<div class="metrics" id="metrics"></div>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「釣魚與 AI 詐騙」這個 lab。頁面上有這些真實控制項：「訊息」選單（3 封）、五個紅旗勾選、「你的查證動作」選單（4 種）。學習目標是：練習辨識釣魚訊息的紅旗訊號，並選擇不透過訊息本身的查證路徑。 要打破的誤解是：「文法好、 logo 對＝可信」——AI 生成讓詐騙訊息的表面品質不再是判準。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">不點連結、不回撥訊息裡的號碼——自己找官方管道查證。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+var MSGS=[
+ {flags:['rUrgent','rLink','rSender','rMoney'],note:'包裹詐騙：小額運費降低戒心，連結是假付款頁，輸入的卡號會被盜刷。'},
+ {flags:['rUrgent','rLink','rSender','rEmotion'],note:'銀行釣魚：logo 與文法都能 AI 生成，網域才是破綻；銀行不會用 email 連結要你登入驗證。'},
+ {flags:['rUrgent','rSender','rMoney','rEmotion'],note:'親友詐騙：新號碼＋急需匯款是經典組合；用舊號碼或當面確認，問只有家人知道的事。'}
+];
+var ACTIONS={
+ click:[0,'危險：假網站會收割你輸入的一切。'],
+ callback:[20,'危險：號碼是詐騙集團的，查證會被話術帶著走。'],
+ official:[100,'正確：自己找官方管道，查證路徑不經對方之手。'],
+ ignore:[85,'安全：不互動就沒損失；通報 165 或平台檢舉更好。']
+};
+function updateLab(){
+  var msg=MSGS[parseInt(L.s('msg'),10)];
+  var all=['rUrgent','rLink','rSender','rMoney','rEmotion'];
+  var hit=0,falseAlarm=0;
+  all.forEach(function(id){
+    var isFlag=msg.flags.indexOf(id)>=0;
+    if(L.chk(id)&&isFlag)hit++;
+    if(L.chk(id)&&!isFlag)falseAlarm++;
+  });
+  var act=ACTIONS[L.s('action')];
+  var score=Math.round(hit/msg.flags.length*60+act[0]*0.4-falseAlarm*5);
+  score=Math.max(0,Math.min(100,score));
+  L.el('verdict').textContent=msg.note+'\n你的查證動作：'+act[1];
+  L.el('metrics').innerHTML=
+    L.metric('紅旗辨識',hit+' / '+msg.flags.length,'誤勾 '+falseAlarm+' 個')+
+    L.metric('查證動作得分',act[0]+' / 100','路徑對不對最重要')+
+    L.metric('總分',score+' / 100',score>=80?'可以保護自己與家人':(score>=50?'再練一下查證路徑':'先停下來，別點任何東西'))+
+    L.metric('鐵則','自己找官方管道','不點連結、不回撥附的號碼');
+}
+L.init(updateLab);
+
+</script>
+</body>
+</html>

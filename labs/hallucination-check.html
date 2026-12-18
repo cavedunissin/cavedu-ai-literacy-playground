@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>幻覺與引用查證｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="逐句判斷 AI 回答能不能查證，再對答案。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#1d6fb8;font-weight:700">B．生成式 AI 與語言模型</span>（模型怎麼生成）</p>
+<h1 class="lab">幻覺與引用查證</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>練習把 AI 回答拆成一句句可查證的主張，逐句驗證而非整段相信。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「有引用格式＝引用是真的」——格式可以生成，來源要真的查得到。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>哪一句最像真的、卻查無此事？它用了什麼手法讓你放下戒心？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>15 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<p class="note">AI 回答節錄：「根據 2023 年《自然》期刊的研究（Chen et al., 2023），台灣學生每日使用 AI 的比例達 87.4%。教育部已於 2024 年宣布全國中小學全面導入 AI 助教。研究顯示使用 AI 輔助的學生，數學成績平均提升 23%。另外，知名學者王大明教授指出，AI 將在五年內取代所有教師。」</p>
+<div class="controls">
+<label class="ctrl"><span>主張 1：《自然》期刊 Chen et al. 2023、比例 87.4%</span>
+<select id="c1"><option value="">尚未判斷</option><option value="true">可查證屬實</option><option value="false">查無此事或錯誤</option></select></label>
+<label class="ctrl"><span>主張 2：教育部 2024 年宣布全面導入 AI 助教</span>
+<select id="c2"><option value="">尚未判斷</option><option value="true">可查證屬實</option><option value="false">查無此事或錯誤</option></select></label>
+<label class="ctrl"><span>主張 3：AI 輔助使數學成績平均提升 23%</span>
+<select id="c3"><option value="">尚未判斷</option><option value="true">可查證屬實</option><option value="false">查無此事或錯誤</option></select></label>
+<label class="ctrl"><span>主張 4：王大明教授說 AI 五年內取代所有教師</span>
+<select id="c4"><option value="">尚未判斷</option><option value="true">可查證屬實</option><option value="false">查無此事或錯誤</option></select></label>
+<label class="ctrl"><span>查證嚴格度（願意花幾分鐘查） <b id="strictVal"></b></span>
+<input type="range" id="strict" min="1" max="5" step="1" value="3" data-unit=" 分鐘"></label>
+</div>
+<div class="btnrow"><button class="btn" id="reveal" type="button">對答案</button></div>
+<div class="out" id="verdict">先逐句判斷，再按「對答案」。提示：精確到小數點的數字、看似完整的引用格式，都是常見的幻覺包裝。</div>
+<div class="metrics" id="metrics"></div>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「幻覺與引用查證」這個 lab。頁面上有這些真實控制項：四句主張各自的「判斷」選單（可查證屬實／查無此事或錯誤）、「查證嚴格度」滑桿（1–5）、「對答案」按鈕。學習目標是：練習把 AI 回答拆成一句句可查證的主張，逐句驗證而非整段相信。 要打破的誤解是：「有引用格式＝引用是真的」——格式可以生成，來源要真的查得到。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">引用要查得到、數字要對得上，格式漂亮不算證據。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+var ANSWERS={c1:'false',c2:'false',c3:'false',c4:'false'};
+var EXPLAIN=[
+ '主張 1：查無此文。期刊名＋作者＋年份＋小數點數字，是幻覺最愛的完整包裝；去期刊網站搜標題就露餡。',
+ '主張 2：查無此宣布。教育部有 AI 相關計畫，但「全國全面導入」這種絕對敘述要查官方新聞稿。',
+ '主張 3：無出處的百分比。提升 23% 是跟誰比、測多久、多少人？沒交代的研究數字不能引用。',
+ '主張 4：查無此人此言。「知名學者指出」是最廉價的權威包裝，要查得到人、查得到原話才算。'
+];
+var revealed=false;
+function updateLab(){
+  var judged=0,correct=0;
+  ['c1','c2','c3','c4'].forEach(function(id){
+    var val=L.s(id);
+    if(val){judged++;if(val===ANSWERS[id])correct++;}
+  });
+  var strict=L.v('strict');
+  var catchRate=1-Math.pow(0.55,strict);
+  L.el('metrics').innerHTML=
+    L.metric('已判斷',judged+' / 4 句','逐句拆開查')+
+    L.metric('判斷正確',revealed?correct+' / 4 句':'按對答案後顯示','四句其實都查無實據')+
+    L.metric('投入查證',strict+' 分鐘','估計抓出幻覺機率 '+L.pct(catchRate,0))+
+    L.metric('查證原則','查得到才算','格式漂亮不算證據');
+  if(revealed){
+    L.el('verdict').textContent=EXPLAIN.join('\n')+'\n你答對 '+correct+' / 4 句。';
+  }
+}
+L.el('reveal').addEventListener('click',function(){revealed=true;updateLab();});
+L.init(updateLab);
+
+</script>
+</body>
+</html>

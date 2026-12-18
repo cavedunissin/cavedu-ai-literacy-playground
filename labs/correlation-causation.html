@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>相關不等於因果｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="冰淇淋與溺水一起變，找出背後的混雜變因。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#c2622d;font-weight:700">D．判斷與查證</span>（數字素養）</p>
+<h1 class="lab">相關不等於因果</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>用真實計算的相關係數看懂：兩件事一起變，可能是第三個因素在推動。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「一起變＝一個造成另一個」——混雜變因可以製造完美的假相關。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>控制氣溫之後，冰淇淋與溺水的相關還剩多少？這說明什麼？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>15 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>氣溫對兩者的影響強度 <b id="confVal"></b></span>
+<input type="range" id="conf" min="0" max="100" step="1" value="80" data-unit="%"></label>
+<label class="ctrl"><span>資料天數 <b id="daysVal"></b></span>
+<input type="range" id="days" min="30" max="365" step="5" value="180" data-unit=" 天"></label>
+</div>
+<canvas class="viz" id="viz" width="680" height="380"></canvas>
+<div class="metrics" id="metrics"></div>
+<p class="note">每點是一天：橫軸冰淇淋銷量、縱軸溺水人數。兩者都由氣溫推動、彼此沒有因果。相關係數是真的從生成資料算出來的；「控制氣溫後」是把氣溫解釋掉之後的偏相關。</p>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「相關不等於因果」這個 lab。頁面上有這些真實控制項：「氣溫影響強度」滑桿（0–100%）、「資料天數」滑桿（30–365 天）。學習目標是：用真實計算的相關係數看懂：兩件事一起變，可能是第三個因素在推動。 要打破的誤解是：「一起變＝一個造成另一個」——混雜變因可以製造完美的假相關。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">先找共同原因，再談因果——相關只是起點，不是結論。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+function corr(xs,ys){
+  var n=xs.length,mx=xs.reduce(function(a,b){return a+b;},0)/n,
+      my=ys.reduce(function(a,b){return a+b;},0)/n;
+  var num=0,dx=0,dy=0;
+  for(var i=0;i<n;i++){num+=(xs[i]-mx)*(ys[i]-my);dx+=(xs[i]-mx)*(xs[i]-mx);dy+=(ys[i]-my)*(ys[i]-my);}
+  return num/Math.sqrt(dx*dy);
+}
+function residuals(xs,zs){
+  var n=xs.length,mx=xs.reduce(function(a,b){return a+b;},0)/n,
+      mz=zs.reduce(function(a,b){return a+b;},0)/n;
+  var num=0,den=0;
+  for(var i=0;i<n;i++){num+=(xs[i]-mx)*(zs[i]-mz);den+=(zs[i]-mz)*(zs[i]-mz);}
+  var slope=num/den;
+  return xs.map(function(x,i){return x-(mx+slope*(zs[i]-mz));});
+}
+function updateLab(){
+  var conf=L.v('conf')/100,days=L.v('days');
+  var r=L.rng(31),temp=[],ice=[],drown=[];
+  for(var i=0;i<days;i++){
+    var t=L.gauss(r);
+    temp.push(t);
+    ice.push(conf*2.2*t+L.gauss(r)*0.9);
+    drown.push(conf*2.0*t+L.gauss(r)*0.9);
+  }
+  var rRaw=corr(ice,drown);
+  var rPartial=corr(residuals(ice,temp),residuals(drown,temp));
+  var pts=ice.map(function(x,i){
+    return {x:(x+6)/12,y:(drown[i]+6)/12,c:'#c2622d',a:0.65,r:4};
+  });
+  L.scatter('viz',pts,{xlabel:'冰淇淋銷量 →',ylabel:'溺水人數 →'});
+  L.el('metrics').innerHTML=
+    L.metric('原始相關係數 r',L.fmt(rRaw,2),Math.abs(rRaw)>0.6?'看起來強烈相關！':'相關不強')+
+    L.metric('控制氣溫後偏相關',L.fmt(rPartial,2),'接近 0＝假相關')+
+    L.metric('混雜變因','氣溫','同時推動兩者')+
+    L.metric('正確結論','禁冰淇淋救不了溺水','要防溺水是管水域安全');
+}
+L.init(updateLab);
+
+</script>
+</body>
+</html>

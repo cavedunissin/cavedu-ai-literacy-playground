@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>語音辨識與噪音｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="調環境噪音與語速，看辨識錯誤長什麼樣。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#7a5ea8;font-weight:700">C．影像、聲音與多模態</span>（AI 怎麼感知）</p>
+<h1 class="lab">語音辨識與噪音</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>理解辨識錯誤來自訊號品質（噪音、語速、口音），不是模型「不夠聰明」。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「聽錯是因為不夠聰明」——訊號被噪音蓋掉，再聰明也聽不見。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>教室裡要讓語音辨識可用，先改善麥克風位置還是換更強的模型？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>10 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>環境噪音 <b id="dbVal"></b></span>
+<input type="range" id="db" min="30" max="90" step="1" value="45" data-unit=" dB"></label>
+<label class="ctrl"><span>語速 <b id="rateVal"></b></span>
+<input type="range" id="rate" min="0.7" max="1.8" step="0.05" value="1" data-unit=" 倍"></label>
+<label class="ctrl"><span>麥克風距離 <b id="distVal"></b></span>
+<input type="range" id="dist" min="0.2" max="5" step="0.1" value="0.5" data-unit=" 公尺"></label>
+</div>
+<div class="out" id="transcript"></div>
+<div class="metrics" id="metrics"></div>
+<p class="note">原句：「明天下午三點，我們在圖書館討論機器人專題，記得帶筆記型電腦。」每個詞依訊噪比與語速有出錯機率，錯法是換成發音相近的詞——這正是真實辨識錯誤的長相。</p>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「語音辨識與噪音」這個 lab。頁面上有這些真實控制項：「環境噪音」滑桿（30–90 分貝）、「語速」滑桿（0.7–1.8 倍）、「麥克風距離」滑桿（0.2–5 公尺）。學習目標是：理解辨識錯誤來自訊號品質（噪音、語速、口音），不是模型「不夠聰明」。 要打破的誤解是：「聽錯是因為不夠聰明」——訊號被噪音蓋掉，再聰明也聽不見。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">先把聲音錄清楚，再怪模型聽不懂。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+var WORDS=['明天','下午','三點','我們','在','圖書館','討論','機器人','專題','記得','帶','筆記型電腦'];
+var CONFUSE={'明天':'棉田','下午':'蝦午','三點':'閃電','我們':'我悶','在':'再','圖書館':'圖書管','討論':'桃論','機器人':'機器忍','專題':'磚題','記得':'記的','帶':'袋','筆記型電腦':'筆記型電惱'};
+function updateLab(){
+  var db=L.v('db'),rate=L.v('rate'),dist=L.v('dist');
+  var voiceDb=65-20*Math.log10(Math.max(dist,0.2)/0.3);
+  var snr=voiceDb-db;
+  var pErr=1/(1+Math.exp((snr-2)/5));
+  pErr=Math.min(0.92,pErr*(0.75+0.45*Math.abs(rate-1)*1.6)+(rate>1.4?0.08:0));
+  var r=L.rng(2024),errors=0;
+  var out=WORDS.map(function(w){
+    if(r()<pErr){errors++;return '【'+CONFUSE[w]+'】';}
+    return w;
+  }).join('');
+  L.el('transcript').textContent='辨識結果：'+out+'。';
+  L.el('metrics').innerHTML=
+    L.metric('訊噪比 SNR',L.fmt(snr,1)+' dB','人聲 '+L.fmt(voiceDb,0)+' dB − 環境 '+db+' dB')+
+    L.metric('字錯誤率 WER',L.pct(errors/WORDS.length,0),errors+' / '+WORDS.length+' 個詞出錯')+
+    L.metric('單詞出錯機率',L.pct(pErr,0),'噪音與語速共同決定')+
+    L.metric('最有效改善',dist>1.5?'麥克風靠近一點':(db>65?'降低環境噪音':'放慢語速'),'先改善訊號，再換模型');
+}
+L.init(updateLab);
+
+</script>
+</body>
+</html>

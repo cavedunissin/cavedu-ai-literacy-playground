@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAVEDU AI Literacy Playground｜看懂 AI、查證 AI、安全地用 AI</title>
+<meta name="description" content="36 個互動 lab：AI 怎麼學、怎麼生成、怎麼判斷它對不對、怎麼安全地用。不需帳號、不需 API Key，瀏覽器打開就能玩。">
+<link rel="stylesheet" href="assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<section class="hero">
+<h1>AI Literacy Playground</h1>
+<p>看懂 AI、查證 AI、安全地用 AI。對象：國中以上學生、教師、一般成人。每個 lab 都能動手調參數、即時看到數字變化，並打破一個常見誤解。</p>
+<p class="count">本站共有 <b id="totalCount">…</b> 個 lab，全部可玩，不需帳號、不需 API Key。</p>
+</section>
+<div class="toolbar">
+<div class="filters" id="filters"></div>
+<div class="search"><input type="search" id="search" placeholder="搜尋 lab（標題或關鍵字）" aria-label="搜尋 lab"></div>
+</div>
+<p class="showing" id="showing"></p>
+<div class="grid" id="grid"></div>
+<footer class="site">
+<p>CAVEDU Education｜四站互連：<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a>、<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a>、<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker Playground（姊妹站）</a>。本站 lab 數由清單資料自動計算，清單裡每一格都可玩。</p>
+</footer>
+</main>
+<script>
+"use strict";
+var CATS = [["A", "資料與學習", "AI 怎麼學", "#0e7c86"], ["B", "生成式 AI 與語言模型", "模型怎麼生成", "#1d6fb8"], ["C", "影像、聲音與多模態", "AI 怎麼感知", "#7a5ea8"], ["D", "判斷與查證", "數字素養", "#c2622d"], ["E", "倫理、隱私與安全", "安全地用", "#b03a5b"], ["F", "用 AI 做事", "工作流與 Agent", "#3d7a3a"]];
+var LABS = [{"cat": "A", "slug": "training-data-bias", "title": "訓練資料偏了，模型就偏了", "blurb": "挑訓練樣本組成，看錯誤集中在誰身上。", "time": "12 分鐘"}, {"cat": "A", "slug": "draw-decision-boundary", "title": "自己畫分類邊界", "blurb": "拖動直線與曲線，把兩類點分開，算準確率。", "time": "12 分鐘"}, {"cat": "A", "slug": "overfitting", "title": "過擬合：背答案的學生", "blurb": "調模型複雜度，看訓練誤差與測試誤差分岔。", "time": "10 分鐘"}, {"cat": "A", "slug": "feature-selection", "title": "特徵選錯，全盤皆錯", "blurb": "只用顏色、只用形狀或兩者都用，來分蘋果與橘子。", "time": "10 分鐘"}, {"cat": "A", "slug": "label-noise", "title": "標籤標錯會怎樣", "blurb": "注入標籤錯誤，看準確率在哪裡開始崩壞。", "time": "10 分鐘"}, {"cat": "A", "slug": "data-leakage", "title": "資料洩漏：偷看答案", "blurb": "讓測試集混入訓練，看分數灌水多少。", "time": "10 分鐘"}, {"cat": "B", "slug": "next-token-prediction", "title": "下一個字猜猜看", "blurb": "看候選字機率，一步步把句子生成出來。", "time": "12 分鐘"}, {"cat": "B", "slug": "temperature-sampling", "title": "Temperature 溫度旋鈕", "blurb": "調溫度重複抽樣，看輸出從穩定變發散。", "time": "10 分鐘"}, {"cat": "B", "slug": "token-cost", "title": "Token 怎麼切、怎麼算錢", "blurb": "貼上中英文句子，看 token 切分與費用估算。", "time": "10 分鐘"}, {"cat": "B", "slug": "context-window", "title": "Context Window 會忘記", "blurb": "塞入長對話，看最早的內容被擠出視窗。", "time": "10 分鐘"}, {"cat": "B", "slug": "prompt-specificity", "title": "Prompt 具體度對照", "blurb": "同一個任務，規格寫多完整，產出差多少。", "time": "12 分鐘"}, {"cat": "B", "slug": "hallucination-check", "title": "幻覺與引用查證", "blurb": "逐句判斷 AI 回答能不能查證，再對答案。", "time": "15 分鐘"}, {"cat": "C", "slug": "resolution-recognition", "title": "解析度與辨識", "blurb": "降解析度、加噪點，看分類信心怎麼掉。", "time": "10 分鐘"}, {"cat": "C", "slug": "precision-recall-threshold", "title": "信心門檻怎麼設", "blurb": "調門檻看 precision 與 recall 的取捨曲線。", "time": "15 分鐘"}, {"cat": "C", "slug": "speech-noise", "title": "語音辨識與噪音", "blurb": "調環境噪音與語速，看辨識錯誤長什麼樣。", "time": "10 分鐘"}, {"cat": "C", "slug": "ocr-degradation", "title": "OCR 與手寫", "blurb": "歪斜、塗改、連筆，看文字辨識崩到哪裡。", "time": "10 分鐘"}, {"cat": "C", "slug": "deepfake-verification", "title": "深偽查證流程", "blurb": "不看破綻，走來源查證步驟更新可信度。", "time": "15 分鐘"}, {"cat": "C", "slug": "recommender-bubble", "title": "推薦系統怎麼推你", "blurb": "餵它按讚與停留，看同溫層怎麼形成。", "time": "12 分鐘"}, {"cat": "D", "slug": "headline-spin", "title": "標題殺人法", "blurb": "同一事件，煽動手法開多強，點閱與信任怎麼變。", "time": "10 分鐘"}, {"cat": "D", "slug": "chart-deception", "title": "圖表怎麼騙人", "blurb": "截斷座標軸、挑時間窗，看同一組數據變多大。", "time": "12 分鐘"}, {"cat": "D", "slug": "correlation-causation", "title": "相關不等於因果", "blurb": "冰淇淋與溺水一起變，找出背後的混雜變因。", "time": "15 分鐘"}, {"cat": "D", "slug": "bayes-base-rate", "title": "檢測陽性≠真的有病", "blurb": "調盛行率與準確率，用貝氏定理算真陽性機率。", "time": "15 分鐘"}, {"cat": "D", "slug": "search-ranking", "title": "搜尋結果排序", "blurb": "調廣告、SEO、相關性權重，看誰排第一頁。", "time": "12 分鐘"}, {"cat": "D", "slug": "mean-median", "title": "平均數的陷阱", "blurb": "拉高極端值，看平均與中位數怎麼分岔。", "time": "10 分鐘"}, {"cat": "E", "slug": "quasi-identifier", "title": "拼圖式個資外洩", "blurb": "郵遞區號＋生日＋性別，一步步縮小到個人。", "time": "12 分鐘"}, {"cat": "E", "slug": "fairness-metrics", "title": "公平指標互相打架", "blurb": "調門檻看兩族群錯誤率，找不到全贏解。", "time": "15 分鐘"}, {"cat": "E", "slug": "face-recognition-threshold", "title": "人臉辨識門檻", "blurb": "模擬數據調門檻，誤認與漏認的取捨。", "time": "12 分鐘"}, {"cat": "E", "slug": "copyright-citation", "title": "版權與引用", "blurb": "情境判斷：AI 生成、改寫、引用怎麼標示。", "time": "12 分鐘"}, {"cat": "E", "slug": "academic-integrity", "title": "學術誠信情境", "blurb": "作業情境分級：可用、需揭露、不可用。", "time": "12 分鐘"}, {"cat": "E", "slug": "phishing-red-flags", "title": "釣魚與 AI 詐騙", "blurb": "辨識訊息紅旗，選對查證動作。", "time": "12 分鐘"}, {"cat": "F", "slug": "task-decomposition", "title": "任務拆解", "blurb": "把大任務拆成步驟，看依賴關係決定總時間。", "time": "15 分鐘"}, {"cat": "F", "slug": "spec-acceptance", "title": "給 AI 的規格與驗收", "blurb": "補齊規格欄位，看產出合格率怎麼變。", "time": "12 分鐘"}, {"cat": "F", "slug": "tool-selection", "title": "工具選擇", "blurb": "計算、搜尋、程式、推理，各配對的工具。", "time": "12 分鐘"}, {"cat": "F", "slug": "agent-loop", "title": "Agent 迴圈", "blurb": "plan→act→check，關掉 check 看錯誤怎麼累積。", "time": "15 分鐘"}, {"cat": "F", "slug": "human-approval-gates", "title": "人工核准點", "blurb": "依風險分級放核准閘門，算期望損失與延遲成本。", "time": "12 分鐘"}, {"cat": "F", "slug": "cost-speed-quality", "title": "成本×速度×品質", "blurb": "選模型規格跑任務，看三者取捨與總帳。", "time": "12 分鐘"}];
+var activeCat = "ALL";
+function catOf(code){ for (var i=0;i<CATS.length;i++) if (CATS[i][0]===code) return CATS[i]; return CATS[0]; }
+function renderFilters(){
+  var html = '<button type="button" data-cat="ALL" class="' + (activeCat==="ALL"?"on":"") + '">全部</button>';
+  CATS.forEach(function(c){
+    var n = LABS.filter(function(l){return l.cat===c[0];}).length;
+    html += '<button type="button" data-cat="' + c[0] + '" class="' + (activeCat===c[0]?"on":"") + '">' + c[0] + '. ' + c[1] + '（' + n + '）</button>';
+  });
+  document.getElementById("filters").innerHTML = html;
+  document.querySelectorAll("#filters button").forEach(function(btn){
+    btn.addEventListener("click", function(){ activeCat = btn.dataset.cat; renderFilters(); render(); });
+  });
+}
+function filteredLabs(){
+  var q = document.getElementById("search").value.trim().toLowerCase();
+  return LABS.filter(function(l){
+    if (activeCat !== "ALL" && l.cat !== activeCat) return false;
+    if (!q) return true;
+    var hay = (l.title + " " + l.blurb + " " + l.slug + " " + catOf(l.cat)[1]).toLowerCase();
+    return hay.indexOf(q) >= 0;
+  });
+}
+function render(){
+  var list = filteredLabs();
+  document.getElementById("showing").textContent =
+    "顯示 " + list.length + " / " + LABS.length + " 個 lab" +
+    (activeCat==="ALL" ? "" : "（分類：" + catOf(activeCat)[1] + "）");
+  document.getElementById("grid").innerHTML = list.map(function(l){
+    var c = catOf(l.cat);
+    return '<a class="card" style="--c:' + c[3] + '" href="labs/' + l.slug + '.html">' +
+      '<span class="tag">' + c[0] + '．' + c[1] + '</span>' +
+      '<h3>' + l.title + '</h3><p>' + l.blurb + '</p>' +
+      '<p class="meta">建議時間 ' + l.time + '</p></a>';
+  }).join("") || '<p class="note">沒有符合的 lab，換個關鍵字或分類試試。</p>';
+}
+document.getElementById("totalCount").textContent = LABS.length;
+document.getElementById("search").addEventListener("input", render);
+renderFilters();
+render();
+</script>
+</body>
+</html>

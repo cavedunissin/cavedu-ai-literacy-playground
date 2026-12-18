@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工具選擇｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="計算、搜尋、程式、推理，各配對的工具。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#3d7a3a;font-weight:700">F．用 AI 做事</span>（工作流與 Agent）</p>
+<h1 class="lab">工具選擇</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>依任務型態、資料量與正確性要求，為任務配對工具而非全丟給 LLM。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「LLM 什麼都自己算」——算術、查證、大量資料都有專門工具更可靠。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>哪種任務 LLM 裸答最危險？加上工具之後，人的工作變成什麼？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>12 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>任務</span>
+<select id="task">
+<option value="0">算 37,482 × 96,315</option>
+<option value="1">查今天某地天氣與班機</option>
+<option value="2">統計一萬筆問卷的平均與分布</option>
+<option value="3">寫一首畢業祝福詩</option>
+<option value="4">規劃三天兩夜行程並核對營業時間</option>
+</select></label>
+<label class="ctrl"><span>資料量 <b id="sizeVal"></b></span>
+<input type="range" id="size" data-unit=" (log10)" min="1" max="5" step="0.1" value="2"></label>
+<label class="ctrl"><span>正確性要求 <b id="accVal"></b></span>
+<input type="range" id="acc" min="50" max="100" step="1" value="90" data-unit="%"></label>
+</div>
+<canvas class="viz" id="viz" width="680" height="300"></canvas>
+<div class="metrics" id="metrics"></div>
+<p class="note">資料量滑桿是 log10（1＝10 筆、5＝十萬筆）。四種做法依任務特性評分：純 LLM、LLM＋計算機、LLM＋搜尋、LLM＋寫程式執行。</p>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「工具選擇」這個 lab。頁面上有這些真實控制項：「任務」選單（5 種）、「資料量」滑桿（10–100,000 筆，log）、「正確性要求」滑桿（50–100%）。學習目標是：依任務型態、資料量與正確性要求，為任務配對工具而非全丟給 LLM。 要打破的誤解是：「LLM 什麼都自己算」——算術、查證、大量資料都有專門工具更可靠。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">讓模型負責理解與規劃，讓工具負責計算與查證。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+var TASKS=[
+ {name:'大數乘法',base:[35,99,40,98],sizeEffect:[0,0,0,0]},
+ {name:'即時資訊查詢',base:[25,20,95,55],sizeEffect:[0,0,0,0]},
+ {name:'大量資料統計',base:[30,55,35,97],sizeEffect:[-14,-8,0,-1]},
+ {name:'創意寫作',base:[92,30,45,35],sizeEffect:[0,0,0,0]},
+ {name:'行程規劃＋核對',base:[58,45,90,70],sizeEffect:[-6,0,-2,-2]}
+];
+var TOOLS=['純 LLM 裸答','LLM＋計算機','LLM＋搜尋','LLM＋寫程式執行'];
+var COLORS=['#8aa5b8','#1d6fb8','#0e7c86','#3d7a3a'];
+function updateLab(){
+  var task=TASKS[parseInt(L.s('task'),10)];
+  var sizeLog=L.v('size'),need=L.v('acc');
+  var scores=task.base.map(function(b,i){
+    return Math.max(2,Math.min(99,b+task.sizeEffect[i]*(sizeLog-1)));
+  });
+  var items=TOOLS.map(function(name,i){
+    return {label:name,value:scores[i],max:100,color:COLORS[i],
+      text:L.fmt(scores[i],0)+' 分'+(scores[i]>=need?' ✓達標':'')};
+  });
+  L.bars('viz',items);
+  var best=scores.indexOf(Math.max.apply(null,scores));
+  L.el('metrics').innerHTML=
+    L.metric('推薦做法',TOOLS[best],'預期正確率 '+L.fmt(scores[best],0)+'%')+
+    L.metric('純 LLM 正確率',L.fmt(scores[0],0)+'%',scores[0]>=need?'此任務可裸答':'低於要求 '+need+'%')+
+    L.metric('資料量',Math.round(Math.pow(10,sizeLog)).toLocaleString()+' 筆','量大時程式執行優勢放大')+
+    L.metric('人的工作','選工具＋驗收','理解與規劃交給模型');
+}
+L.init(updateLab);
+
+</script>
+</body>
+</html>

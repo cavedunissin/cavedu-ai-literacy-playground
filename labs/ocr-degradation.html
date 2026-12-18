@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCR 與手寫｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="歪斜、塗改、連筆，看文字辨識崩到哪裡。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#7a5ea8;font-weight:700">C．影像、聲音與多模態</span>（AI 怎麼感知）</p>
+<h1 class="lab">OCR 與手寫</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>理解掃描品質（歪斜、塗改、連筆）如何決定 OCR 準確率。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「掃描＝數位化完成」——掃進去的是圖片，辨識品質要另外驗收。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>考卷手寫答案用 OCR 批改，哪些欄位可以自動、哪些必須人工看？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>10 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>歪斜角度 <b id="skewVal"></b></span>
+<input type="range" id="skew" min="0" max="25" step="0.5" value="3" data-unit=" 度"></label>
+<label class="ctrl"><span>塗改程度 <b id="smudgeVal"></b></span>
+<input type="range" id="smudge" min="0" max="100" step="1" value="10" data-unit="%"></label>
+<label class="ctrl"><span>連筆程度 <b id="cursiveVal"></b></span>
+<input type="range" id="cursive" min="0" max="100" step="1" value="20" data-unit="%"></label>
+</div>
+<canvas class="viz" id="viz" width="680" height="280"></canvas>
+<div class="out" id="ocrOut"></div>
+<div class="metrics" id="metrics"></div>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「OCR 與手寫」這個 lab。頁面上有這些真實控制項：「歪斜角度」滑桿（0–25 度）、「塗改程度」滑桿（0–100%）、「連筆程度」滑桿（0–100%）。學習目標是：理解掃描品質（歪斜、塗改、連筆）如何決定 OCR 準確率。 要打破的誤解是：「掃描＝數位化完成」——掃進去的是圖片，辨識品質要另外驗收。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">數位化不是掃描那一下，是辨識結果能不能用。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+var TEXT='機器人專題報告：我們用超音波感測器量測距離，誤差小於兩公分。';
+var LOOKALIKE={'機':'磯','器':'嚣','人':'入','專':'磚','題':'顥','報':'抱','告':'吿','我':'找','們':'門','用':'甩','超':'趙','音':'意','波':'坡','感':'咸','測':'側','距':'矩','離':'籬','誤':'悞','差':'羞','小':'少','於':'于','兩':'雨','公':'八','分':'份','：':'；','，':'、','。':'．'};
+function updateLab(){
+  var skew=L.v('skew'),smudge=L.v('smudge')/100,cursive=L.v('cursive')/100;
+  var c=L.el('viz'),g=c.getContext('2d');
+  g.clearRect(0,0,c.width,c.height);
+  g.save();g.translate(c.width/2,c.height/2);g.rotate(skew*Math.PI/180);
+  g.font='30px "Noto Sans TC",sans-serif';g.fillStyle='#14202e';g.textAlign='center';
+  g.fillText(TEXT.slice(0,16),0,-16);
+  g.fillText(TEXT.slice(16),0,30);
+  var r=L.rng(5);
+  g.strokeStyle='rgba(20,32,46,0.75)';g.lineWidth=2;
+  var strokes=Math.round(smudge*26);
+  for(var i=0;i<strokes;i++){
+    var x=-300+r()*600,y=-44+r()*96;
+    g.beginPath();g.moveTo(x,y);g.lineTo(x+18+r()*36,y+(r()-0.5)*10);g.stroke();
+  }
+  if(cursive>0.05){
+    g.strokeStyle='rgba(20,32,46,'+(cursive*0.5)+')';g.lineWidth=1.6;
+    g.beginPath();
+    for(var x2=-300;x2<=300;x2+=8){
+      var y2=52+Math.sin(x2/26)*7*cursive*2;
+      if(x2===-300)g.moveTo(x2,y2);else g.lineTo(x2,y2);
+    }
+    g.stroke();
+  }
+  g.restore();
+  var pErr=Math.min(0.9,0.012+skew*0.011+smudge*0.34+cursive*0.30+skew*smudge*0.012);
+  var r2=L.rng(77),errors=0;
+  var out=TEXT.split('').map(function(ch){
+    if(LOOKALIKE[ch]&&r2()<pErr){errors++;return LOOKALIKE[ch];}
+    return ch;
+  }).join('');
+  L.el('ocrOut').textContent='OCR 結果：'+out;
+  L.el('metrics').innerHTML=
+    L.metric('字元準確率',L.pct(1-errors/TEXT.length),'錯 '+errors+' / '+TEXT.length+' 字')+
+    L.metric('單字出錯機率',L.pct(pErr,0),'歪斜、塗改、連筆疊加')+
+    L.metric('可用程度',pErr<0.06?'可直接用':(pErr<0.2?'需人工校對':'重掃或重寫'),'依錯誤率分級')+
+    L.metric('最大殺手',smudge*0.34>cursive*0.30&&smudge*0.34>skew*0.011?'塗改':(cursive*0.30>skew*0.011?'連筆':'歪斜'),'先修影響最大的');
+}
+L.init(updateLab);
+
+</script>
+</body>
+</html>

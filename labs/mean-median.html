@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>平均數的陷阱｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="拉高極端值，看平均與中位數怎麼分岔。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#c2622d;font-weight:700">D．判斷與查證</span>（數字素養）</p>
+<h1 class="lab">平均數的陷阱</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>理解平均數被極端值拉走、中位數代表典型值的差別。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「平均＝典型」——少數極端值就能把平均拉到沒人達到的位置。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>薪資新聞該報平均還是中位數？什麼情況下平均反而比較誠實？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>10 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>老闆薪資是員工的幾倍 <b id="multVal"></b></span>
+<input type="range" id="mult" min="1" max="50" step="1" value="10" data-unit=" 倍"></label>
+<label class="ctrl"><span>員工數 <b id="nVal"></b></span>
+<input type="range" id="n" min="11" max="201" step="2" value="51" data-unit=" 人"></label>
+</div>
+<canvas class="viz" id="viz" width="680" height="360"></canvas>
+<div class="metrics" id="metrics"></div>
+<p class="note">員工月薪約 4 萬上下（常態分布），老闆一人薪資是員工中位數的數倍。紅線＝平均、青線＝中位數。拉高倍數，看平均怎麼飛走、中位數怎麼不動。</p>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「平均數的陷阱」這個 lab。頁面上有這些真實控制項：「最高薪倍數」滑桿（1–50 倍）、「員工數」滑桿（11–201 人，奇數）。學習目標是：理解平均數被極端值拉走、中位數代表典型值的差別。 要打破的誤解是：「平均＝典型」——少數極端值就能把平均拉到沒人達到的位置。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">問清楚是平均還是中位數，再決定要不要羨慕那個數字。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+function updateLab(){
+  var mult=L.v('mult'),n=L.v('n');
+  var r=L.rng(8),salaries=[];
+  for(var i=0;i<n-1;i++)salaries.push(Math.max(2.6,4+L.gauss(r)*0.55));
+  var sorted=salaries.slice().sort(function(a,b){return a-b;});
+  var medianEmp=sorted[Math.floor(sorted.length/2)];
+  salaries.push(medianEmp*mult);
+  var all=salaries.slice().sort(function(a,b){return a-b;});
+  var mean=all.reduce(function(a,b){return a+b;},0)/all.length;
+  var median=all[Math.floor(all.length/2)];
+  var belowMean=all.filter(function(s){return s<mean;}).length/all.length;
+  var c=L.el('viz'),g=c.getContext('2d');
+  g.clearRect(0,0,c.width,c.height);
+  var maxX=Math.max(8,medianEmp*mult*1.05);
+  var bins=28,counts=new Array(bins).fill(0);
+  all.forEach(function(s){
+    var idx=Math.min(bins-1,Math.floor(s/maxX*bins));counts[idx]++;
+  });
+  var maxC=Math.max.apply(null,counts);
+  var Lm=46,W=c.width-Lm-20,H=270;
+  counts.forEach(function(cnt,i){
+    var bw=W/bins,bh=H*cnt/maxC;
+    g.fillStyle='#1d6fb8';
+    g.fillRect(Lm+i*bw+1,30+H-bh,bw-2,bh);
+  });
+  function vline(x,color,label){
+    var px=Lm+W*x/maxX;
+    g.strokeStyle=color;g.lineWidth=2.5;
+    g.beginPath();g.moveTo(px,20);g.lineTo(px,30+H);g.stroke();
+    g.fillStyle=color;g.font='13px sans-serif';g.textAlign='center';
+    g.fillText(label,Math.min(px,c.width-60),16);
+  }
+  vline(median,'#0e7c86','中位數 '+L.fmt(median,1)+' 萬');
+  vline(mean,'#b03a5b','平均 '+L.fmt(mean,1)+' 萬');
+  g.fillStyle='#5a6b7c';g.textAlign='center';
+  g.fillText('月薪（萬元）→',c.width/2,30+H+26);
+  L.el('metrics').innerHTML=
+    L.metric('平均月薪',L.fmt(mean,1)+' 萬','被老闆一人拉高')+
+    L.metric('中位數月薪',L.fmt(median,1)+' 萬','一半人高於、一半低於')+
+    L.metric('低於平均的人',L.pct(belowMean,0),'「多數人低於平均」不奇怪')+
+    L.metric('老闆月薪',L.fmt(medianEmp*mult,0)+' 萬','員工中位數的 '+mult+' 倍');
+}
+L.init(updateLab);
+
+</script>
+</body>
+</html>

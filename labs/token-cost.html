@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token 怎麼切、怎麼算錢｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="貼上中英文句子，看 token 切分與費用估算。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#1d6fb8;font-weight:700">B．生成式 AI 與語言模型</span>（模型怎麼生成）</p>
+<h1 class="lab">Token 怎麼切、怎麼算錢</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>理解 token 不是字也不是詞，並能估算一段文字的 token 數與成本。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「一個字＝一個 token」——英文常一詞多 token，中文一字約一到兩個 token。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>同一句話中英版 token 數差多少？對成本與 context 有什麼影響？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>10 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>範例</span>
+<select id="sample">
+<option value="zh">中文段落</option>
+<option value="en">英文段落</option>
+<option value="code">程式碼</option>
+</select></label>
+<label class="ctrl"><span>每千 token 價格 <b id="priceVal"></b></span>
+<input type="range" id="price" min="0.1" max="10" step="0.1" value="1" data-unit=" 元"></label>
+</div>
+<label class="ctrl"><span>輸入文字（可直接改）</span>
+<textarea id="text">人工智慧正在改變教育，學生可以用 AI 練習寫作與程式設計，但查證能力比生成速度更重要。</textarea></label>
+<div class="chips" id="chips"></div>
+<div class="metrics" id="metrics"></div>
+<p class="note">切分規則（教學用近似，接近常見 BPE 行為）：中文字一字約 1 token、常見標點 1 token；英文單字依長度切成約每 4 字母 1 token；數字每 1–3 位 1 token。實際模型切法略有差異，量級相同。</p>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「Token 怎麼切、怎麼算錢」這個 lab。頁面上有這些真實控制項：「輸入文字」文字框、「每千 token 價格」滑桿（NT$0.1–10）、「範例」選單（中文／英文／程式碼）。學習目標是：理解 token 不是字也不是詞，並能估算一段文字的 token 數與成本。 要打破的誤解是：「一個字＝一個 token」——英文常一詞多 token，中文一字約一到兩個 token。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">先估 token，再談成本與長度——它是 AI 世界的計量單位。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+var SAMPLES={
+ zh:'人工智慧正在改變教育，學生可以用 AI 練習寫作與程式設計，但查證能力比生成速度更重要。',
+ en:'Artificial intelligence is changing education. Students can practice writing and programming with AI, but verification matters more than generation speed.',
+ code:'for (let i = 0; i < 10; i++) { console.log("hello", i * i); }'
+};
+function tokenize(text){
+  var tokens=[],re=/[\u4e00-\u9fff]|[A-Za-z]+|[0-9]+|[^\sA-Za-z0-9\u4e00-\u9fff]|\s+/g,m;
+  while((m=re.exec(text))!==null){
+    var t=m[0];
+    if(/^\s+$/.test(t))continue;
+    if(/^[A-Za-z]+$/.test(t)){
+      var pieces=Math.max(1,Math.ceil(t.length/4));
+      var per=Math.ceil(t.length/pieces);
+      for(var i=0;i<t.length;i+=per)tokens.push(t.slice(i,i+per));
+    }else if(/^[0-9]+$/.test(t)){
+      for(var j=0;j<t.length;j+=3)tokens.push(t.slice(j,j+3));
+    }else tokens.push(t);
+  }
+  return tokens;
+}
+function updateLab(){
+  var text=L.s('text'),price=L.v('price');
+  var tokens=tokenize(text);
+  L.el('chips').innerHTML=tokens.slice(0,120).map(function(t){
+    return '<span class="chip">'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>';
+  }).join('')+(tokens.length>120?'<span class="chip">…共 '+tokens.length+' 個</span>':'');
+  var chars=text.replace(/\s/g,'').length;
+  var cost=tokens.length/1000*price;
+  L.el('metrics').innerHTML=
+    L.metric('Token 數',tokens.length+' 個','字元數（不含空白）'+chars)+
+    L.metric('每 token 平均字元',tokens.length?L.fmt(chars/tokens.length,2):'—','英文通常大於中文')+
+    L.metric('本次費用','NT$ '+L.fmt(cost,4),'每千 token NT$ '+L.fmt(price,1))+
+    L.metric('跑一萬次費用','NT$ '+L.fmt(cost*10000,1),'量大時 token 就是錢');
+}
+L.el('sample').addEventListener('change',function(){
+  L.el('text').value=SAMPLES[L.s('sample')];updateLab();
+});
+L.init(updateLab);
+
+</script>
+</body>
+</html>

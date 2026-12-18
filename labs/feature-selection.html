@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>特徵選錯，全盤皆錯｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="只用顏色、只用形狀或兩者都用，來分蘋果與橘子。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#0e7c86;font-weight:700">A．資料與學習</span>（AI 怎麼學）</p>
+<h1 class="lab">特徵選錯，全盤皆錯</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>理解模型只能用你給的特徵做判斷，特徵沒鑑別力，再強的模型也沒用。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「AI 看到的和人看到的一樣」——它只看到你餵給它的數字欄位。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>只用顏色時為什麼分不好？現實中哪些欄位看似有用、其實是假線索？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>10 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>使用特徵</span>
+<select id="feat">
+<option value="color">只用顏色</option>
+<option value="shape">只用形狀</option>
+<option value="both" selected>顏色＋形狀</option>
+</select></label>
+<label class="ctrl"><span>顏色重疊程度 <b id="colorOverlapVal"></b></span>
+<input type="range" id="colorOverlap" min="0" max="100" step="1" value="70" data-unit="%"></label>
+<label class="ctrl"><span>形狀重疊程度 <b id="shapeOverlapVal"></b></span>
+<input type="range" id="shapeOverlap" min="0" max="100" step="1" value="20" data-unit="%"></label>
+</div>
+<canvas class="viz" id="viz" width="680" height="400"></canvas>
+<div class="metrics" id="metrics"></div>
+<p class="note">青點＝蘋果、橘點＝橘子，各 80 顆。分類器用「最近類別中心」判斷，只看你選的特徵。重疊程度越高，兩類在該特徵上越分不開。</p>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「特徵選錯，全盤皆錯」這個 lab。頁面上有這些真實控制項：「使用特徵」選單（只用顏色／只用形狀／顏色＋形狀）、「顏色重疊程度」滑桿（0–100%）、「形狀重疊程度」滑桿（0–100%）。學習目標是：理解模型只能用你給的特徵做判斷，特徵沒鑑別力，再強的模型也沒用。 要打破的誤解是：「AI 看到的和人看到的一樣」——它只看到你餵給它的數字欄位。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">模型的天花板，在選特徵那一刻就決定了。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+var base=[];(function(){var r=L.rng(7);
+  for(var i=0;i<80;i++)base.push({cls:1,gc:L.gauss(r),gs:L.gauss(r)});
+  for(var j=0;j<80;j++)base.push({cls:0,gc:L.gauss(r),gs:L.gauss(r)});
+})();
+function updateLab(){
+  var feat=L.s('feat'),co=L.v('colorOverlap')/100,so=L.v('shapeOverlap')/100;
+  var sepC=1.6*(1-co),sepS=1.6*(1-so);
+  var pts=base.map(function(p){
+    var color=0.5+(p.cls?sepC:-sepC)/2*0.45+p.gc*0.11;
+    var shape=0.5+(p.cls?sepS:-sepS)/2*0.45+p.gs*0.11;
+    return {cls:p.cls,color:color,shape:shape};
+  });
+  function dist(p,cColor,cShape){
+    var d=0;
+    if(feat!=='shape')d+=Math.pow(p.color-cColor,2);
+    if(feat!=='color')d+=Math.pow(p.shape-cShape,2);
+    return d;
+  }
+  var cA={color:0.5+sepC*0.225,shape:0.5+sepS*0.225};
+  var cO={color:0.5-sepC*0.225,shape:0.5-sepS*0.225};
+  var correct=0;
+  var draw=pts.map(function(p){
+    var pred=dist(p,cA.color,cA.shape)<dist(p,cO.color,cO.shape)?1:0;
+    if(pred===p.cls)correct++;
+    return {x:p.color,y:p.shape,c:p.cls?'#0e7c86':'#c2622d',r:pred===p.cls?4.5:7};
+  });
+  L.scatter('viz',draw,{xlabel:'顏色（紅 ← → 橘）',ylabel:'形狀（圓 ← → 扁）'});
+  L.el('metrics').innerHTML=
+    L.metric('分類準確率',L.pct(correct/pts.length),correct+' / '+pts.length+' 顆分對')+
+    L.metric('使用的特徵',feat==='both'?'顏色＋形狀':(feat==='color'?'只用顏色':'只用形狀'),'其餘資訊模型看不到')+
+    L.metric('顏色鑑別力',L.pct(1-co),'重疊 '+L.fmt(co*100,0)+'%')+
+    L.metric('形狀鑑別力',L.pct(1-so),'重疊 '+L.fmt(so*100,0)+'%');
+}
+L.init(updateLab);
+
+</script>
+</body>
+</html>

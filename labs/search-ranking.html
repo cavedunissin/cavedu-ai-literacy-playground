@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>搜尋結果排序｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="調廣告、SEO、相關性權重，看誰排第一頁。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#c2622d;font-weight:700">D．判斷與查證</span>（數字素養）</p>
+<h1 class="lab">搜尋結果排序</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>理解搜尋排名是多訊號加權的結果，第一名不等於最可信。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「第一名＝最可信」——廣告出價與 SEO 技巧也能把排名推上去。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>把相關性權重拉滿，第一名換人了嗎？現實平台會這樣設嗎？為什麼？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>12 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>廣告出價權重 <b id="wAdVal"></b></span>
+<input type="range" id="wAd" min="0" max="100" step="1" value="35" data-unit="%"></label>
+<label class="ctrl"><span>SEO 技巧權重 <b id="wSeoVal"></b></span>
+<input type="range" id="wSeo" min="0" max="100" step="1" value="30" data-unit="%"></label>
+<label class="ctrl"><span>內容相關性權重 <b id="wRelVal"></b></span>
+<input type="range" id="wRel" min="0" max="100" step="1" value="25" data-unit="%"></label>
+<label class="ctrl"><span>個人化權重 <b id="wPerVal"></b></span>
+<input type="range" id="wPer" min="0" max="100" step="1" value="10" data-unit="%"></label>
+</div>
+<canvas class="viz" id="viz" width="680" height="340"></canvas>
+<div class="metrics" id="metrics"></div>
+<p class="note">搜尋「感冒怎麼辦」的六個候選網站，各有廣告出價、SEO、相關性、個人化分數（括號內是內容可信度）。排名分數＝四權重加權，看誰被推上第一名。</p>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「搜尋結果排序」這個 lab。頁面上有這些真實控制項：「廣告出價權重」滑桿（0–100%）、「SEO 技巧權重」滑桿（0–100%）、「內容相關性權重」滑桿（0–100%）、「個人化權重」滑桿（0–100%）。學習目標是：理解搜尋排名是多訊號加權的結果，第一名不等於最可信。 要打破的誤解是：「第一名＝最可信」——廣告出價與 SEO 技巧也能把排名推上去。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">排名是商業與演算法的混合物，可信度要自己另外判斷。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+var SITES=[
+ {name:'藥廠贊助衛教頁',ad:95,seo:70,rel:55,per:40,trust:45},
+ {name:'內容農場彙整文',ad:30,seo:98,rel:48,per:65,trust:25},
+ {name:'醫院官方衛教',ad:5,seo:45,rel:96,per:30,trust:95},
+ {name:'網紅經驗分享',ad:45,seo:80,rel:60,per:92,trust:40},
+ {name:'政府疾管署',ad:0,seo:55,rel:92,per:25,trust:97},
+ {name:'電商保健食品頁',ad:88,seo:75,rel:38,per:55,trust:30}
+];
+function updateLab(){
+  var w=[L.v('wAd'),L.v('wSeo'),L.v('wRel'),L.v('wPer')];
+  var sum=Math.max(1,w.reduce(function(a,b){return a+b;},0));
+  w=w.map(function(x){return x/sum;});
+  var scored=SITES.map(function(s){
+    return {name:s.name,trust:s.trust,
+      score:w[0]*s.ad+w[1]*s.seo+w[2]*s.rel+w[3]*s.per};
+  }).sort(function(a,b){return b.score-a.score;});
+  var items=scored.map(function(s,i){
+    return {label:(i+1)+'. '+s.name,value:s.score,max:100,
+      color:i===0?'#c2622d':'#1d6fb8',
+      text:L.fmt(s.score,0)+' 分（可信度 '+s.trust+'）'};
+  });
+  L.bars('viz',items);
+  var topTrust=scored.slice().sort(function(a,b){return b.trust-a.trust;})[0];
+  L.el('metrics').innerHTML=
+    L.metric('第一名',scored[0].name,'可信度 '+scored[0].trust+' / 100')+
+    L.metric('最可信的站',topTrust.name,'排在第 '+(scored.indexOf(topTrust)+1)+' 名')+
+    L.metric('相關性實際權重',L.pct(w[2],0),'四權重正規化後')+
+    L.metric('判讀原則','看來源，不看名次','廣告與 SEO 都能買排名');
+}
+L.init(updateLab);
+
+</script>
+</body>
+</html>

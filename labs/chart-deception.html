@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圖表怎麼騙人｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="截斷座標軸、挑時間窗，看同一組數據變多大。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#c2622d;font-weight:700">D．判斷與查證</span>（數字素養）</p>
+<h1 class="lab">圖表怎麼騙人</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>看懂截斷 y 軸與挑選時間窗如何放大或縮小變化幅度。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「有圖有真相」——圖是真的，軸的起點可以讓你感覺完全不同。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>兩張圖數據相同，為什麼感覺差這麼多？看圖先看哪三個地方？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>12 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>y 軸起點 <b id="y0Val"></b></span>
+<input type="range" id="y0" min="0" max="95" step="1" value="0"></label>
+<label class="ctrl"><span>時間窗</span>
+<select id="window">
+<option value="all">全年（1–12 月）</option>
+<option value="up">只看成長段（4–9 月）</option>
+<option value="down">只看衰退段（9–12 月）</option>
+</select></label>
+<label class="check"><input type="checkbox" id="honest"> 同時顯示真實比例（y 軸從 0 開始的對照圖）</label>
+</div>
+<canvas class="viz" id="viz" width="680" height="380"></canvas>
+<div class="metrics" id="metrics"></div>
+<p class="note">某產品月營收（萬元）：年初 100，年中升到 118，年底回到 104。同一組數據，換軸起點與時間窗，故事完全不同。</p>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「圖表怎麼騙人」這個 lab。頁面上有這些真實控制項：「y 軸起點」滑桿（0–95）、「時間窗」選單（全年／只看成長段／只看衰退段）、「顯示真實比例」勾選。學習目標是：看懂截斷 y 軸與挑選時間窗如何放大或縮小變化幅度。 要打破的誤解是：「有圖有真相」——圖是真的，軸的起點可以讓你感覺完全不同。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">看圖先看座標軸起點、時間範圍與單位，再看趨勢。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+var DATA=[100,102,101,104,108,112,115,117,118,112,107,104];
+function updateLab(){
+  var y0=L.v('y0'),win=L.s('window'),honest=L.chk('honest');
+  var slice=win==='all'?DATA:(win==='up'?DATA.slice(3,9):DATA.slice(8,12));
+  var labels=win==='all'?[1,2,3,4,5,6,7,8,9,10,11,12]:(win==='up'?[4,5,6,7,8,9]:[9,10,11,12]);
+  var c=L.el('viz'),g=c.getContext('2d');
+  g.clearRect(0,0,c.width,c.height);
+  function drawBars(x0,yBase,w,h,base,title){
+    var max=120;
+    g.fillStyle='#33475c';g.font='13px sans-serif';g.textAlign='left';
+    g.fillText(title,x0,yBase-h-10);
+    var bw=w/slice.length;
+    slice.forEach(function(val,i){
+      var bh=h*(val-base)/(max-base);
+      g.fillStyle='#c2622d';
+      g.fillRect(x0+i*bw+3,yBase-bh,bw-6,bh);
+      g.fillStyle='#5a6b7c';g.textAlign='center';
+      g.fillText(labels[i]+'月',x0+i*bw+bw/2,yBase+16);
+    });
+    g.strokeStyle='#c9d6e0';g.beginPath();g.moveTo(x0,yBase);g.lineTo(x0+w,yBase);g.stroke();
+    g.fillStyle='#5a6b7c';g.textAlign='left';
+    g.fillText('軸起點 '+base,x0,yBase+34);
+  }
+  if(honest){
+    drawBars(30,320,300,240,y0,'你調整的圖');
+    drawBars(370,320,280,240,0,'真實比例對照');
+  }else{
+    drawBars(60,320,560,260,y0,'營收（萬元）');
+  }
+  var first=slice[0],last=slice[slice.length-1];
+  var actual=(last-first)/first;
+  var perceived=((last-y0)-(first-y0))/Math.max(1,(first-y0));
+  L.el('metrics').innerHTML=
+    L.metric('真實變化',L.fmt(actual*100,1)+'%',first+' → '+last+' 萬元')+
+    L.metric('視覺感受變化',L.fmt(perceived*100,0)+'%','長條高度差給的感覺')+
+    L.metric('放大倍率',actual!==0?L.fmt(Math.abs(perceived/actual),1)+' 倍':'—','截斷軸的魔術')+
+    L.metric('時間窗',win==='all'?'全年':(win==='up'?'只看成長段':'只看衰退段'),'挑窗等於挑故事');
+}
+L.init(updateLab);
+
+</script>
+</body>
+</html>

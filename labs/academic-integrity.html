@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>學術誠信情境｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="作業情境分級：可用、需揭露、不可用。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#b03a5b;font-weight:700">E．倫理、隱私與安全</span>（安全地用）</p>
+<h1 class="lab">學術誠信情境</h1>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>依 AI 參與程度、作業目的與揭露與否，判斷使用邊界。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「用 AI＝作弊（或完全沒事）」——邊界取決於作業在評量什麼、你揭露了沒。</p></div>
+<div class="meta-box"><h4>教師提問</h4><p>同樣的 AI 參與程度，為什麼在練習作業與考試裡結論不同？</p></div>
+<div class="meta-box"><h4>建議時間</h4><p>12 分鐘</p></div>
+</div>
+<section class="panel">
+<h2>動手玩</h2>
+
+<div class="controls">
+<label class="ctrl"><span>作業類型</span>
+<select id="kind">
+<option value="practice">練習作業（練手感）</option>
+<option value="report">專題報告（評量整合與表達）</option>
+<option value="exam">考試（評量個人能力）</option>
+</select></label>
+<label class="ctrl"><span>AI 參與程度 <b id="involveVal"></b></span>
+<input type="range" id="involve" min="0" max="100" step="1" value="40" data-unit="%"></label>
+<label class="check"><input type="checkbox" id="disclose"> 主動揭露 AI 使用範圍</label>
+</div>
+<canvas class="viz" id="viz" width="680" height="250"></canvas>
+<div class="out" id="verdict"></div>
+<div class="metrics" id="metrics"></div>
+<p class="note">參與程度參考：查資料/問概念約 10%、潤稿約 30%、產生大綱約 50%、整段代寫約 90%。分級依「評量目的被取代多少」計算。</p>
+
+</section>
+<section class="promptbox">
+<h2>複製這段 prompt 問 AI</h2>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「學術誠信情境」這個 lab。頁面上有這些真實控制項：「作業類型」選單（練習／報告／考試）、「AI 參與程度」滑桿（0–100%）、「是否主動揭露」勾選。學習目標是：依 AI 參與程度、作業目的與揭露與否，判斷使用邊界。 要打破的誤解是：「用 AI＝作弊（或完全沒事）」——邊界取決於作業在評量什麼、你揭露了沒。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</section>
+<p class="closing">先問這份作業在評量什麼能力，再決定 AI 可以幫到哪。</p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+
+function updateLab(){
+  var kind=L.s('kind'),inv=L.v('involve')/100,dis=L.chk('disclose');
+  var strictness=kind==='exam'?1.6:(kind==='report'?1.0:0.55);
+  var replaced=Math.min(1,inv*strictness);
+  var level,advice;
+  if(kind==='exam'&&inv>0.1){level='不可用';advice='考試評量的是個人當下能力，任何 AI 參與都取代了評量目的，揭露也不能使其合規。';}
+  else if(replaced<0.25){level='可用';advice='AI 只扮演工具角色（查資料、潤稿），核心能力仍由你完成。';}
+  else if(replaced<0.65){level=dis?'需揭露後可用':'需揭露';advice=dis?'已揭露使用範圍，老師能依此評量你的實際貢獻。':'參與程度已影響評量，必須主動揭露用了什麼、用在哪。';}
+  else{level='不可用';advice='AI 已取代這份作業要評量的核心能力，即使揭露也不符合學習目的。';}
+  var score=Math.round((1-replaced)*100);
+  L.bars('viz',[
+    {label:'AI 參與程度',value:inv*100,max:100,color:'#1d6fb8',text:L.pct(inv,0)},
+    {label:'評量目的被取代',value:replaced*100,max:100,color:'#b03a5b',text:L.pct(replaced,0)},
+    {label:'你的實際貢獻',value:score,max:100,color:'#3d7a3a',text:score+' / 100'}
+  ]);
+  L.el('verdict').textContent='分級：'+level+'。'+advice;
+  L.el('metrics').innerHTML=
+    L.metric('分級',level,'依評量目的判斷')+
+    L.metric('實際貢獻',score+' / 100','老師真正能評量的部分')+
+    L.metric('揭露狀態',dis?'已揭露':'未揭露','揭露降誠信風險、不改評量本質')+
+    L.metric('判斷原則','評量什麼能力','先問目的，再定邊界');
+}
+L.init(updateLab);
+
+</script>
+</body>
+</html>
