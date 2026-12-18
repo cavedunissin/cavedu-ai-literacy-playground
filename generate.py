@@ -2554,28 +2554,6 @@ paper(era=4, slug="when-ai-agents", year=2023, nick="什麼時候大家開始談
  metaphor="像助理從「只會出主意」進化到「有鑰匙、有電話、能自己跑流程」——關鍵不只是聰明，還要有標準化的工具接口。",
  world="之後電腦操作與 coding agent 逐漸實用化，代理從演示變成工作流的一部分。風險也同步放大：能做事的 AI，更需要權限閘門與人工核准。",
  labs=["agent-loop", "human-approval-gates"])
-paper(era=4, slug="when-computer-use", year=2024, nick="AI 什麼時候開始能操作我們的電腦？",
- en="Claude computer use（2024-10-22）→ Project Mariner（2024-12-11）→ OpenAI Operator（2025-01-23）",
- authors="Anthropic 官方公告 Introducing computer use, a new Claude 3.5 Sonnet, and Claude 3.5 Haiku",
- venue="Anthropic／Google／OpenAI", url="https://www.anthropic.com/news/3-5-models-and-computer-use",
- level="入門", icon="cursor",
- one="2024 年 10 月起，AI 開始像人一樣看螢幕、動滑鼠、打鍵盤——不用專用接口，靠像素操作。",
- stuck="AI 再聰明，也只能在聊天視窗裡說話。想讓它填表、訂票、整理檔案，每個軟體都要另外做專用接口，沒接上的就用不了。",
- insight="原理是一個迴圈：截圖給模型看、判斷下一步、移動滑鼠點擊或打字、再截圖確認。2024 年 10 月 22 日 Anthropic 讓 Claude 3.5 Sonnet 公開測試 computer use，是第一個能這樣操作桌面的主流模型（OSWorld 測驗 14.9%）；同年 12 月 Google Project Mariner、2025 年 1 月 OpenAI Operator 把同樣的本事搬進瀏覽器（Operator 在 OSWorld 達 38.1%，人類約 72%）。",
- metaphor="像一位坐在你電腦前的新助理：他看得懂螢幕、用得了滑鼠鍵盤，但動作慢、偶爾點錯，付款和登入這種事你還是得自己來。",
- world="電腦操作讓代理從「會呼叫工具」變成「能用任何給人用的軟體」，自動化第一次不需要軟體配合。代價是慢、會點錯、可能被網頁內容騙，所以付款、登入、送出這類動作，仍要人確認把關。",
- labs=["agent-loop", "human-approval-gates"])
-paper(era=4, slug="why-nano-banana", year=2025, nick="為什麼 Google Nano Banana 改圖這麼厲害？",
- en="Nano Banana（Gemini 2.5 Flash Image，2025-08-26）｜路標：CLIP、擴散、多模態",
- authors="Google 官方部落格 Nano Banana: Image editing in Google Gemini gets a major upgrade",
- venue="Google", url="https://blog.google/products-and-platforms/products/gemini/updated-image-editing-model/",
- level="入門", icon="eye",
- one="生圖和改圖長在同一個多模態模型裡：聽得懂指令、記得住人物長相、能一輪一輪接著改。",
- stuck="早期的文字生圖像開盲盒：改一個地方、整張圖重抽，人物每次長得不一樣，想微調幾乎不可能。",
- insight="Gemini 的原生影像生成與編輯把理解與生成放在一起：模型同時看懂原圖與文字指令，特別加強角色一致性，支援多圖合成與多輪編輯。Google 於 2025 年 8 月 26 日在 Gemini app 推出 Nano Banana（技術名 Gemini 2.5 Flash Image），之後還有 Pro 等新版本。",
- metaphor="像一位記得住模特兒長相的修圖師：你說「換背景、保留本人」，他改的是背景，不是把人也換掉。",
- world="改圖門檻掉下來，創作與惡搞同時變容易。Google 表示 Gemini app 生成或編輯的圖片帶有可見浮水印與 SynthID 數位浮水印——看圖先問來源，變得更重要。",
- labs=["deepfake-verification", "resolution-recognition"])
 
 paper(era=3, slug="when-ai-coding", year=2021, nick="AI 什麼時候開始會寫程式？",
  en="Muse（2021-06-29 預覽）｜路標：Codex、GPT-3",
@@ -2654,6 +2632,17 @@ paper(era=4, slug="when-reasoning", year=2024, nick="AI 什麼時候學會想久
  metaphor="像學生從「舉手搶答」變成「先在草稿紙算完再舉手」：慢一點，但難題答對率完全不同。",
  world="推理模型讓 AI 在數學、程式、科學分析上跨了一大步，也開啟「想越久越準」的新競賽。提醒：想很久不等於想得對，草稿再長，結論仍要驗證。",
  labs=["task-decomposition", "hallucination-check"])
+paper(era=4, slug="when-computer-use", year=2024, nick="AI 什麼時候開始能操作我們的電腦？",
+ en="Claude computer use（2024-10-22）→ Project Mariner（2024-12-11）→ OpenAI Operator（2025-01-23）",
+ authors="Anthropic 官方公告 Introducing computer use, a new Claude 3.5 Sonnet, and Claude 3.5 Haiku",
+ venue="Anthropic／Google／OpenAI", url="https://www.anthropic.com/news/3-5-models-and-computer-use",
+ level="入門", icon="cursor",
+ one="2024 年 10 月起，AI 開始像人一樣看螢幕、動滑鼠、打鍵盤——不用專用接口，靠像素操作。",
+ stuck="AI 再聰明，也只能在聊天視窗裡說話。想讓它填表、訂票、整理檔案，每個軟體都要另外做專用接口，沒接上的就用不了。",
+ insight="原理是一個迴圈：截圖給模型看、判斷下一步、移動滑鼠點擊或打字、再截圖確認。2024 年 10 月 22 日 Anthropic 讓 Claude 3.5 Sonnet 公開測試 computer use，是第一個能這樣操作桌面的主流模型（OSWorld 測驗 14.9%）；同年 12 月 Google Project Mariner、2025 年 1 月 OpenAI Operator 把同樣的本事搬進瀏覽器（Operator 在 OSWorld 達 38.1%，人類約 72%）。",
+ metaphor="像一位坐在你電腦前的新助理：他看得懂螢幕、用得了滑鼠鍵盤，但動作慢、偶爾點錯，付款和登入這種事你還是得自己來。",
+ world="電腦操作讓代理從「會呼叫工具」變成「能用任何給人用的軟體」，自動化第一次不需要軟體配合。代價是慢、會點錯、可能被網頁內容騙，所以付款、登入、送出這類動作，仍要人確認把關。",
+ labs=["agent-loop", "human-approval-gates"])
 paper(era=4, slug="when-deep-research", year=2025, nick="AI 什麼時候開始會自己做研究？",
  en="OpenAI deep research（2025-02-02）｜路標：o1 推理、代理迴圈",
  authors="OpenAI 官方公告 Introducing deep research",
@@ -2676,6 +2665,17 @@ paper(era=4, slug="when-world-model", year=2025, nick="AI 什麼時候開始在�
  metaphor="像飛行員的模擬艙：先在假世界裡練到熟，再上真飛機。只是現在的模擬艙，物理規則還偶爾寫錯。",
  world="世界模型被視為機器人與具身 AI 的關鍵拼圖：能在想像中試錯，就不必在現實中付學費。誠實說：目前只能維持數分鐘、物理不完美，這條路還沒走完，不是已完成的能力。",
  labs=["agent-loop", "resolution-recognition"])
+paper(era=4, slug="why-nano-banana", year=2025, nick="為什麼 Google Nano Banana 改圖這麼厲害？",
+ en="Nano Banana（Gemini 2.5 Flash Image，2025-08-26）｜路標：CLIP、擴散、多模態",
+ authors="Google 官方部落格 Nano Banana: Image editing in Google Gemini gets a major upgrade",
+ venue="Google", url="https://blog.google/products-and-platforms/products/gemini/updated-image-editing-model/",
+ level="入門", icon="eye",
+ one="生圖和改圖長在同一個多模態模型裡：聽得懂指令、記得住人物長相、能一輪一輪接著改。",
+ stuck="早期的文字生圖像開盲盒：改一個地方、整張圖重抽，人物每次長得不一樣，想微調幾乎不可能。",
+ insight="Gemini 的原生影像生成與編輯把理解與生成放在一起：模型同時看懂原圖與文字指令，特別加強角色一致性，支援多圖合成與多輪編輯。Google 於 2025 年 8 月 26 日在 Gemini app 推出 Nano Banana（技術名 Gemini 2.5 Flash Image），之後還有 Pro 等新版本。",
+ metaphor="像一位記得住模特兒長相的修圖師：你說「換背景、保留本人」，他改的是背景，不是把人也換掉。",
+ world="改圖門檻掉下來，創作與惡搞同時變容易。Google 表示 Gemini app 生成或編輯的圖片帶有可見浮水印與 SynthID 數位浮水印——看圖先問來源，變得更重要。",
+ labs=["deepfake-verification", "resolution-recognition"])
 
 # ============ 模板與產出 ============
 SISTER_LINKS = """

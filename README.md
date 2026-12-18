@@ -146,14 +146,14 @@ python3 generate.py   # 資料驅動，可重跑，產出一致
 - 2023 為什麼 AI 會一本正經胡說八道？（`papers/why-hallucination.html`）：它被訓練成「接出最像樣的下一句」，不是「說出查證過的事實」，流利和正確是兩回事。
 - 2023 為什麼開源模型追這麼快？（`papers/why-open-source-fast.html`）：權重一公開，全球社群同時接力改良；加上對齊方法變便宜，差距以月為單位縮小。
 - 2023 什麼時候大家開始談 AI 代理？（`papers/when-ai-agents.html`）：2023 年春天 AutoGPT 帶起話題但多半是玩具；工具呼叫與 MCP 標準化後，代理才慢慢變實用。
-- 2024 AI 什麼時候開始能操作我們的電腦？（`papers/when-computer-use.html`）：2024 年 10 月起，AI 開始像人一樣看螢幕、動滑鼠、打鍵盤——不用專用接口，靠像素操作。
-- 2025 為什麼 Google Nano Banana 改圖這麼厲害？（`papers/why-nano-banana.html`）：生圖和改圖長在同一個多模態模型裡：聽得懂指令、記得住人物長相、能一輪一輪接著改。
 - 2024 AI 什麼時候開始一次讀完整本書？（`papers/when-long-context.html`）：2024 年模型一次能讀進約 70 萬個英文單字——整本書、整個程式專案、一小時影片一起問。
 - 2024 AI 什麼時候開始會拍影片？（`papers/when-ai-video.html`）：2024 年打一句話，AI 就能生出長達一分鐘、鏡頭會動的影片——拍片門檻第一次掉到打字。
 - 2024 AI 什麼時候小到能跑進手機？（`papers/when-edge-ai.html`）：2024 年 38 億參數的小模型能在手機上離線跑，AI 從雲端機房搬進口袋與邊緣裝置。
 - 2024 AI 什麼時候學會想久一點再回答？（`papers/when-reasoning.html`）：2024 年 o1 學會先在心裡打草稿、檢查、換方法再回答，數學競賽答對率從約一成跳到七成多。
+- 2024 AI 什麼時候開始能操作我們的電腦？（`papers/when-computer-use.html`）：2024 年 10 月起，AI 開始像人一樣看螢幕、動滑鼠、打鍵盤——不用專用接口，靠像素操作。
 - 2025 AI 什麼時候開始會自己做研究？（`papers/when-deep-research.html`）：2025 年起，給 AI 一個問題，它自己上網查幾百個來源、花 5 到 30 分鐘寫成附引用的報告。
 - 2025 AI 什麼時候開始在腦中模擬整個世界？（`papers/when-world-model.html`）：從預測下一個字，走向預測「我往前走，世界會變怎樣」——2025 年已能即時生成可走動的世界，但還在路上。
+- 2025 為什麼 Google Nano Banana 改圖這麼厲害？（`papers/why-nano-banana.html`）：生圖和改圖長在同一個多模態模型裡：聽得懂指令、記得住人物長相、能一輪一輪接著改。
 
 ## 每個 lab 的共同規格
 
