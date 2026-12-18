@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>從一團噪點，怎麼洗出一張圖？（2020）｜AI 脈絡｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="先學會一步步把圖弄糊，再反過來一步步去噪，噪點就能洗成一張圖。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../papers.html">← 回 AI 脈絡時間軸</a>　<a href="../index.html">回首頁</a></p>
+<section class="paper-hero" style="background:#9333ea">
+<div class="yr">2020</div>
+<h1>從一團噪點，怎麼洗出一張圖？</h1>
+<p class="en">路標：Denoising Diffusion Probabilistic Models｜語言 2017–2020</p>
+
+<svg viewBox="0 0 340 115" role="img" aria-label="示意圖"><circle cx="35" cy="18" r="3" fill="#fbbf24" opacity=".9"/><circle cx="72" cy="41" r="4" fill="#fff" opacity=".9"/><circle cx="109" cy="64" r="5" fill="#fff" opacity=".9"/><circle cx="146" cy="87" r="6" fill="#fff" opacity=".9"/><circle cx="183" cy="32" r="3" fill="#fbbf24" opacity=".9"/><circle cx="220" cy="55" r="4" fill="#fff" opacity=".9"/><circle cx="257" cy="78" r="5" fill="#fff" opacity=".9"/><circle cx="294" cy="23" r="6" fill="#fff" opacity=".9"/><circle cx="61" cy="46" r="3" fill="#fbbf24" opacity=".9"/><circle cx="98" cy="69" r="4" fill="#fff" opacity=".9"/><circle cx="135" cy="92" r="5" fill="#fff" opacity=".9"/><circle cx="172" cy="37" r="6" fill="#fff" opacity=".9"/><circle cx="209" cy="60" r="3" fill="#fbbf24" opacity=".9"/><circle cx="246" cy="83" r="4" fill="#fff" opacity=".9"/><circle cx="283" cy="28" r="5" fill="#fff" opacity=".9"/><circle cx="50" cy="51" r="6" fill="#fff" opacity=".9"/><circle cx="87" cy="74" r="3" fill="#fbbf24" opacity=".9"/><circle cx="124" cy="19" r="4" fill="#fff" opacity=".9"/><circle cx="161" cy="42" r="5" fill="#fff" opacity=".9"/><circle cx="198" cy="65" r="6" fill="#fff" opacity=".9"/><circle cx="235" cy="88" r="3" fill="#fbbf24" opacity=".9"/><circle cx="272" cy="33" r="4" fill="#fff" opacity=".9"/><circle cx="39" cy="56" r="5" fill="#fff" opacity=".9"/><circle cx="76" cy="79" r="6" fill="#fff" opacity=".9"/><circle cx="113" cy="24" r="3" fill="#fbbf24" opacity=".9"/><circle cx="150" cy="47" r="4" fill="#fff" opacity=".9"/><circle cx="187" cy="70" r="5" fill="#fff" opacity=".9"/><circle cx="224" cy="93" r="6" fill="#fff" opacity=".9"/><circle cx="261" cy="38" r="3" fill="#fbbf24" opacity=".9"/><circle cx="298" cy="61" r="4" fill="#fff" opacity=".9"/><circle cx="65" cy="84" r="5" fill="#fff" opacity=".9"/><circle cx="102" cy="29" r="6" fill="#fff" opacity=".9"/><circle cx="139" cy="52" r="3" fill="#fbbf24" opacity=".9"/><circle cx="176" cy="75" r="4" fill="#fff" opacity=".9"/><circle cx="213" cy="20" r="5" fill="#fff" opacity=".9"/><circle cx="250" cy="43" r="6" fill="#fff" opacity=".9"/><circle cx="287" cy="66" r="3" fill="#fbbf24" opacity=".9"/><circle cx="54" cy="89" r="4" fill="#fff" opacity=".9"/><circle cx="91" cy="34" r="5" fill="#fff" opacity=".9"/><circle cx="128" cy="57" r="6" fill="#fff" opacity=".9"/><circle cx="165" cy="80" r="3" fill="#fbbf24" opacity=".9"/><circle cx="202" cy="25" r="4" fill="#fff" opacity=".9"/><circle cx="239" cy="48" r="5" fill="#fff" opacity=".9"/><circle cx="276" cy="71" r="6" fill="#fff" opacity=".9"/><circle cx="43" cy="94" r="3" fill="#fbbf24" opacity=".9"/><circle cx="80" cy="39" r="4" fill="#fff" opacity=".9"/><circle cx="255" cy="55" r="30" fill="none" stroke="#fbbf24" stroke-width="6"/></svg>
+</section>
+<section class="block"><h2>那時候卡在哪</h2><p>GAN 生成的圖好但訓練不穩、容易只生成少數幾種樣子。大家想要訓練穩定、品質又好的生成方法。</p></section>
+<section class="block"><h2>關鍵一步</h2><p><strong>把生成拆成很多小步：每一步只去掉一點點噪點，模型學這個小任務學得很穩，串起來就從純噪點走到完整圖片。</strong></p>
+<p class="metaphor">生活比喻：像修復一張被雪花干擾的照片：一次清一點、清很多次，最後畫面浮現出來。</p></section>
+<section class="block"><h2>世界變了什麼</h2><p>擴散成為影像生成的主流路線，後來的文字生圖工具多半建立在它之上。代價是生成要跑很多步，速度與成本變成新的課題。</p></section>
+<section class="block"><h2>動手玩</h2><p>不用先讀論文，先玩這兩個 lab，感覺會先到：</p>
+<div class="lab-links"><a href="../labs/deepfake-verification.html">深偽查證流程 →</a><a href="../labs/resolution-recognition.html">解析度與辨識 →</a></div></section>
+<p class="src">路標出處：Jonathan Ho、Ajay Jain、Pieter Abbeel（2020），NeurIPS 2020（arXiv 2020）。難度：進階。原文／官方來源：<a href="https://arxiv.org/abs/2006.11239">https://arxiv.org/abs/2006.11239</a><br>
+本頁為白話導讀，圖為自製示意，未使用論文圖文；細節與數字請以原文為準。</p>
+<p class="crumb"><a href="../papers.html">← 回時間軸看全部節點</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+</body>
+</html>

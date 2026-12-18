@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教 AI 偏好好回答，為什麼不用繞遠路？（2023）｜AI 脈絡｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="直接用「哪個回答比較好」的配對資料微調模型，跳過獎勵模型與強化學習的複雜流程。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../papers.html">← 回 AI 脈絡時間軸</a>　<a href="../index.html">回首頁</a></p>
+<section class="paper-hero" style="background:#be185d">
+<div class="yr">2023</div>
+<h1>教 AI 偏好好回答，為什麼不用繞遠路？</h1>
+<p class="en">路標：Direct Preference Optimization: Your Language Model Is Secretly a Reward Model｜開源、代理與算帳 2023–</p>
+
+<svg viewBox="0 0 340 115" role="img" aria-label="示意圖"><rect x="70" y="25" width="85" height="60" rx="12" fill="#fff"/><path d="M92 68 L105 42 Q112 30 120 40 L116 52 H136 V72 H98Z" fill="#6d28d9"/><rect x="195" y="25" width="85" height="60" rx="12" fill="#ffffff66"/><path d="M217 42 L230 68 Q237 80 245 70 L241 58 H261 V38 H223Z" fill="#fff"/></svg>
+</section>
+<section class="block"><h2>那時候卡在哪</h2><p>InstructGPT 的人類回饋流程有效但工程繁重：要訓練獎勵模型、跑強化學習、調一堆參數，中小團隊難以複製。</p></section>
+<section class="block"><h2>關鍵一步</h2><p><strong>在數學上證明：偏好配對可以直接寫成一個簡單的訓練目標，模型本身就內含獎勵的角色。</strong></p>
+<p class="metaphor">生活比喻：像教學生寫作：不用先訓練一位評分老師再讓學生猜老師喜好，直接拿好壞兩篇對照著改就好。</p></section>
+<section class="block"><h2>世界變了什麼</h2><p>DPO 讓對齊微調變成一般團隊做得起的事，開源模型的品質因此快速提升。它依賴的仍是偏好資料的品質——資料偏，模型就偏。</p></section>
+<section class="block"><h2>動手玩</h2><p>不用先讀論文，先玩這兩個 lab，感覺會先到：</p>
+<div class="lab-links"><a href="../labs/human-approval-gates.html">人工核准點 →</a><a href="../labs/spec-acceptance.html">給 AI 的規格與驗收 →</a></div></section>
+<p class="src">路標出處：Rafael Rafailov、Archit Sharma、Eric Mitchell、Stefano Ermon、Christopher D. Manning、Chelsea Finn（2023），NeurIPS 2023（arXiv 2023）。難度：進階。原文／官方來源：<a href="https://arxiv.org/abs/2305.18290">https://arxiv.org/abs/2305.18290</a><br>
+本頁為白話導讀，圖為自製示意，未使用論文圖文；細節與數字請以原文為準。</p>
+<p class="crumb"><a href="../papers.html">← 回時間軸看全部節點</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+</body>
+</html>

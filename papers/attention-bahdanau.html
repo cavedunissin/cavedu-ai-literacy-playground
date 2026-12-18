@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>翻譯時，機器為什麼要回頭看？（2014）｜AI 脈絡｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="翻譯每個詞時，讓模型自己決定要回頭看原文的哪幾個詞。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../papers.html">← 回 AI 脈絡時間軸</a>　<a href="../index.html">回首頁</a></p>
+<section class="paper-hero" style="background:#6d28d9">
+<div class="yr">2014</div>
+<h1>翻譯時，機器為什麼要回頭看？</h1>
+<p class="en">路標：Neural Machine Translation by Jointly Learning to Align and Translate｜爆發 2012–2016</p>
+
+<svg viewBox="0 0 340 115" role="img" aria-label="示意圖"><circle cx="170" cy="55" r="16" fill="#fbbf24"/><circle cx="60" cy="25" r="9" fill="#fff"/><circle cx="60" cy="85" r="9" fill="#fff"/><circle cx="285" cy="25" r="9" fill="#fff"/><circle cx="285" cy="85" r="9" fill="#fff"/><path d="M70 30 L152 48 M70 80 L152 62 M275 30 L188 48 M275 80 L188 62" stroke="#fff" stroke-width="3" opacity=".75"/></svg>
+</section>
+<section class="block"><h2>那時候卡在哪</h2><p>當時的翻譯模型要把整句原文壓成一串固定長度的數字，再從這串數字翻出譯文。句子一長，開頭的資訊就被擠掉，翻譯開始漏東漏西。</p></section>
+<section class="block"><h2>關鍵一步</h2><p><strong>不要只靠壓縮後的那一串數字；每翻一個詞，就即時計算原文每個位置該看多重，動態組出需要的資訊。</strong></p>
+<p class="metaphor">生活比喻：像同聲傳譯員邊聽邊翻，眼睛隨時掃回講稿的對應段落，而不是先把整篇背下來再開口。</p></section>
+<section class="block"><h2>世界變了什麼</h2><p>這就是注意力機制的起點。三年後 Transformer 把它放大成整個架構，今天的大型語言模型，骨子裡還是這個「回頭看」的動作。</p></section>
+<section class="block"><h2>動手玩</h2><p>不用先讀論文，先玩這兩個 lab，感覺會先到：</p>
+<div class="lab-links"><a href="../labs/context-window.html">Context Window 會忘記 →</a><a href="../labs/next-token-prediction.html">下一個字猜猜看 →</a></div></section>
+<p class="src">路標出處：Dzmitry Bahdanau、Kyunghyun Cho、Yoshua Bengio（2014），ICLR 2015（arXiv 2014）。難度：進階。原文／官方來源：<a href="https://arxiv.org/abs/1409.0473">https://arxiv.org/abs/1409.0473</a><br>
+本頁為白話導讀，圖為自製示意，未使用論文圖文；細節與數字請以原文為準。</p>
+<p class="crumb"><a href="../papers.html">← 回時間軸看全部節點</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+</body>
+</html>

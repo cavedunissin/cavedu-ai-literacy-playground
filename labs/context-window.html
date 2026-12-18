@@ -19,14 +19,9 @@
 
 <main class="wrap">
 <p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
-<p class="catline"><span style="color:#1d6fb8;font-weight:700">B．生成式 AI 與語言模型</span>（模型怎麼生成）</p>
+<p class="catline"><span style="color:#6d28d9;font-weight:700">B．生成式 AI 與語言模型</span>（模型怎麼生成）　<span class="timechip">建議 10 分鐘</span></p>
 <h1 class="lab">Context Window 會忘記</h1>
-<div class="meta-grid">
-<div class="meta-box"><h4>學習目標</h4><p>理解 context window 是有限的滑動視窗，超出部分模型真的看不到。</p></div>
-<div class="meta-box"><h4>要打破的誤解</h4><p>「AI 記得整段對話」——視窗外的內容，對它來說不存在。</p></div>
-<div class="meta-box"><h4>教師提問</h4><p>重要指示為什麼要放在最近的訊息、或重複提醒？</p></div>
-<div class="meta-box"><h4>建議時間</h4><p>10 分鐘</p></div>
-</div>
+<p class="blurb">塞入長對話，看最早的內容被擠出視窗。</p>
 <section class="panel">
 <h2>動手玩</h2>
 
@@ -40,16 +35,24 @@
 </div>
 <canvas class="viz" id="viz" width="680" height="300"></canvas>
 <div class="metrics" id="metrics"></div>
-<p class="note">每格是一則訊息（第 1 則是你的重要指示）。青色＝還在視窗內、灰色＝已被擠出。系統提示通常固定保留，這裡只算對話部分。</p>
+<p class="note">每格是一則訊息（第 1 則是你的重要指示）。紫色＝還在視窗內、灰色＝已被擠出。系統提示通常固定保留，這裡只算對話部分。</p>
 
 </section>
-<section class="promptbox">
-<h2>複製這段 prompt 問 AI</h2>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>理解 context window 是有限的滑動視窗，超出部分模型真的看不到。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「AI 記得整段對話」——視窗外的內容，對它來說不存在。</p></div>
+</div>
+<details class="fold">
+<summary>教師提問</summary>
+<p>重要指示為什麼要放在最近的訊息、或重複提醒？</p>
+</details>
+<details class="fold promptbox">
+<summary>複製這段 prompt 問 AI</summary>
 <pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「Context Window 會忘記」這個 lab。頁面上有這些真實控制項：「Context 容量」滑桿（500–8000 token）、「對話訊息數」滑桿（4–60 則）、「每則訊息長度」滑桿（50–600 token）。學習目標是：理解 context window 是有限的滑動視窗，超出部分模型真的看不到。 要打破的誤解是：「AI 記得整段對話」——視窗外的內容，對它來說不存在。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
 <button class="btn" id="copyPrompt" type="button">複製 prompt</button>
-</section>
+</details>
 <p class="closing">它不是忘了，是視窗裝不下——重要資訊要放在它看得到的地方。</p>
-<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a>　<a href="../papers.html">AI 脈絡時間軸 →</a></p>
 <footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
 </main>
 <script src="../assets/lab.js"></script>
@@ -67,13 +70,13 @@ function updateLab(){
   for(var i=0;i<msgs;i++){
     var x=20+(i%cols)*cellW,y=20+Math.floor(i/cols)*(cellH+8);
     var alive=i>=forgotten;
-    g.fillStyle=alive?(i===0?'#b03a5b':'#0e7c86'):'#cfd9e1';
+    g.fillStyle=alive?(i===0?'#be185d':'#6d28d9'):'#d6cdea';
     g.fillRect(x+2,y,cellW-4,cellH);
     g.fillStyle='#fff';
     g.fillText(i===0?'指示':'#'+(i+1),x+cellW/2,y+21);
   }
   var rows=Math.ceil(msgs/cols);
-  g.fillStyle='#33475c';g.textAlign='left';
+  g.fillStyle='#3b2d5c';g.textAlign='left';
   g.fillText(forgotten>0?'灰色訊息已被擠出視窗，模型看不到':'全部訊息都在視窗內',20,20+rows*(cellH+8)+22);
   L.el('metrics').innerHTML=
     L.metric('對話總長',total.toLocaleString()+' token','容量 '+cap.toLocaleString())+

@@ -19,14 +19,9 @@
 
 <main class="wrap">
 <p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
-<p class="catline"><span style="color:#3d7a3a;font-weight:700">F．用 AI 做事</span>（工作流與 Agent）</p>
+<p class="catline"><span style="color:#4338ca;font-weight:700">F．用 AI 做事</span>（工作流與 Agent）　<span class="timechip">建議 12 分鐘</span></p>
 <h1 class="lab">給 AI 的規格與驗收</h1>
-<div class="meta-grid">
-<div class="meta-box"><h4>學習目標</h4><p>把驗收標準寫進規格，讓「好不好」變成可檢查的條件。</p></div>
-<div class="meta-box"><h4>要打破的誤解</h4><p>「AI 應該自己猜到我要什麼」——沒寫的規格，它猜錯了你也沒立場退貨。</p></div>
-<div class="meta-box"><h4>教師提問</h4><p>五個欄位裡，哪個是驗收時最先檢查的？沒寫會發生什麼事？</p></div>
-<div class="meta-box"><h4>建議時間</h4><p>12 分鐘</p></div>
-</div>
+<p class="blurb">補齊規格欄位，看產出合格率怎麼變。</p>
 <section class="panel">
 <h2>動手玩</h2>
 
@@ -44,13 +39,21 @@
 <p class="note">合格率用 logistic 模型：規格完整度推高、複雜度拉低。「驗收標準」權重最高，因為它同時定義目標與檢查方法。</p>
 
 </section>
-<section class="promptbox">
-<h2>複製這段 prompt 問 AI</h2>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>把驗收標準寫進規格，讓「好不好」變成可檢查的條件。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「AI 應該自己猜到我要什麼」——沒寫的規格，它猜錯了你也沒立場退貨。</p></div>
+</div>
+<details class="fold">
+<summary>教師提問</summary>
+<p>五個欄位裡，哪個是驗收時最先檢查的？沒寫會發生什麼事？</p>
+</details>
+<details class="fold promptbox">
+<summary>複製這段 prompt 問 AI</summary>
 <pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「給 AI 的規格與驗收」這個 lab。頁面上有這些真實控制項：五個規格欄位勾選（輸入資料／輸出格式／限制條件／範例／驗收標準）、「任務複雜度」滑桿（1–5）。學習目標是：把驗收標準寫進規格，讓「好不好」變成可檢查的條件。 要打破的誤解是：「AI 應該自己猜到我要什麼」——沒寫的規格，它猜錯了你也沒立場退貨。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
 <button class="btn" id="copyPrompt" type="button">複製 prompt</button>
-</section>
+</details>
 <p class="closing">規格寫多清楚，驗收就多輕鬆——先定義合格，再開始生成。</p>
-<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a>　<a href="../papers.html">AI 脈絡時間軸 →</a></p>
 <footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
 </main>
 <script src="../assets/lab.js"></script>
@@ -68,8 +71,8 @@ function updateLab(){
   var hours=rounds*(0.5+cx*0.4);
   L.bars('viz',[
     {label:'規格完整度',value:score*100,max:100,color:'#3d7a3a',text:L.pct(score,0)},
-    {label:'一次合格率',value:pass*100,max:100,color:'#0e7c86',text:L.pct(pass,0)},
-    {label:'預期來回次數',value:Math.min(rounds,10),max:10,color:'#c2622d',text:L.fmt(rounds,1)+' 次'}
+    {label:'一次合格率',value:pass*100,max:100,color:'#6d28d9',text:L.pct(pass,0)},
+    {label:'預期來回次數',value:Math.min(rounds,10),max:10,color:'#d97706',text:L.fmt(rounds,1)+' 次'}
   ]);
   L.el('metrics').innerHTML=
     L.metric('一次合格率',L.pct(pass,0),'複雜度 '+cx+' 時')+

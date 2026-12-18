@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>先讀遍天下，再學專長——為什麼有效？（2018）｜AI 脈絡｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="先用遮字填空讓模型讀大量文字打底，再針對任務微調，一招通吃很多語言任務。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../papers.html">← 回 AI 脈絡時間軸</a>　<a href="../index.html">回首頁</a></p>
+<section class="paper-hero" style="background:#9333ea">
+<div class="yr">2018</div>
+<h1>先讀遍天下，再學專長——為什麼有效？</h1>
+<p class="en">路標：BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding｜語言 2017–2020</p>
+
+<svg viewBox="0 0 340 115" role="img" aria-label="示意圖"><path d="M170 25 Q130 8 80 20 V90 Q130 78 170 95 Q210 78 260 90 V20 Q210 8 170 25Z" fill="#fff"/><path d="M170 25 V95" stroke="#fbbf24" stroke-width="5"/></svg>
+</section>
+<section class="block"><h2>那時候卡在哪</h2><p>每個語言任務都要從零訓練一個模型，標註資料又少又貴。模型學到的語言知識沒辦法在任務之間共用。</p></section>
+<section class="block"><h2>關鍵一步</h2><p><strong>預訓練階段遮住一些詞讓模型猜，逼它同時看左右文理解語意；之後每個任務只要在這個底子上微調。</strong></p>
+<p class="metaphor">生活比喻：像先讓學生廣泛閱讀打好語文底子，之後考閱讀測驗、寫摘要、改錯字，都不用從認字教起。</p></section>
+<section class="block"><h2>世界變了什麼</h2><p>「預訓練＋微調」成為語言模型的標準流程，搜尋引擎也用上 BERT 理解查詢。後來的 GPT 路線不同，但打底再專精的觀念是共通的。</p></section>
+<section class="block"><h2>動手玩</h2><p>不用先讀論文，先玩這兩個 lab，感覺會先到：</p>
+<div class="lab-links"><a href="../labs/next-token-prediction.html">下一個字猜猜看 →</a><a href="../labs/search-ranking.html">搜尋結果排序 →</a></div></section>
+<p class="src">路標出處：Jacob Devlin、Ming-Wei Chang、Kenton Lee、Kristina Toutanova（2018），NAACL-HLT 2019（arXiv 2018）。難度：進階。原文／官方來源：<a href="https://arxiv.org/abs/1810.04805">https://arxiv.org/abs/1810.04805</a><br>
+本頁為白話導讀，圖為自製示意，未使用論文圖文；細節與數字請以原文為準。</p>
+<p class="crumb"><a href="../papers.html">← 回時間軸看全部節點</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+</body>
+</html>

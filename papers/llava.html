@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>語言模型為什麼能看圖說話？（2023）｜AI 脈絡｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="把視覺編碼器接到語言模型上，用合成的看圖問答資料教它看圖聊天。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../papers.html">← 回 AI 脈絡時間軸</a>　<a href="../index.html">回首頁</a></p>
+<section class="paper-hero" style="background:#be185d">
+<div class="yr">2023</div>
+<h1>語言模型為什麼能看圖說話？</h1>
+<p class="en">路標：Visual Instruction Tuning｜開源、代理與算帳 2023–</p>
+
+<svg viewBox="0 0 340 115" role="img" aria-label="示意圖"><path d="M35 55 Q170 -15 305 55 Q170 125 35 55Z" fill="#fff"/><circle cx="170" cy="55" r="30" fill="#6d28d9"/><circle cx="170" cy="55" r="13" fill="#fbbf24"/></svg>
+</section>
+<section class="block"><h2>那時候卡在哪</h2><p>語言模型看不見圖，視覺模型不會聊天。兩邊都很強，卻沒有便宜的方法把它們接起來並教會它回答關於圖片的問題。</p></section>
+<section class="block"><h2>關鍵一步</h2><p><strong>用 CLIP 當眼睛、把影像特徵投影進語言模型的空間，再用 GPT-4 產生的看圖問答資料做指令微調。</strong></p>
+<p class="metaphor">生活比喻：像幫一位很會說話的人配上眼鏡，再陪他練習描述眼前的東西，練久了就能看圖回答。</p></section>
+<section class="block"><h2>世界變了什麼</h2><p>LLaVA 示範了多模態助理的平民化路線，之後開源看圖模型大量出現。看得見不等於看得準：細節誤認與幻覺，是這類模型要持續查證的地方。</p></section>
+<section class="block"><h2>動手玩</h2><p>不用先讀論文，先玩這兩個 lab，感覺會先到：</p>
+<div class="lab-links"><a href="../labs/resolution-recognition.html">解析度與辨識 →</a><a href="../labs/ocr-degradation.html">OCR 與手寫 →</a></div></section>
+<p class="src">路標出處：Haotian Liu、Chunyuan Li、Qingyang Wu、Yong Jae Lee（2023），NeurIPS 2023（arXiv 2023）。難度：進階。原文／官方來源：<a href="https://arxiv.org/abs/2304.08485">https://arxiv.org/abs/2304.08485</a><br>
+本頁為白話導讀，圖為自製示意，未使用論文圖文；細節與數字請以原文為準。</p>
+<p class="crumb"><a href="../papers.html">← 回時間軸看全部節點</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+</body>
+</html>

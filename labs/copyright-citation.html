@@ -19,14 +19,9 @@
 
 <main class="wrap">
 <p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
-<p class="catline"><span style="color:#b03a5b;font-weight:700">E．倫理、隱私與安全</span>（安全地用）</p>
+<p class="catline"><span style="color:#be185d;font-weight:700">E．倫理、隱私與安全</span>（安全地用）　<span class="timechip">建議 12 分鐘</span></p>
 <h1 class="lab">版權與引用</h1>
-<div class="meta-grid">
-<div class="meta-box"><h4>學習目標</h4><p>依使用方式、取用比例、標示與否，判斷版權風險與正確標示做法。</p></div>
-<div class="meta-box"><h4>要打破的誤解</h4><p>「AI 生的就沒版權問題」——輸入素材、輸出近似、標示義務都要分開看。</p></div>
-<div class="meta-box"><h4>教師提問</h4><p>哪個情境風險最高？加了標示之後，風險降了還是只是比較誠實？</p></div>
-<div class="meta-box"><h4>建議時間</h4><p>12 分鐘</p></div>
-</div>
+<p class="blurb">情境判斷：AI 生成、改寫、引用怎麼標示。</p>
 <section class="panel">
 <h2>動手玩</h2>
 
@@ -48,13 +43,21 @@
 <p class="note">風險分數是教學用簡化模型（情境基礎風險＋相似比例，標示可降誠信風險但不能消除侵權風險），不是法律意見；正式使用請查授權條款。</p>
 
 </section>
-<section class="promptbox">
-<h2>複製這段 prompt 問 AI</h2>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>依使用方式、取用比例、標示與否，判斷版權風險與正確標示做法。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「AI 生的就沒版權問題」——輸入素材、輸出近似、標示義務都要分開看。</p></div>
+</div>
+<details class="fold">
+<summary>教師提問</summary>
+<p>哪個情境風險最高？加了標示之後，風險降了還是只是比較誠實？</p>
+</details>
+<details class="fold promptbox">
+<summary>複製這段 prompt 問 AI</summary>
 <pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「版權與引用」這個 lab。頁面上有這些真實控制項：「使用情境」選單（4 種）、「取用原作比例」滑桿（0–100%）、「是否標示 AI 與來源」勾選。學習目標是：依使用方式、取用比例、標示與否，判斷版權風險與正確標示做法。 要打破的誤解是：「AI 生的就沒版權問題」——輸入素材、輸出近似、標示義務都要分開看。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
 <button class="btn" id="copyPrompt" type="button">複製 prompt</button>
-</section>
+</details>
 <p class="closing">標示 AI 使用是誠實，取得授權才是合法——兩件事都要做。</p>
-<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a>　<a href="../papers.html">AI 脈絡時間軸 →</a></p>
 <footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
 </main>
 <script src="../assets/lab.js"></script>
@@ -72,8 +75,8 @@ function updateLab(){
   var legalRisk=Math.min(98,sc.base+amount*0.45);
   var integrityRisk=Math.max(3,(sc.base*0.7+amount*0.3)*(cite?0.35:1));
   L.bars('viz',[
-    {label:'法律風險（簡化模型）',value:legalRisk,max:100,color:'#b03a5b',text:L.fmt(legalRisk,0)+' / 100'},
-    {label:'誠信／標示風險',value:integrityRisk,max:100,color:'#c2622d',text:L.fmt(integrityRisk,0)+' / 100'}
+    {label:'法律風險（簡化模型）',value:legalRisk,max:100,color:'#be185d',text:L.fmt(legalRisk,0)+' / 100'},
+    {label:'誠信／標示風險',value:integrityRisk,max:100,color:'#d97706',text:L.fmt(integrityRisk,0)+' / 100'}
   ]);
   L.el('advice').textContent=sc.advice+(cite?'':'\n目前未標示：加上 AI 使用與來源標示，可大幅降低誠信風險。');
   L.el('metrics').innerHTML=

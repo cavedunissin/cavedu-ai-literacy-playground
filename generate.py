@@ -1,103 +1,162 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """CAVEDU AI Literacy Playground 產生器（資料驅動，可重跑、產出一致）。
-用法：python3 generate.py  → 產出 index.html、labs/*.html、assets/lab.css、assets/lab.js、README.md
+用法：python3 generate.py  → 產出 index.html、labs/*.html、papers.html、papers/*.html、assets/lab.css、assets/lab.js、README.md
 純靜態、無 build、無外部 CDN。"""
 import json, os, html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 CATS = [
-    ("A", "資料與學習", "AI 怎麼學", "#0e7c86"),
-    ("B", "生成式 AI 與語言模型", "模型怎麼生成", "#1d6fb8"),
-    ("C", "影像、聲音與多模態", "AI 怎麼感知", "#7a5ea8"),
-    ("D", "判斷與查證", "數字素養", "#c2622d"),
-    ("E", "倫理、隱私與安全", "安全地用", "#b03a5b"),
-    ("F", "用 AI 做事", "工作流與 Agent", "#3d7a3a"),
+    ("A", "資料與學習", "AI 怎麼學", "#4c1d95"),
+    ("B", "生成式 AI 與語言模型", "模型怎麼生成", "#6d28d9"),
+    ("C", "影像、聲音與多模態", "AI 怎麼感知", "#9333ea"),
+    ("D", "判斷與查證", "數字素養", "#b45309"),
+    ("E", "倫理、隱私與安全", "安全地用", "#be185d"),
+    ("F", "用 AI 做事", "工作流與 Agent", "#4338ca"),
 ]
 CAT = {c[0]: c for c in CATS}
 
 CSS = r"""
-:root{--ink:#14202e;--muted:#5a6b7c;--line:#d8e2ea;--bg:#f4f7fa;--card:#fff;
---navy:#0d2b45;--teal:#0e7c86;--accent:#0e7c86}
+:root{--ink:#241533;--muted:#6b5b7a;--line:#e3d9ef;--bg:#faf6ef;--card:#fffdf8;
+--violet:#4c1d95;--violet2:#6d28d9;--accent:#6d28d9;--paper:#faf6ef}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
 background:var(--bg);color:var(--ink);line-height:1.65}
-a{color:var(--teal)}
-.topbar{background:var(--navy);color:#eaf2f8;padding:.55rem 1rem;font-size:.9rem}
+a{color:var(--violet2)}
+.topbar{background:#2e1065;color:#ede9fe;padding:.55rem 1rem;font-size:.9rem}
 .topbar nav{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
-.topbar a{color:#bfe3ea;text-decoration:none}
+.topbar a{color:#c4b5fd;text-decoration:none}
 .topbar a:hover{text-decoration:underline}
 .topbar .brand{color:#fff;font-weight:700;margin-right:.6rem}
 .wrap{max-width:1080px;margin:0 auto;padding:1.2rem 1rem 3rem}
-.hero{padding:1.6rem 0 .4rem}
-.hero h1{margin:.1rem 0 .4rem;font-size:2rem;color:var(--navy);letter-spacing:.02em}
-.hero p{margin:.2rem 0;color:var(--muted);max-width:44em}
-.hero .count{font-size:1.05rem;color:var(--ink)}
-.hero .count b{color:var(--teal);font-size:1.5rem}
+.hero{background:linear-gradient(135deg,#2e1065,#6d28d9 70%,#9333ea);color:#f5f0ff;
+border-radius:20px;padding:2.2rem 2rem 1.8rem;margin:.4rem 0 1.2rem}
+.hero .kicker{letter-spacing:.35em;font-size:.8rem;color:#c4b5fd;margin:0}
+.hero h1{margin:.3rem 0 .4rem;font-size:2.6rem;line-height:1.15;color:#fff}
+.hero p{margin:.2rem 0;color:#e9e2fb;max-width:40em}
+.hero .stats{display:flex;flex-wrap:wrap;gap:1rem 2.6rem;margin-top:1.3rem}
+.hero .stat .num{font-size:3.2rem;font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.hero .stat .lbl{font-size:.95rem;color:#ddd6fe;margin-top:.25rem}
+.papers-entry{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;text-decoration:none;
+background:#2e1065;color:#f5f0ff;border-radius:16px;padding:1.4rem 1.6rem;margin:0 0 1.4rem}
+.papers-entry:hover{background:#3b1478}
+.papers-entry .big{font-size:2.6rem;font-weight:800;line-height:1;color:#fbbf24}
+.papers-entry h2{margin:0;font-size:1.35rem;color:#fff}
+.papers-entry p{margin:.2rem 0 0;color:#ddd6fe;font-size:.95rem}
+.papers-entry .go{margin-left:auto;font-weight:700;color:#fbbf24;white-space:nowrap}
 .toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0 .4rem}
 .filters{display:flex;flex-wrap:wrap;gap:.4rem}
-.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;
-padding:.32rem .85rem;cursor:pointer;font:inherit;font-size:.92rem}
-.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.filters button{border:1px solid var(--line);background:#fffdf8;border-radius:999px;
+padding:.32rem .85rem;cursor:pointer;font:inherit;font-size:.92rem;color:var(--ink)}
+.filters button.on{background:var(--violet);color:#fff;border-color:var(--violet)}
 .search{flex:1 1 220px;max-width:340px;margin-left:auto}
-.search input{width:100%;padding:.5rem .8rem;border:1px solid var(--line);border-radius:8px;font:inherit}
+.search input{width:100%;padding:.5rem .8rem;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fffdf8}
 .showing{color:var(--muted);font-size:.92rem;margin:.3rem 0 .8rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.9rem}
-.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c,#0e7c86);
-border-radius:10px;padding:.95rem 1rem;text-decoration:none;color:var(--ink);display:block}
-.card:hover{border-color:#a9c4d4;box-shadow:0 2px 10px rgba(13,43,69,.08)}
-.card .tag{display:inline-block;font-size:.78rem;color:#fff;background:var(--c,#0e7c86);
-border-radius:4px;padding:.05rem .45rem;margin-bottom:.45rem}
-.card h3{margin:.1rem 0 .35rem;font-size:1.05rem;color:var(--navy)}
-.card p{margin:0;font-size:.9rem;color:var(--muted)}
-.card .meta{margin-top:.55rem;font-size:.82rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+text-decoration:none;color:var(--ink);display:block}
+.card:hover{border-color:#c4b5fd;box-shadow:0 4px 16px rgba(76,29,149,.14)}
+.card-head{background:var(--c,#6d28d9);color:#fff;padding:.9rem 1rem .7rem;
+display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.card-head svg{width:44px;height:44px;flex:none}
+.card-head .tag{font-size:.8rem;font-weight:700;letter-spacing:.04em;text-align:right}
+.card-body{padding:.85rem 1rem 1rem}
+.card h3{margin:.1rem 0 .35rem;font-size:1.08rem;color:var(--violet)}
+.card p{margin:0;font-size:.92rem;color:var(--muted)}
+.card .meta{margin-top:.65rem}
+.timechip{display:inline-block;background:#ede9fe;color:var(--violet);border-radius:999px;
+padding:.08rem .65rem;font-size:.82rem;font-weight:700}
 footer.site{border-top:1px solid var(--line);margin-top:2.5rem;padding-top:1rem;
 color:var(--muted);font-size:.9rem}
 .crumb{font-size:.92rem;margin-bottom:.4rem}
-h1.lab{color:var(--navy);font-size:1.7rem;margin:.2rem 0 .6rem}
-.catline{color:var(--muted);font-size:.92rem}
-.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:1rem 0}
-.meta-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}
-.meta-box h4{margin:0 0 .3rem;font-size:.85rem;color:var(--teal);letter-spacing:.06em}
+h1.lab{color:var(--violet);font-size:1.9rem;margin:.2rem 0 .3rem;line-height:1.25}
+.catline{color:var(--muted);font-size:.92rem;margin:0}
+.blurb{color:var(--muted);margin:.2rem 0 .8rem;font-size:1.02rem}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem;margin:1rem 0}
+.meta-box{background:#fffdf8;border:1px solid var(--line);border-left:5px solid var(--violet2);
+border-radius:10px;padding:.7rem 1rem}
+.meta-box h4{margin:0 0 .25rem;font-size:.85rem;color:var(--violet2);letter-spacing:.06em}
 .meta-box p{margin:0;font-size:.95rem}
-.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.1rem;margin:1rem 0}
-.panel h2{margin:.1rem 0 .8rem;font-size:1.15rem;color:var(--navy)}
+.panel{background:#fffdf8;border:2px solid var(--violet2);border-radius:16px;padding:1.2rem;margin:1rem 0;
+box-shadow:0 6px 22px rgba(76,29,149,.10)}
+.panel h2{margin:.1rem 0 .8rem;font-size:1.25rem;color:var(--violet)}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem 1.4rem;margin-bottom:1rem}
 .ctrl{display:block;font-size:.94rem}
 .ctrl>span{display:flex;justify-content:space-between;gap:.6rem;margin-bottom:.25rem}
-.ctrl b{color:var(--teal);font-variant-numeric:tabular-nums}
-.ctrl input[type=range]{width:100%;accent-color:var(--teal)}
+.ctrl b{color:var(--violet2);font-variant-numeric:tabular-nums}
+.ctrl input[type=range]{width:100%;accent-color:var(--violet2)}
 .ctrl select,.ctrl input[type=text],.ctrl textarea{width:100%;padding:.45rem .6rem;
 border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
 .ctrl textarea{min-height:4.2em;resize:vertical}
 .check{display:flex;gap:.5rem;align-items:flex-start;font-size:.94rem;padding:.25rem 0}
-.check input{margin-top:.35rem;accent-color:var(--teal);width:1.05rem;height:1.05rem}
-.btn{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:.5rem 1.1rem;
+.check input{margin-top:.35rem;accent-color:var(--violet2);width:1.05rem;height:1.05rem}
+.btn{background:var(--violet);color:#fff;border:0;border-radius:8px;padding:.5rem 1.1rem;
 font:inherit;cursor:pointer}
-.btn:hover{background:#15406a}
-.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn:hover{background:#5b21b6}
+.btn.ghost{background:#fff;color:var(--violet);border:1px solid var(--line)}
 .btnrow{display:flex;gap:.6rem;flex-wrap:wrap;margin:.4rem 0 1rem}
-canvas.viz{width:100%;height:auto;background:#fbfdfe;border:1px solid var(--line);border-radius:8px}
-.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin-top:1rem}
-.metric{background:#eef5f7;border-radius:8px;padding:.6rem .8rem}
-.metric .k{font-size:.8rem;color:var(--muted)}
-.metric .v{font-size:1.25rem;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+canvas.viz{width:100%;height:auto;background:#fdfaff;border:1px solid var(--line);border-radius:8px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem;margin-top:1rem}
+.metric{background:#ede9fe;border-radius:10px;padding:.7rem .9rem}
+.metric .k{font-size:.82rem;color:var(--muted)}
+.metric .v{font-size:1.55rem;font-weight:800;color:var(--violet);font-variant-numeric:tabular-nums;line-height:1.25}
 .metric .s{font-size:.82rem;color:var(--muted)}
 .note{font-size:.92rem;color:var(--muted)}
-.out{background:#f7fafc;border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;
+.out{background:#f5f0ff;border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;
 margin-top:.8rem;white-space:pre-wrap;word-break:break-word;font-size:.95rem}
 .chips{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.6rem}
-.chip{background:#e3eff4;border:1px solid #c3d9e4;border-radius:5px;padding:.08rem .45rem;font-size:.88rem}
+.chip{background:#ede9fe;border:1px solid #ddd6fe;border-radius:5px;padding:.08rem .45rem;font-size:.88rem}
 table.tbl{border-collapse:collapse;margin-top:.8rem;font-size:.93rem}
 table.tbl th,table.tbl td{border:1px solid var(--line);padding:.35rem .7rem;text-align:right}
-table.tbl th{background:#eef5f7;text-align:center}
-.promptbox{background:#0d2b45;color:#eaf2f8;border-radius:12px;padding:1.1rem;margin:1rem 0}
-.promptbox h2{margin:.1rem 0 .6rem;font-size:1.1rem;color:#fff}
-.promptbox pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:.94rem;margin:0 0 .8rem}
-.promptbox .btn{background:var(--teal)}
-.closing{font-size:1.05rem;border-left:4px solid var(--teal);padding:.4rem 0 .4rem 1rem;margin:1.4rem 0}
-@media(max-width:640px){.hero h1{font-size:1.55rem}h1.lab{font-size:1.4rem}
+table.tbl th{background:#ede9fe;text-align:center}
+details.fold{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:.8rem 1.1rem;margin:1rem 0}
+details.fold summary{cursor:pointer;font-weight:700;color:var(--violet);font-size:1.02rem}
+details.fold p{margin:.6rem 0 0}
+.promptbox{background:#2e1065;color:#ede9fe;border:0}
+.promptbox summary{color:#fff}
+.promptbox pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:.94rem;margin:.7rem 0 .8rem}
+.promptbox .btn{background:#7c3aed}
+.closing{font-size:1.08rem;font-weight:700;color:var(--violet);
+border-left:5px solid #f59e0b;padding:.4rem 0 .4rem 1rem;margin:1.4rem 0}
+/* papers */
+.era{margin:2rem 0}
+.era-band{border-radius:16px;color:#fff;padding:1.3rem 1.5rem;background:var(--ec)}
+.era-band .years{font-size:2.4rem;font-weight:800;line-height:1.1}
+.era-band h2{margin:.15rem 0 .3rem;font-size:1.4rem;color:#fff}
+.era-band .q{font-size:1.08rem;font-weight:700;margin:.2rem 0}
+.era-band p{margin:.2rem 0;color:#f3efff;max-width:46em}
+.paper-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;margin-top:1rem}
+.paper-card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--ec);
+border-radius:12px;padding:1rem;text-decoration:none;color:var(--ink);display:block}
+.paper-card:hover{box-shadow:0 4px 16px rgba(76,29,149,.14)}
+.paper-card .yr{font-size:1.9rem;font-weight:800;color:var(--ec);line-height:1}
+.paper-card h3{margin:.35rem 0 .15rem;font-size:1.08rem;color:var(--violet)}
+.paper-card .en{font-size:.8rem;color:var(--muted);margin:0 0 .4rem}
+.paper-card p{margin:0;font-size:.92rem;color:var(--muted)}
+.crit{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;
+padding:.05rem .6rem;font-size:.8rem;font-weight:700;margin-top:.5rem}
+.paper-hero{border-radius:20px;color:#fff;background:var(--ec);padding:2rem;margin:.4rem 0 1.2rem}
+.paper-hero .yr{font-size:4rem;font-weight:800;line-height:1}
+.paper-hero h1{margin:.4rem 0 .2rem;font-size:2rem;color:#fff;line-height:1.25}
+.paper-hero .en{color:#f3efff;font-size:.95rem;margin:0}
+.paper-hero svg{width:100%;max-width:520px;height:auto;margin-top:1.1rem;display:block}
+.block{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.3rem;margin:1rem 0}
+.block h2{margin:0 0 .45rem;font-size:1.15rem;color:var(--violet)}
+.block p{margin:.3rem 0}
+.block .metaphor{background:#f5f0ff;border-radius:8px;padding:.6rem .9rem}
+.lab-links{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.6rem}
+.lab-links a{background:#ede9fe;color:var(--violet);font-weight:700;text-decoration:none;
+border-radius:999px;padding:.45rem 1rem}
+.lab-links a:hover{background:#ddd6fe}
+.top-q-title{color:var(--violet);font-size:1.4rem;margin:1.2rem 0.2rem}
+.top-grid{margin-bottom:1rem}
+.paper-card.top-q{border-top-width:10px;background:#fff7e6}
+.paper-card.top-q h3{font-size:1.2rem}
+.src{font-size:.85rem;color:var(--muted);margin-top:1.6rem;border-top:1px solid var(--line);padding-top:.8rem}
+@media(max-width:640px){.hero{padding:1.5rem 1.2rem}.hero h1{font-size:1.9rem}
+.hero .stat .num{font-size:2.4rem}h1.lab{font-size:1.5rem}
+.paper-hero .yr{font-size:2.8rem}.era-band .years{font-size:1.8rem}
 .search{margin-left:0;max-width:none}.wrap{padding:.9rem .8rem 2.4rem}}
 """
 
@@ -135,12 +194,12 @@ window.L = (function(){
     g.font='14px sans-serif';
     items.forEach(function(it,i){
       var y=Tm+i*rowH, bh=Math.min(30,rowH*0.62);
-      g.fillStyle='#33475c';g.textAlign='right';
+      g.fillStyle='#3b2d5c';g.textAlign='right';
       g.fillText(it.label,Lm-8,y+bh/2+5);
-      g.fillStyle='#e6eef3';g.fillRect(Lm,y,W-Lm-Rm,bh);
-      g.fillStyle=it.color||'#0e7c86';
+      g.fillStyle='#ede9fe';g.fillRect(Lm,y,W-Lm-Rm,bh);
+      g.fillStyle=it.color||'#6d28d9';
       g.fillRect(Lm,y,(W-Lm-Rm)*Math.max(0,Math.min(1,it.value/max)),bh);
-      g.fillStyle='#14202e';g.textAlign='left';
+      g.fillStyle='#241533';g.textAlign='left';
       g.fillText(it.text!==undefined?it.text:fmt(it.value,1)+(unit||''),Lm+(W-Lm-Rm)*Math.max(0,Math.min(1,it.value/max))+6,y+bh/2+5);
     });
   }
@@ -151,14 +210,14 @@ window.L = (function(){
     var xmax=opt.xmax,ymax=opt.ymax,ymin=opt.ymin||0;
     function X(x){return Lm+(W-Lm-Rm)*x/xmax;}
     function Y(y){return H-Bm-(H-Tm-Bm)*(y-ymin)/(ymax-ymin);}
-    g.strokeStyle='#c9d6e0';g.lineWidth=1;g.font='12px sans-serif';g.fillStyle='#5a6b7c';
+    g.strokeStyle='#ddd6fe';g.lineWidth=1;g.font='12px sans-serif';g.fillStyle='#6b5b7a';
     for(var i=0;i<=4;i++){var yy=ymin+(ymax-ymin)*i/4;
       g.beginPath();g.moveTo(Lm,Y(yy));g.lineTo(W-Rm,Y(yy));g.stroke();
       g.textAlign='right';g.fillText(fmt(yy,opt.ydec||0),Lm-6,Y(yy)+4);}
     g.textAlign='center';
     for(var j=0;j<=4;j++){var xx=xmax*j/4;g.fillText(fmt(xx,opt.xdec||0),X(xx),H-Bm+18);}
     if(opt.xlabel)g.fillText(opt.xlabel,(Lm+W-Rm)/2,H-4);
-    if(opt.markerX!==undefined){g.strokeStyle='#b03a5b';g.setLineDash([5,4]);
+    if(opt.markerX!==undefined){g.strokeStyle='#be185d';g.setLineDash([5,4]);
       g.beginPath();g.moveTo(X(opt.markerX),Tm);g.lineTo(X(opt.markerX),H-Bm);g.stroke();g.setLineDash([]);}
     series.forEach(function(sr){
       g.strokeStyle=sr.color;g.lineWidth=2.5;g.beginPath();
@@ -173,12 +232,12 @@ window.L = (function(){
     opt=opt||{};var W=c.width,H=c.height,Lm=40,Rm=14,Tm=14,Bm=34;
     function X(x){return Lm+(W-Lm-Rm)*x;}
     function Y(y){return H-Bm-(H-Tm-Bm)*y;}
-    g.strokeStyle='#c9d6e0';g.lineWidth=1;g.strokeRect(Lm,Tm,W-Lm-Rm,H-Tm-Bm);
-    g.font='12px sans-serif';g.fillStyle='#5a6b7c';g.textAlign='center';
+    g.strokeStyle='#ddd6fe';g.lineWidth=1;g.strokeRect(Lm,Tm,W-Lm-Rm,H-Tm-Bm);
+    g.font='12px sans-serif';g.fillStyle='#6b5b7a';g.textAlign='center';
     if(opt.xlabel)g.fillText(opt.xlabel,(Lm+W)/2,H-6);
     if(opt.ylabel){g.save();g.translate(13,(Tm+H-Bm)/2);g.rotate(-Math.PI/2);
       g.fillText(opt.ylabel,0,0);g.restore();}
-    if(opt.boundary){g.strokeStyle='#b03a5b';g.lineWidth=2.5;g.beginPath();
+    if(opt.boundary){g.strokeStyle='#be185d';g.lineWidth=2.5;g.beginPath();
       for(var i=0;i<=60;i++){var x=i/60,y=opt.boundary(x);
         y=Math.max(0,Math.min(1,y));
         if(i===0)g.moveTo(X(x),Y(y));else g.lineTo(X(x),Y(y));}
@@ -250,10 +309,10 @@ function updateLab(){
   var nA=total*share,nB=total*(1-share);
   var accA=accOf(nA),accB=accOf(nB),overall=(accA+accB)/2;
   L.bars('viz',[
-    {label:'甲族群準確率',value:accA*100,max:100,color:'#0e7c86',text:L.pct(accA)},
-    {label:'乙族群準確率',value:accB*100,max:100,color:'#c2622d',text:L.pct(accB)},
-    {label:'整體準確率（各半）',value:overall*100,max:100,color:'#0d2b45',text:L.pct(overall)},
-    {label:'兩族群差距',value:Math.abs(accA-accB)*100,max:100,color:'#b03a5b',text:L.fmt(Math.abs(accA-accB)*100,1)+' 個百分點'}
+    {label:'甲族群準確率',value:accA*100,max:100,color:'#6d28d9',text:L.pct(accA)},
+    {label:'乙族群準確率',value:accB*100,max:100,color:'#d97706',text:L.pct(accB)},
+    {label:'整體準確率（各半）',value:overall*100,max:100,color:'#2e1065',text:L.pct(overall)},
+    {label:'兩族群差距',value:Math.abs(accA-accB)*100,max:100,color:'#be185d',text:L.fmt(Math.abs(accA-accB)*100,1)+' 個百分點'}
   ]);
   L.el('metrics').innerHTML=
     L.metric('甲族群樣本',Math.round(nA)+' 筆','準確率 '+L.pct(accA))+
@@ -282,7 +341,7 @@ lab(cat="A", slug="draw-decision-boundary", title="自己畫分類邊界",
 </div>
 <canvas class="viz" id="viz" width="680" height="400"></canvas>
 <div class="metrics" id="metrics"></div>
-<p class="note">青色與橘色是兩類資料點（各 70 個，固定隨機種子）。紅線是你的分類邊界：線以上判青色、以下判橘色。調三個滑桿，把準確率推到最高。</p>
+<p class="note">紫色與橘色是兩類資料點（各 70 個，固定隨機種子）。紅線是你的分類邊界：線以上判紫色、以下判橘色。調三個滑桿，把準確率推到最高。</p>
 """,
  js=r"""
 var pts=[];(function(){var r=L.rng(42);
@@ -298,13 +357,13 @@ function updateLab(){
     if(pred===1&&p.cls===1)tp++;else if(pred===1)fp++;
     else if(p.cls===1)fn++;else tn++;
     var wrong=pred!==p.cls;
-    return {x:p.x,y:p.y,c:p.cls?'#0e7c86':'#c2622d',r:wrong?7:4.5,a:wrong?1:0.75};
+    return {x:p.x,y:p.y,c:p.cls?'#6d28d9':'#d97706',r:wrong?7:4.5,a:wrong?1:0.75};
   });
   L.scatter('viz',draw,{boundary:boundary,xlabel:'特徵 1',ylabel:'特徵 2'});
   var acc=(tp+tn)/pts.length;
   L.el('metrics').innerHTML=
     L.metric('準確率',L.pct(acc),(tp+tn)+' / '+pts.length+' 個點分對')+
-    L.metric('青色被誤判',fn+' 個','假陰性')+
+    L.metric('紫色被誤判',fn+' 個','假陰性')+
     L.metric('橘色被誤判',fp+' 個','假陽性')+
     L.metric('邊界型式',Math.abs(c)<0.05?'直線':'曲線','彎曲程度 '+L.fmt(c,2));
 }
@@ -327,7 +386,7 @@ lab(cat="A", slug="overfitting", title="過擬合：背答案的學生",
 </div>
 <canvas class="viz" id="viz" width="680" height="380"></canvas>
 <div class="metrics" id="metrics"></div>
-<p class="note">青線＝訓練誤差（看過的題目），橘線＝測試誤差（沒看過的題目）。紅色虛線是你選的複雜度。噪聲越大，過擬合來得越早、越嚴重。</p>
+<p class="note">紫線＝訓練誤差（看過的題目），橘線＝測試誤差（沒看過的題目）。紅色虛線是你選的複雜度。噪聲越大，過擬合來得越早、越嚴重。</p>
 """,
  js=r"""
 function trainErr(k,noise){return 2+noise*0.25*Math.exp(-k/3)+14*Math.exp(-k/2.2);}
@@ -344,8 +403,8 @@ function updateLab(){
     if(testErr(x,noise)<bestE){bestE=testErr(x,noise);bestK=x;}
   }
   L.lines('viz',[
-    {pts:tr,color:'#0e7c86',label:'訓練誤差',lx:0,ly:0},
-    {pts:te,color:'#c2622d',label:'測試誤差',lx:90,ly:0}
+    {pts:tr,color:'#6d28d9',label:'訓練誤差',lx:0,ly:0},
+    {pts:te,color:'#d97706',label:'測試誤差',lx:90,ly:0}
   ],{xmax:15,ymax:32,markerX:k,xlabel:'模型複雜度',ydec:0});
   L.el('metrics').innerHTML=
     L.metric('訓練誤差',L.fmt(trainErr(k,noise),1)+'%','看過的題目')+
@@ -378,7 +437,7 @@ lab(cat="A", slug="feature-selection", title="特徵選錯，全盤皆錯",
 </div>
 <canvas class="viz" id="viz" width="680" height="400"></canvas>
 <div class="metrics" id="metrics"></div>
-<p class="note">青點＝蘋果、橘點＝橘子，各 80 顆。分類器用「最近類別中心」判斷，只看你選的特徵。重疊程度越高，兩類在該特徵上越分不開。</p>
+<p class="note">紫點＝蘋果、橘點＝橘子，各 80 顆。分類器用「最近類別中心」判斷，只看你選的特徵。重疊程度越高，兩類在該特徵上越分不開。</p>
 """,
  js=r"""
 var base=[];(function(){var r=L.rng(7);
@@ -405,7 +464,7 @@ function updateLab(){
   var draw=pts.map(function(p){
     var pred=dist(p,cA.color,cA.shape)<dist(p,cO.color,cO.shape)?1:0;
     if(pred===p.cls)correct++;
-    return {x:p.color,y:p.shape,c:p.cls?'#0e7c86':'#c2622d',r:pred===p.cls?4.5:7};
+    return {x:p.color,y:p.shape,c:p.cls?'#6d28d9':'#d97706',r:pred===p.cls?4.5:7};
   });
   L.scatter('viz',draw,{xlabel:'顏色（紅 ← → 橘）',ylabel:'形狀（圓 ← → 扁）'});
   L.el('metrics').innerHTML=
@@ -446,7 +505,7 @@ function updateLab(){
   var noise=L.v('noise')/100,n=L.v('n');
   var curve=[];
   for(var x=0;x<=50;x+=1)curve.push([x,accAt(x/100,n)*100]);
-  L.lines('viz',[{pts:curve,color:'#0e7c86',label:'測試準確率 %'}],
+  L.lines('viz',[{pts:curve,color:'#6d28d9',label:'測試準確率 %'}],
     {xmax:50,ymax:100,ymin:40,markerX:noise*100,xlabel:'標籤錯誤率 %',ydec:0});
   var acc=accAt(noise,n),clean=accAt(0,n);
   L.el('metrics').innerHTML=
@@ -481,9 +540,9 @@ function updateLab(){
   var leak=L.v('leak')/100,skill=L.v('skill')/100;
   var reported=leak*0.98+(1-leak)*skill;
   L.bars('viz',[
-    {label:'報告上的分數',value:reported*100,max:100,color:'#0d2b45',text:L.pct(reported)},
-    {label:'上線真實分數',value:skill*100,max:100,color:'#0e7c86',text:L.pct(skill)},
-    {label:'灌水幅度',value:(reported-skill)*100,max:100,color:'#b03a5b',text:'+'+L.fmt((reported-skill)*100,1)+' 個百分點'}
+    {label:'報告上的分數',value:reported*100,max:100,color:'#2e1065',text:L.pct(reported)},
+    {label:'上線真實分數',value:skill*100,max:100,color:'#6d28d9',text:L.pct(skill)},
+    {label:'灌水幅度',value:(reported-skill)*100,max:100,color:'#be185d',text:'+'+L.fmt((reported-skill)*100,1)+' 個百分點'}
   ]);
   L.el('metrics').innerHTML=
     L.metric('報告分數',L.pct(reported),'洩漏 '+L.fmt(leak*100,0)+'% 的測試題被背過')+
@@ -554,7 +613,7 @@ function distribution(){
 function updateLab(){
   var dist=distribution();
   var items=dist.slice().sort(function(a,b){return b.p-a.p;}).map(function(d){
-    return {label:d.word,value:d.p*100,max:100,color:'#1d6fb8',text:L.pct(d.p)};
+    return {label:d.word,value:d.p*100,max:100,color:'#7c3aed',text:L.pct(d.p)};
   });
   L.bars('viz',items);
   var start=STARTS[parseInt(L.s('start'),10)];
@@ -616,7 +675,7 @@ function updateLab(){
   }
   var items=CANDS.map(function(c,j){
     return {label:c[0],value:counts[j]/runs*100,max:100,
-      color:j===0?'#0d2b45':'#1d6fb8',
+      color:j===0?'#2e1065':'#7c3aed',
       text:L.pct(counts[j]/runs)+'（理論 '+L.pct(probs[j],0)+'）'};
   });
   L.bars('viz',items);
@@ -715,7 +774,7 @@ lab(cat="B", slug="context-window", title="Context Window 會忘記",
 </div>
 <canvas class="viz" id="viz" width="680" height="300"></canvas>
 <div class="metrics" id="metrics"></div>
-<p class="note">每格是一則訊息（第 1 則是你的重要指示）。青色＝還在視窗內、灰色＝已被擠出。系統提示通常固定保留，這裡只算對話部分。</p>
+<p class="note">每格是一則訊息（第 1 則是你的重要指示）。紫色＝還在視窗內、灰色＝已被擠出。系統提示通常固定保留，這裡只算對話部分。</p>
 """,
  js=r"""
 function updateLab(){
@@ -730,13 +789,13 @@ function updateLab(){
   for(var i=0;i<msgs;i++){
     var x=20+(i%cols)*cellW,y=20+Math.floor(i/cols)*(cellH+8);
     var alive=i>=forgotten;
-    g.fillStyle=alive?(i===0?'#b03a5b':'#0e7c86'):'#cfd9e1';
+    g.fillStyle=alive?(i===0?'#be185d':'#6d28d9'):'#d6cdea';
     g.fillRect(x+2,y,cellW-4,cellH);
     g.fillStyle='#fff';
     g.fillText(i===0?'指示':'#'+(i+1),x+cellW/2,y+21);
   }
   var rows=Math.ceil(msgs/cols);
-  g.fillStyle='#33475c';g.textAlign='left';
+  g.fillStyle='#3b2d5c';g.textAlign='left';
   g.fillText(forgotten>0?'灰色訊息已被擠出視窗，模型看不到':'全部訊息都在視窗內',20,20+rows*(cellH+8)+22);
   L.el('metrics').innerHTML=
     L.metric('對話總長',total.toLocaleString()+' token','容量 '+cap.toLocaleString())+
@@ -792,9 +851,9 @@ function updateLab(){
   var passProb=1/(1+Math.exp(-(score*6-cx*0.9-0.5)));
   var rework=(1-passProb)*4;
   L.bars('viz',[
-    {label:'規格完整度',value:score*100,max:100,color:'#1d6fb8',text:L.pct(score,0)},
-    {label:'一次合格機率',value:passProb*100,max:100,color:'#0e7c86',text:L.pct(passProb,0)},
-    {label:'預期返工次數',value:rework,max:4,color:'#c2622d',text:L.fmt(rework,1)+' 次'}
+    {label:'規格完整度',value:score*100,max:100,color:'#7c3aed',text:L.pct(score,0)},
+    {label:'一次合格機率',value:passProb*100,max:100,color:'#6d28d9',text:L.pct(passProb,0)},
+    {label:'預期返工次數',value:rework,max:4,color:'#d97706',text:L.fmt(rework,1)+' 次'}
   ]);
   L.el('assembled').textContent=lines.join('\n');
   L.el('metrics').innerHTML=
@@ -885,7 +944,7 @@ lab(cat="C", slug="resolution-recognition", title="解析度與辨識",
  js=r"""
 function drawShape(g,obj,size){
   g.fillStyle='#fff';g.fillRect(0,0,size,size);
-  g.fillStyle='#14202e';g.strokeStyle='#14202e';
+  g.fillStyle='#241533';g.strokeStyle='#241533';
   if(obj==='heart'){
     g.beginPath();
     var s=size;
@@ -916,7 +975,7 @@ function updateLab(){
   g.clearRect(0,0,c.width,c.height);
   g.imageSmoothingEnabled=false;
   g.drawImage(off,30,30,300,300);
-  g.strokeStyle='#c9d6e0';g.strokeRect(30,30,300,300);
+  g.strokeStyle='#ddd6fe';g.strokeRect(30,30,300,300);
   var snr=Math.log2(res/4)/4*(1-noise*0.85);
   var confTrue=1/(1+Math.exp(-(snr*5-1.6)));
   var labels=obj==='7'?['7','1','9']:obj==='A'?['A','H','4']:['愛心','蘋果','氣球'];
@@ -925,11 +984,11 @@ function updateLab(){
   g.font='14px sans-serif';g.textAlign='left';
   probs.forEach(function(p,j){
     var y=70+j*80;
-    g.fillStyle='#33475c';g.fillText(labels[j],370,y+5);
-    g.fillStyle='#e6eef3';g.fillRect(440,y-16,190,26);
-    g.fillStyle=j===0?'#0e7c86':'#c2622d';
+    g.fillStyle='#3b2d5c';g.fillText(labels[j],370,y+5);
+    g.fillStyle='#ede9fe';g.fillRect(440,y-16,190,26);
+    g.fillStyle=j===0?'#6d28d9':'#d97706';
     g.fillRect(440,y-16,190*p,26);
-    g.fillStyle='#14202e';g.fillText(L.pct(p,0),440+190*p+8,y+5);
+    g.fillStyle='#241533';g.fillText(L.pct(p,0),440+190*p+8,y+5);
   });
   var pred=probs.indexOf(Math.max.apply(null,probs));
   L.el('metrics').innerHTML=
@@ -978,8 +1037,8 @@ function updateLab(){
     rCurve.push([t*100,rr.recall*100]);
   }
   L.lines('viz',[
-    {pts:pCurve,color:'#0e7c86',label:'Precision',lx:0,ly:0},
-    {pts:rCurve,color:'#c2622d',label:'Recall',lx:100,ly:0}
+    {pts:pCurve,color:'#6d28d9',label:'Precision',lx:0,ly:0},
+    {pts:rCurve,color:'#d97706',label:'Recall',lx:100,ly:0}
   ],{xmax:100,ymax:100,markerX:thr*100,xlabel:'信心門檻（×100）',ydec:0});
   var r=rates(thr,prev);
   L.el('metrics').innerHTML=
@@ -1063,7 +1122,7 @@ function updateLab(){
   var c=L.el('viz'),g=c.getContext('2d');
   g.clearRect(0,0,c.width,c.height);
   g.save();g.translate(c.width/2,c.height/2);g.rotate(skew*Math.PI/180);
-  g.font='30px "Noto Sans TC",sans-serif';g.fillStyle='#14202e';g.textAlign='center';
+  g.font='30px "Noto Sans TC",sans-serif';g.fillStyle='#241533';g.textAlign='center';
   g.fillText(TEXT.slice(0,16),0,-16);
   g.fillText(TEXT.slice(16),0,30);
   var r=L.rng(5);
@@ -1148,8 +1207,8 @@ function updateLab(){
   });
   var cred=1/(1+Math.exp(-logOdds));
   L.bars('viz',[
-    {label:'查證前可信度（先驗）',value:sc.prior*100,max:100,color:'#8aa5b8',text:L.pct(sc.prior,0)},
-    {label:'查證後可信度',value:cred*100,max:100,color:cred>0.6?'#3d7a3a':(cred<0.3?'#b03a5b':'#c2622d'),text:L.pct(cred,0)}
+    {label:'查證前可信度（先驗）',value:sc.prior*100,max:100,color:'#a78bfa',text:L.pct(sc.prior,0)},
+    {label:'查證後可信度',value:cred*100,max:100,color:cred>0.6?'#3d7a3a':(cred<0.3?'#be185d':'#d97706'),text:L.pct(cred,0)}
   ]);
   L.el('finding').textContent=findings.length?findings.join('\n'):'尚未查證：目前的可信度只是先驗猜測，勾選左邊步驟開始查。';
   L.el('metrics').innerHTML=
@@ -1186,7 +1245,7 @@ lab(cat="C", slug="recommender-bubble", title="推薦系統怎麼推你",
 """,
  js=r"""
 var CATS5=['科技','美食','運動','娛樂八卦','國際新聞'];
-var COLORS5=['#1d6fb8','#c2622d','#3d7a3a','#b03a5b','#7a5ea8'];
+var COLORS5=['#7c3aed','#d97706','#3d7a3a','#be185d','#9333ea'];
 function updateLab(){
   var fav=parseInt(L.s('fav'),10),rounds=L.v('rounds'),explore=L.v('explore')/100;
   var w=[0.2,0.2,0.2,0.2,0.2];
@@ -1252,9 +1311,9 @@ function updateLab(){
   var informed=trust*(1-om*0.8);
   L.el('headline').textContent='生成的標題：「'+title+'」';
   L.bars('viz',[
-    {label:'點閱率 CTR',value:ctr*100,max:25,color:'#c2622d',text:L.pct(ctr,1)},
-    {label:'讀者信任度',value:trust*100,max:100,color:'#0e7c86',text:L.pct(trust,0)},
-    {label:'讀完真正理解事實',value:informed*100,max:100,color:'#0d2b45',text:L.pct(informed,0)}
+    {label:'點閱率 CTR',value:ctr*100,max:25,color:'#d97706',text:L.pct(ctr,1)},
+    {label:'讀者信任度',value:trust*100,max:100,color:'#6d28d9',text:L.pct(trust,0)},
+    {label:'讀完真正理解事實',value:informed*100,max:100,color:'#2e1065',text:L.pct(informed,0)}
   ]);
   L.el('metrics').innerHTML=
     L.metric('點閱率',L.pct(ctr,1),'煽動越強點越多')+
@@ -1298,18 +1357,18 @@ function updateLab(){
   g.clearRect(0,0,c.width,c.height);
   function drawBars(x0,yBase,w,h,base,title){
     var max=120;
-    g.fillStyle='#33475c';g.font='13px sans-serif';g.textAlign='left';
+    g.fillStyle='#3b2d5c';g.font='13px sans-serif';g.textAlign='left';
     g.fillText(title,x0,yBase-h-10);
     var bw=w/slice.length;
     slice.forEach(function(val,i){
       var bh=h*(val-base)/(max-base);
-      g.fillStyle='#c2622d';
+      g.fillStyle='#d97706';
       g.fillRect(x0+i*bw+3,yBase-bh,bw-6,bh);
-      g.fillStyle='#5a6b7c';g.textAlign='center';
+      g.fillStyle='#6b5b7a';g.textAlign='center';
       g.fillText(labels[i]+'月',x0+i*bw+bw/2,yBase+16);
     });
-    g.strokeStyle='#c9d6e0';g.beginPath();g.moveTo(x0,yBase);g.lineTo(x0+w,yBase);g.stroke();
-    g.fillStyle='#5a6b7c';g.textAlign='left';
+    g.strokeStyle='#ddd6fe';g.beginPath();g.moveTo(x0,yBase);g.lineTo(x0+w,yBase);g.stroke();
+    g.fillStyle='#6b5b7a';g.textAlign='left';
     g.fillText('軸起點 '+base,x0,yBase+34);
   }
   if(honest){
@@ -1376,7 +1435,7 @@ function updateLab(){
   var rRaw=corr(ice,drown);
   var rPartial=corr(residuals(ice,temp),residuals(drown,temp));
   var pts=ice.map(function(x,i){
-    return {x:(x+6)/12,y:(drown[i]+6)/12,c:'#c2622d',a:0.65,r:4};
+    return {x:(x+6)/12,y:(drown[i]+6)/12,c:'#d97706',a:0.65,r:4};
   });
   L.scatter('viz',pts,{xlabel:'冰淇淋銷量 →',ylabel:'溺水人數 →'});
   L.el('metrics').innerHTML=
@@ -1417,9 +1476,9 @@ function updateLab(){
   var ppv=tp/(tp+fp);
   var npv=tn/(tn+fn);
   L.bars('viz',[
-    {label:'陽性中真的有病',value:ppv*100,max:100,color:'#b03a5b',text:L.pct(ppv)},
-    {label:'陰性中真的沒病',value:npv*100,max:100,color:'#0e7c86',text:L.pct(npv,2)},
-    {label:'檢測標示準確率',value:(sens+spec)/2*100,max:100,color:'#8aa5b8',text:L.pct((sens+spec)/2)}
+    {label:'陽性中真的有病',value:ppv*100,max:100,color:'#be185d',text:L.pct(ppv)},
+    {label:'陰性中真的沒病',value:npv*100,max:100,color:'#6d28d9',text:L.pct(npv,2)},
+    {label:'檢測標示準確率',value:(sens+spec)/2*100,max:100,color:'#a78bfa',text:L.pct((sens+spec)/2)}
   ]);
   L.el('table').textContent='每 100,000 人：真的有病 '+Math.round(sick).toLocaleString()+' 人（測出陽性 '+Math.round(tp).toLocaleString()+'、漏掉 '+Math.round(fn).toLocaleString()+'）；沒病 '+Math.round(healthy).toLocaleString()+' 人（誤報陽性 '+Math.round(fp).toLocaleString()+'）。\n陽性總數 '+Math.round(tp+fp).toLocaleString()+' 人，其中真的有病只有 '+L.pct(ppv)+'。';
   L.el('metrics').innerHTML=
@@ -1472,7 +1531,7 @@ function updateLab(){
   }).sort(function(a,b){return b.score-a.score;});
   var items=scored.map(function(s,i){
     return {label:(i+1)+'. '+s.name,value:s.score,max:100,
-      color:i===0?'#c2622d':'#1d6fb8',
+      color:i===0?'#d97706':'#7c3aed',
       text:L.fmt(s.score,0)+' 分（可信度 '+s.trust+'）'};
   });
   L.bars('viz',items);
@@ -1502,7 +1561,7 @@ lab(cat="D", slug="mean-median", title="平均數的陷阱",
 </div>
 <canvas class="viz" id="viz" width="680" height="360"></canvas>
 <div class="metrics" id="metrics"></div>
-<p class="note">員工月薪約 4 萬上下（常態分布），老闆一人薪資是員工中位數的數倍。紅線＝平均、青線＝中位數。拉高倍數，看平均怎麼飛走、中位數怎麼不動。</p>
+<p class="note">員工月薪約 4 萬上下（常態分布），老闆一人薪資是員工中位數的數倍。紅線＝平均、紫線＝中位數。拉高倍數，看平均怎麼飛走、中位數怎麼不動。</p>
 """,
  js=r"""
 function updateLab(){
@@ -1527,7 +1586,7 @@ function updateLab(){
   var Lm=46,W=c.width-Lm-20,H=270;
   counts.forEach(function(cnt,i){
     var bw=W/bins,bh=H*cnt/maxC;
-    g.fillStyle='#1d6fb8';
+    g.fillStyle='#7c3aed';
     g.fillRect(Lm+i*bw+1,30+H-bh,bw-2,bh);
   });
   function vline(x,color,label){
@@ -1537,9 +1596,9 @@ function updateLab(){
     g.fillStyle=color;g.font='13px sans-serif';g.textAlign='center';
     g.fillText(label,Math.min(px,c.width-60),16);
   }
-  vline(median,'#0e7c86','中位數 '+L.fmt(median,1)+' 萬');
-  vline(mean,'#b03a5b','平均 '+L.fmt(mean,1)+' 萬');
-  g.fillStyle='#5a6b7c';g.textAlign='center';
+  vline(median,'#6d28d9','中位數 '+L.fmt(median,1)+' 萬');
+  vline(mean,'#be185d','平均 '+L.fmt(mean,1)+' 萬');
+  g.fillStyle='#6b5b7a';g.textAlign='center';
   g.fillText('月薪（萬元）→',c.width/2,30+H+26);
   L.el('metrics').innerHTML=
     L.metric('平均月薪',L.fmt(mean,1)+' 萬','被老闆一人拉高')+
@@ -1584,9 +1643,9 @@ function updateLab(){
   if(anonSet>=50)uniqueProb=0.001;
   else if(anonSet>=5)uniqueProb=1/anonSet*0.6;
   L.bars('viz',[
-    {label:'資料庫人數（log）',value:Math.log10(pop),max:6,color:'#8aa5b8',text:pop.toLocaleString()+' 人'},
-    {label:'欄位組合數（log）',value:Math.log10(combos),max:11,color:'#c2622d',text:combos.toLocaleString()+' 種'},
-    {label:'匿名集合大小',value:Math.min(100,anonSet),max:100,color:anonSet<5?'#b03a5b':'#0e7c86',
+    {label:'資料庫人數（log）',value:Math.log10(pop),max:6,color:'#a78bfa',text:pop.toLocaleString()+' 人'},
+    {label:'欄位組合數（log）',value:Math.log10(combos),max:11,color:'#d97706',text:combos.toLocaleString()+' 種'},
+    {label:'匿名集合大小',value:Math.min(100,anonSet),max:100,color:anonSet<5?'#be185d':'#6d28d9',
       text:anonSet>=100?'100+ 人':L.fmt(anonSet,1)+' 人'}
   ]);
   L.el('metrics').innerHTML=
@@ -1627,12 +1686,12 @@ function updateLab(){
   var thr=L.v('thr'),gap=L.v('gap')/100;
   var a=groupStats(thr,0.5+gap/2),b=groupStats(thr,0.5-gap/2);
   L.bars('viz',[
-    {label:'甲族群核准率',value:a.approve*100,max:100,color:'#0e7c86',text:L.pct(a.approve,0)},
-    {label:'乙族群核准率',value:b.approve*100,max:100,color:'#c2622d',text:L.pct(b.approve,0)},
-    {label:'甲：核准後真還款',value:a.ppv*100,max:100,color:'#0e7c86',text:L.pct(a.ppv,0)},
-    {label:'乙：核准後真還款',value:b.ppv*100,max:100,color:'#c2622d',text:L.pct(b.ppv,0)},
-    {label:'甲：會還卻被拒',value:(1-a.tpr)*100,max:100,color:'#8aa5b8',text:L.pct(1-a.tpr,0)},
-    {label:'乙：會還卻被拒',value:(1-b.tpr)*100,max:100,color:'#5a6b7c',text:L.pct(1-b.tpr,0)}
+    {label:'甲族群核准率',value:a.approve*100,max:100,color:'#6d28d9',text:L.pct(a.approve,0)},
+    {label:'乙族群核准率',value:b.approve*100,max:100,color:'#d97706',text:L.pct(b.approve,0)},
+    {label:'甲：核准後真還款',value:a.ppv*100,max:100,color:'#6d28d9',text:L.pct(a.ppv,0)},
+    {label:'乙：核准後真還款',value:b.ppv*100,max:100,color:'#d97706',text:L.pct(b.ppv,0)},
+    {label:'甲：會還卻被拒',value:(1-a.tpr)*100,max:100,color:'#a78bfa',text:L.pct(1-a.tpr,0)},
+    {label:'乙：會還卻被拒',value:(1-b.tpr)*100,max:100,color:'#6b5b7a',text:L.pct(1-b.tpr,0)}
   ]);
   L.el('metrics').innerHTML=
     L.metric('核准率差距',L.fmt(Math.abs(a.approve-b.approve)*100,1)+' 個百分點','結果平等指標')+
@@ -1672,8 +1731,8 @@ function updateLab(){
     frrCurve.push([t*100,L.cdf((t-0.82)/0.09)*100]);
   }
   L.lines('viz',[
-    {pts:farCurve,color:'#b03a5b',label:'誤認率 FAR',lx:0,ly:0},
-    {pts:frrCurve,color:'#1d6fb8',label:'漏認率 FRR',lx:110,ly:0}
+    {pts:farCurve,color:'#be185d',label:'誤認率 FAR',lx:0,ly:0},
+    {pts:frrCurve,color:'#7c3aed',label:'漏認率 FRR',lx:110,ly:0}
   ],{xmax:100,ymax:60,markerX:thr*100,xlabel:'相似度門檻（×100）',ydec:0});
   L.el('metrics').innerHTML=
     L.metric('誤認率 FAR',L.pct(far,3),'他人被認成本人')+
@@ -1722,8 +1781,8 @@ function updateLab(){
   var legalRisk=Math.min(98,sc.base+amount*0.45);
   var integrityRisk=Math.max(3,(sc.base*0.7+amount*0.3)*(cite?0.35:1));
   L.bars('viz',[
-    {label:'法律風險（簡化模型）',value:legalRisk,max:100,color:'#b03a5b',text:L.fmt(legalRisk,0)+' / 100'},
-    {label:'誠信／標示風險',value:integrityRisk,max:100,color:'#c2622d',text:L.fmt(integrityRisk,0)+' / 100'}
+    {label:'法律風險（簡化模型）',value:legalRisk,max:100,color:'#be185d',text:L.fmt(legalRisk,0)+' / 100'},
+    {label:'誠信／標示風險',value:integrityRisk,max:100,color:'#d97706',text:L.fmt(integrityRisk,0)+' / 100'}
   ]);
   L.el('advice').textContent=sc.advice+(cite?'':'\n目前未標示：加上 AI 使用與來源標示，可大幅降低誠信風險。');
   L.el('metrics').innerHTML=
@@ -1771,8 +1830,8 @@ function updateLab(){
   else{level='不可用';advice='AI 已取代這份作業要評量的核心能力，即使揭露也不符合學習目的。';}
   var score=Math.round((1-replaced)*100);
   L.bars('viz',[
-    {label:'AI 參與程度',value:inv*100,max:100,color:'#1d6fb8',text:L.pct(inv,0)},
-    {label:'評量目的被取代',value:replaced*100,max:100,color:'#b03a5b',text:L.pct(replaced,0)},
+    {label:'AI 參與程度',value:inv*100,max:100,color:'#7c3aed',text:L.pct(inv,0)},
+    {label:'評量目的被取代',value:replaced*100,max:100,color:'#be185d',text:L.pct(replaced,0)},
     {label:'你的實際貢獻',value:score,max:100,color:'#3d7a3a',text:score+' / 100'}
   ]);
   L.el('verdict').textContent='分級：'+level+'。'+advice;
@@ -1910,12 +1969,12 @@ function updateLab(){
   g.font='13px sans-serif';
   steps.forEach(function(s,i){
     var y=18+i*rowH;
-    g.fillStyle='#33475c';g.textAlign='right';
+    g.fillStyle='#3b2d5c';g.textAlign='right';
     g.fillText(s.n,Lm-8,y+20);
-    g.fillStyle='#e6eef3';g.fillRect(Lm,y,W,24);
-    g.fillStyle=i===steps.length-1?'#b03a5b':'#3d7a3a';
+    g.fillStyle='#ede9fe';g.fillRect(Lm,y,W,24);
+    g.fillStyle=i===steps.length-1?'#be185d':'#3d7a3a';
     g.fillRect(Lm+W*start[i]/total,y,W*(s.t+check)/total,24);
-    g.fillStyle='#14202e';g.textAlign='left';
+    g.fillStyle='#241533';g.textAlign='left';
     g.fillText((s.t+check)+' 分',Lm+W*end[i]/total+6,y+17);
   });
   L.el('metrics').innerHTML=
@@ -1961,8 +2020,8 @@ function updateLab(){
   var hours=rounds*(0.5+cx*0.4);
   L.bars('viz',[
     {label:'規格完整度',value:score*100,max:100,color:'#3d7a3a',text:L.pct(score,0)},
-    {label:'一次合格率',value:pass*100,max:100,color:'#0e7c86',text:L.pct(pass,0)},
-    {label:'預期來回次數',value:Math.min(rounds,10),max:10,color:'#c2622d',text:L.fmt(rounds,1)+' 次'}
+    {label:'一次合格率',value:pass*100,max:100,color:'#6d28d9',text:L.pct(pass,0)},
+    {label:'預期來回次數',value:Math.min(rounds,10),max:10,color:'#d97706',text:L.fmt(rounds,1)+' 次'}
   ]);
   L.el('metrics').innerHTML=
     L.metric('一次合格率',L.pct(pass,0),'複雜度 '+cx+' 時')+
@@ -2008,7 +2067,7 @@ var TASKS=[
  {name:'行程規劃＋核對',base:[58,45,90,70],sizeEffect:[-6,0,-2,-2]}
 ];
 var TOOLS=['純 LLM 裸答','LLM＋計算機','LLM＋搜尋','LLM＋寫程式執行'];
-var COLORS=['#8aa5b8','#1d6fb8','#0e7c86','#3d7a3a'];
+var COLORS=['#a78bfa','#7c3aed','#6d28d9','#3d7a3a'];
 function updateLab(){
   var task=TASKS[parseInt(L.s('task'),10)];
   var sizeLog=L.v('size'),need=L.v('acc');
@@ -2059,7 +2118,7 @@ function updateLab(){
     withCheck.push([n,Math.pow(1-err*(1-catchRate),n)*100]);
   }
   L.lines('viz',[
-    {pts:noCheck,color:'#b03a5b',label:'無 check',lx:0,ly:0},
+    {pts:noCheck,color:'#be185d',label:'無 check',lx:0,ly:0},
     {pts:withCheck,color:'#3d7a3a',label:'有 check',lx:80,ly:0}
   ],{xmax:40,ymax:100,markerX:steps,xlabel:'任務步數',ydec:0});
   var pNo=Math.pow(1-err,steps),pYes=Math.pow(1-err*(1-catchRate),steps);
@@ -2108,11 +2167,11 @@ function updateLab(){
   else if(riskScore<60){level='自動執行＋異常時核准';advice='一般情況自動跑，金額或對象異常時才跳人工確認。';}
   else{level='每筆人工核准';advice='金額大或不可逆（付款、寄信、刪除），執行前必須有人看過具體內容。';}
   L.bars('viz',[
-    {label:'無核准每日期望損失',value:Math.log10(lossNoGate+1),max:7,color:'#b03a5b',
+    {label:'無核准每日期望損失',value:Math.log10(lossNoGate+1),max:7,color:'#be185d',
       text:'NT$ '+Math.round(lossNoGate).toLocaleString()},
     {label:'有核准每日期望損失',value:Math.log10(lossGate+1),max:7,color:'#3d7a3a',
       text:'NT$ '+Math.round(lossGate).toLocaleString()},
-    {label:'風險分數',value:riskScore,max:100,color:'#c2622d',text:L.fmt(riskScore,0)+' / 100'}
+    {label:'風險分數',value:riskScore,max:100,color:'#d97706',text:L.fmt(riskScore,0)+' / 100'}
   ]);
   L.el('gate').textContent='建議閘門：'+level+'。'+advice;
   L.el('metrics').innerHTML=
@@ -2146,8 +2205,8 @@ lab(cat="F", slug="cost-speed-quality", title="成本×速度×品質",
 """,
  js=r"""
 var MODELS=[
- {name:'小模型',price:0.06,latency:0.6,skill:2.2,color:'#8aa5b8'},
- {name:'中模型',price:0.45,latency:2.2,skill:3.6,color:'#1d6fb8'},
+ {name:'小模型',price:0.06,latency:0.6,skill:2.2,color:'#a78bfa'},
+ {name:'中模型',price:0.45,latency:2.2,skill:3.6,color:'#7c3aed'},
  {name:'大模型',price:2.8,latency:6.5,skill:4.7,color:'#3d7a3a'}
 ];
 function updateLab(){
@@ -2176,6 +2235,335 @@ function updateLab(){
 L.init(updateLab);
 """)
 
+# ============ 重要論文脈絡（24 篇，故事先行、白話、非學術站） ============
+# 原文連結皆經查證（arXiv / DOI / 會議論文集頁）；圖為自製 inline SVG 示意，不使用論文圖文。
+ERAS = [
+("醞釀", "2000–2011", "#7c6aae",
+"機器到底能不能自己從資料裡學？",
+"這十多年，神經網路還不是主流，算力與資料都有限。少數研究者先把地基打好：怎麼讓一群弱判斷合起來變強、怎麼讓詞有位置、怎麼把深網路練得動，還有——先準備一座夠大的題庫。後面的爆發，站在這些準備上。"),
+("爆發", "2012–2016", "#6d28d9",
+"深網路配上大資料與 GPU，會發生什麼事？",
+"2012 年影像辨識被深網路大幅領先，整個領域的信心翻轉。接著詞向量、生成對抗、注意力、超深網路與 AlphaGo 接連出現：機器不只會分類，還開始會生成、會對焦、會下棋。"),
+("語言", "2017–2020", "#9333ea",
+"只靠注意力，能不能把語言學好？",
+"Transformer 把注意力變成主架構，預訓練再微調成為常態，模型越做越大、能力出現跳躍。同一時期，批判的聲音也進場：辨識系統對不同人準不準、大模型背後誰在付代價——這條線和技術線一樣重要。"),
+("大眾", "2021–2022", "#c026d3",
+"AI 怎麼走出實驗室，變成人人能用的工具？",
+"圖文對齊、蛋白質結構、聽人話的助理、文字生圖——AI 從「研究成果」變成「日常產品」。能力變強的同時，鸚鵡學舌式的批評提醒大家：會說話，不等於懂意思。"),
+("開源、代理與算帳", "2023–", "#be185d",
+"模型開放出來之後，誰都能玩，帳怎麼算？",
+"開源權重讓中小團隊與學生也能在本機跑大模型，看圖說話的多模態助理跟著普及。對齊方法也變便宜了：不用複雜的強化學習流程，也能教模型偏好哪種回答。開放帶來速度，也帶來新的責任問題。"),
+]
+ERA = {i: e for i, e in enumerate(ERAS)}
+
+PAPERS = []
+def paper(**kw):
+    PAPERS.append(kw)
+
+paper(era=0, slug="random-forests", year=2001, nick="為什麼一群笨樹投票，反而更準？",
+en="Random Forests", authors="Leo Breiman", venue="Machine Learning 期刊",
+url="https://doi.org/10.1023/A:1010933404324", level="入門", icon="trees",
+one="很多棵各自有點隨機的決策樹一起投票，往往比一棵精心調好的樹更穩。",
+stuck="單一決策樹很容易把訓練資料的怪癖背下來：換一批資料，判斷就翻盤。當年大家想要的是一個不用細調、拿來就能用的強分類器。",
+insight="與其養一棵完美的樹，不如種一整片各自看不同資料、問不同問題的樹，再投票。",
+metaphor="像班會表決：每個人只看過一部分資訊、立場略有不同，合起來的決定反而比班長一個人拍板更不容易出錯。",
+world="隨機森林後來成為表格資料的常備工具，至今仍是很多實務問題的第一個基準。它也留下一個觀念：多個不完美的判斷，只要錯誤不要太同步，合起來可以很可靠。",
+labs=["draw-decision-boundary", "feature-selection"])
+paper(era=0, slug="neural-language-model", year=2003, nick="詞為什麼要有「位置」？",
+en="A Neural Probabilistic Language Model", authors="Yoshua Bengio、Réjean Ducharme、Pascal Vincent、Christian Jauvin",
+venue="Journal of Machine Learning Research", url="https://jmlr.csail.mit.edu/papers/volume3/tmp/bengio03a.pdf",
+level="進階", icon="dots",
+one="讓每個詞變成一串數字座標，意思相近的詞自然靠在一起，模型才學得會沒見過的句子。",
+stuck="傳統語言模型數的是「這個詞組出現過幾次」。沒出現過的組合就給零機率，可是語言的組合多到數不完，模型永遠在遇到沒見過的句子。",
+insight="先給每個詞一個可學習的位置（向量），再用神經網路預測下一個詞；學位置和學預測同時進行。",
+metaphor="像幫全班排座位：個性相近的人坐得近，老師光看座位圖，就能猜誰跟誰會一起行動。",
+world="「詞向量」這個想法後來被 word2vec 普及，再一路長成今天所有語言模型的 embedding 層。2003 年這篇證明了：神經網路學語言，可以贏過當時的統計方法。",
+labs=["next-token-prediction", "token-cost"])
+paper(era=0, slug="reducing-dimensionality-2006", year=2006, nick="深網路為什麼以前練不動？",
+en="Reducing the Dimensionality of Data with Neural Networks",
+authors="Geoffrey E. Hinton、Ruslan R. Salakhutdinov", venue="Science 期刊",
+url="https://doi.org/10.1126/science.1127647", level="進階", icon="funnel",
+one="先一層一層預訓練，再整體微調，深層神經網路終於練得起來。",
+stuck="多層神經網路的想法早就有了，但層數一深就練不動：訊號傳到前面幾層幾乎消失，網路學不到東西。很多人因此放棄深網路。",
+insight="先教網路把資料壓縮成短碼、再還原回來（自動編碼器），用這種逐層預訓練給深網路一個好的起點。",
+metaphor="像學鋼琴先練音階再彈整首曲子：先把每一層的基本功練好，合起來才不會垮。",
+world="這篇常被視為深度學習重新出發的訊號之一。它的重要性不在壓縮本身，而是證明了「深」這條路走得通——後來方法換了，信心留下來了。",
+labs=["feature-selection", "resolution-recognition"])
+paper(era=0, slug="imagenet", year=2009, nick="為什麼先蓋題庫，比發明模型重要？",
+en="ImageNet: A Large-Scale Hierarchical Image Database",
+authors="Jia Deng、Wei Dong、Richard Socher、Li-Jia Li、Kai Li、Li Fei-Fei",
+venue="CVPR 2009", url="https://doi.org/10.1109/CVPR.2009.5206848", level="入門", icon="grid",
+one="沒有新模型，先花大力氣蒐集並標好上百萬張圖片——資料本身就是貢獻。",
+stuck="影像辨識的研究各用各的小資料集，幾千張圖就發論文。模型在小題庫上看起來很準，遇到真實世界的雜亂照片就垮，也沒人知道到底進步了多少。",
+insight="用網路圖片加群眾標註，做出規模大一個量級、分類有階層的影像資料庫，並辦公開競賽讓所有人用同一把尺量。",
+metaphor="像先蓋一座全國統一的考場、印好題庫，再邀所有補習班來考試——誰的方法好，成績單說話。",
+world="ImageNet 競賽成了 2010 年代影像研究的擂台，2012 年 AlexNet 就是在這裡大幅領先。先有大題庫，才量得出大進步，這個順序很重要。",
+labs=["training-data-bias", "label-noise"])
+paper(era=1, slug="alexnet", year=2012, nick="2012 年，機器看圖為什麼突然大躍進？",
+en="ImageNet Classification with Deep Convolutional Neural Networks",
+authors="Alex Krizhevsky、Ilya Sutskever、Geoffrey E. Hinton", venue="NeurIPS 2012",
+url="https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks",
+level="入門", icon="layers",
+one="大資料＋GPU＋深卷積網路，在影像競賽把錯誤率一次壓低一大截。",
+stuck="影像辨識長期靠人工設計特徵：專家先想好「邊、角、紋理怎麼量」，模型再分類。進步一年擠一點，大家以為這就是天花板。",
+insight="不手工設計特徵，讓深卷積網路自己從上百萬張圖裡學，並用 GPU 把訓練算力拉上來。",
+metaphor="像與其教學生背一百條辨認鳥類的口訣，不如給他看一百萬張鳥的照片，讓他自己長出眼力。",
+world="2012 年競賽的差距大到讓整個領域轉向：研究經費、人才與 GPU 採購都跟著改。深度學習從「少數人的堅持」變成主流，這一仗是轉捩點。",
+labs=["resolution-recognition", "training-data-bias"])
+paper(era=1, slug="word2vec", year=2013, nick="詞義為什麼能變成方向？",
+en="Efficient Estimation of Word Representations in Vector Space",
+authors="Tomas Mikolov、Kai Chen、Greg Corrado、Jeffrey Dean", venue="ICLR 2013（arXiv 2013）",
+url="https://arxiv.org/abs/1301.3781", level="入門", icon="arrow",
+one="用簡單快速的方法把詞變成向量，意思的關係變成空間裡的方向。",
+stuck="2003 年的詞向量想法很好，但訓練慢、難普及。大家需要一個便宜到能在普通電腦上、對著海量文字跑完的方法。",
+insight="把任務簡化成「用周邊詞猜中心詞」之類的小遊戲，模型被迫把常一起出現的詞放得近。",
+metaphor="像看一個人的朋友圈猜他的個性：常跟「海邊、游泳、貝殼」一起出現的詞，多半跟夏天有關。",
+world="word2vec 讓 embedding 變成日常工具，搜尋、推薦、翻譯都用上。它也示範了：方法夠簡單夠快，影響力可以比複雜方法更大。",
+labs=["next-token-prediction", "token-cost"])
+paper(era=1, slug="gan", year=2014, nick="造假者和鑑定師對練，會發生什麼事？",
+en="Generative Adversarial Networks",
+authors="Ian J. Goodfellow 等", venue="NeurIPS 2014（arXiv 2014）",
+url="https://arxiv.org/abs/1406.2661", level="進階", icon="versus",
+one="一個網路負責造假、一個負責抓假，互相逼對方變強。",
+stuck="讓模型「生成」像真的資料很難：直接教它背分佈的數學太複雜，生成的東西總是糊糊的、不像樣。",
+insight="不直接定義什麼叫像，把問題變成對抗遊戲：生成器想騙過判別器，判別器想抓出假貨，兩邊一起進步。",
+metaphor="像假鈔集團和驗鈔員互相進化：驗鈔員越厲害，假鈔就做得越真；假鈔越真，驗鈔員被迫再升級。",
+world="GAN 讓影像生成第一次看起來像回事，後來的人臉生成、影像修復都受它影響。它也提前示警：造假的成本會越來越低，查證要跟上。",
+labs=["deepfake-verification", "hallucination-check"])
+paper(era=1, slug="attention-bahdanau", year=2014, nick="翻譯時，機器為什麼要回頭看？",
+en="Neural Machine Translation by Jointly Learning to Align and Translate",
+authors="Dzmitry Bahdanau、Kyunghyun Cho、Yoshua Bengio", venue="ICLR 2015（arXiv 2014）",
+url="https://arxiv.org/abs/1409.0473", level="進階", icon="focus",
+one="翻譯每個詞時，讓模型自己決定要回頭看原文的哪幾個詞。",
+stuck="當時的翻譯模型要把整句原文壓成一串固定長度的數字，再從這串數字翻出譯文。句子一長，開頭的資訊就被擠掉，翻譯開始漏東漏西。",
+insight="不要只靠壓縮後的那一串數字；每翻一個詞，就即時計算原文每個位置該看多重，動態組出需要的資訊。",
+metaphor="像同聲傳譯員邊聽邊翻，眼睛隨時掃回講稿的對應段落，而不是先把整篇背下來再開口。",
+world="這就是注意力機制的起點。三年後 Transformer 把它放大成整個架構，今天的大型語言模型，骨子裡還是這個「回頭看」的動作。",
+labs=["context-window", "next-token-prediction"])
+paper(era=1, slug="resnet", year=2015, nick="網路越深為什麼反而越差？給它一條捷徑呢？",
+en="Deep Residual Learning for Image Recognition",
+authors="Kaiming He、Xiangyu Zhang、Shaoqing Ren、Jian Sun", venue="CVPR 2016（arXiv 2015）",
+url="https://arxiv.org/abs/1512.03385", level="進階", icon="shortcut",
+one="每層只學「要改多少」，原來的訊號走捷徑直達，深到上百層也練得動。",
+stuck="網路越深理論上越強，實際上卻越練越差——不是過擬合，是連訓練本身都失敗。加層數反而退步，讓人不敢再深下去。",
+insight="在每組層旁邊加一條捷徑把輸入直接送到輸出，層只要學修正量；學不好時至少能學成「不修正」，不會比淺網路差。",
+metaphor="像改作文：與其整篇重寫，不如在原稿上用紅筆改幾處。原稿走捷徑保留下來，修改只負責變好。",
+world="ResNet 讓上百層的網路成為常態，捷徑（殘差連接）後來進了 Transformer 與幾乎所有深模型。它解決的是「深」本身的訓練問題。",
+labs=["overfitting", "draw-decision-boundary"])
+paper(era=1, slug="alphago", year=2016, nick="機器為什麼下得贏圍棋高手？",
+en="Mastering the Game of Go with Deep Neural Networks and Tree Search",
+authors="David Silver 等（Google DeepMind）", venue="Nature 期刊",
+url="https://doi.org/10.1038/nature16961", level="入門", icon="board",
+one="深網路學棋感、搜尋算後續，合起來擊敗職業棋手。",
+stuck="圍棋的可能局面多到無法硬算，專家普遍認為機器要贏職業棋手還要很多年。傳統搜尋加人工評估函數，在圍棋上一直差一截。",
+insight="用深網路同時學兩件事：這盤棋誰佔優（價值）、下一步大概下哪（策略），再用樹搜尋把兩者結合起來推演。",
+metaphor="像一位棋手同時有直覺和計算：直覺先挑出值得看的幾手，計算再往深處驗證，而不是每手都算到底。",
+world="2016 年對李世乭的五番棋讓全世界看見 AI 的進展，圍棋界的下法也被重新檢視。它示範了深學習加搜尋的組合，後來延伸到更多決策問題。",
+labs=["agent-loop", "tool-selection"])
+paper(era=2, slug="transformer", year=2017, nick="為什麼機器突然讀得懂長文章？",
+en="Attention Is All You Need",
+authors="Ashish Vaswani 等", venue="NeurIPS 2017（arXiv 2017）",
+url="https://arxiv.org/abs/1706.03762", level="進階", icon="focus",
+one="拿掉循序處理，整句話同時互相對焦，訓練快得多、也放大得起來。",
+stuck="處理語言的主流模型要一個詞一個詞依序讀，慢，而且長距離的關係容易遺失。想用更多算力平行加速，架構本身卻卡住。",
+insight="只用注意力：每個詞直接和句中所有詞計算關聯，全部位置可以同時處理。",
+metaphor="像開會時全桌人同時聽見彼此，而不是傳話筒一個一個傳——誰跟誰有關，一眼掃完。",
+world="Transformer 成為之後幾乎所有大型語言模型的骨架，也擴散到影像與多模態。標題說「注意力就夠了」，後來的發展大致站在這句話上。",
+labs=["context-window", "next-token-prediction"])
+paper(era=2, slug="bert", year=2018, nick="先讀遍天下，再學專長——為什麼有效？",
+en="BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+authors="Jacob Devlin、Ming-Wei Chang、Kenton Lee、Kristina Toutanova",
+venue="NAACL-HLT 2019（arXiv 2018）", url="https://arxiv.org/abs/1810.04805",
+level="進階", icon="book",
+one="先用遮字填空讓模型讀大量文字打底，再針對任務微調，一招通吃很多語言任務。",
+stuck="每個語言任務都要從零訓練一個模型，標註資料又少又貴。模型學到的語言知識沒辦法在任務之間共用。",
+insight="預訓練階段遮住一些詞讓模型猜，逼它同時看左右文理解語意；之後每個任務只要在這個底子上微調。",
+metaphor="像先讓學生廣泛閱讀打好語文底子，之後考閱讀測驗、寫摘要、改錯字，都不用從認字教起。",
+world="「預訓練＋微調」成為語言模型的標準流程，搜尋引擎也用上 BERT 理解查詢。後來的 GPT 路線不同，但打底再專精的觀念是共通的。",
+labs=["next-token-prediction", "search-ranking"])
+paper(era=2, slug="gender-shades", year=2018, nick="為什麼人臉辨識對某些人不公平？",
+en="Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification",
+authors="Joy Buolamwini、Timnit Gebru", venue="FAccT 2018（PMLR 論文集）",
+url="https://proceedings.mlr.press/v81/buolamwini18a.html", level="入門", icon="faces",
+one="商用性別分類系統對深膚色女性的錯誤率，遠高於淺膚色男性——平均準確率把這件事藏起來了。",
+stuck="廠商宣稱系統「準確率很高」，但沒人公開檢查：對誰準、對誰不準？測試資料本身如果偏向某一群人，成績單就看不出問題。",
+insight="自己建立膚色與性別交叉分組的測試集，逐組量錯誤率，差距就現形了。",
+metaphor="像藥廠只公布平均療效，卻不說對某個族群幾乎無效——平均數可以把傷害藏得很好。",
+world="這篇是批判線的代表：它逼產業正視訓練資料與測試資料的代表性，之後多家廠商改進並公開分組成績。提醒讀者：看到準確率，先問「對誰的準確率」。",
+labs=["face-recognition-threshold", "fairness-metrics"])
+paper(era=2, slug="scaling-laws", year=2020, nick="模型變大，變強多少能先算出來嗎？",
+en="Scaling Laws for Neural Language Models",
+authors="Jared Kaplan 等", venue="arXiv 2020",
+url="https://arxiv.org/abs/2001.08361", level="進階", icon="curve",
+one="模型、資料、算力變大時，語言模型的表現以可預測的規律變好。",
+stuck="做大模型像下注：花十倍的錢訓練，會好多少？沒人說得準，預算決策只能靠感覺。",
+insight="系統地量測不同規模下的表現，發現誤差隨規模平滑下降，規律穩定到可以外推預測。",
+metaphor="像知道跑者每多練一個月能快幾秒，教練就能排訓練計畫，而不是盲目加量。",
+world="這條規律讓「把模型做大」從賭注變成工程決策，也點燃了算力競賽。後來研究修正了配比（資料要跟著變多），但可預測性這個核心留了下來。",
+labs=["cost-speed-quality", "token-cost"])
+paper(era=2, slug="gpt3", year=2020, nick="給幾個例子，AI 為什麼就會做新任務？",
+en="Language Models are Few-Shot Learners",
+authors="Tom B. Brown 等", venue="NeurIPS 2020（arXiv 2020）",
+url="https://arxiv.org/abs/2005.14165", level="入門", icon="chat",
+one="模型大到一個程度後，只要在 prompt 裡給幾個例子，它就能做沒專門訓練過的任務。",
+stuck="過去要模型做新任務，就得蒐集標註資料重新微調。任務千百種，逐一微調的成本高到不切實際。",
+insight="把模型放大到前所未有的規模後發現：任務說明和範例直接寫進輸入裡，模型就能照著做，不必更新參數。",
+metaphor="像一位讀過很多書的助理：不用送他去上課，你示範兩次格式，他就照著辦。",
+world="GPT-3 讓「寫 prompt」變成一種技能，也讓大眾第一次摸到大型語言模型的能力與毛病：會接話、會犯錯、需要查證。後來的聊天助理站在這條路上。",
+labs=["prompt-specificity", "temperature-sampling"])
+paper(era=2, slug="ddpm", year=2020, nick="從一團噪點，怎麼洗出一張圖？",
+en="Denoising Diffusion Probabilistic Models",
+authors="Jonathan Ho、Ajay Jain、Pieter Abbeel", venue="NeurIPS 2020（arXiv 2020）",
+url="https://arxiv.org/abs/2006.11239", level="進階", icon="noise",
+one="先學會一步步把圖弄糊，再反過來一步步去噪，噪點就能洗成一張圖。",
+stuck="GAN 生成的圖好但訓練不穩、容易只生成少數幾種樣子。大家想要訓練穩定、品質又好的生成方法。",
+insight="把生成拆成很多小步：每一步只去掉一點點噪點，模型學這個小任務學得很穩，串起來就從純噪點走到完整圖片。",
+metaphor="像修復一張被雪花干擾的照片：一次清一點、清很多次，最後畫面浮現出來。",
+world="擴散成為影像生成的主流路線，後來的文字生圖工具多半建立在它之上。代價是生成要跑很多步，速度與成本變成新的課題。",
+labs=["deepfake-verification", "resolution-recognition"])
+paper(era=3, slug="clip", year=2021, nick="圖和文為什麼能放進同一個座標系？",
+en="Learning Transferable Visual Models From Natural Language Supervision",
+authors="Alec Radford 等", venue="ICML 2021（arXiv 2021）",
+url="https://arxiv.org/abs/2103.00020", level="進階", icon="align",
+one="用網路上圖文成對的資料訓練，讓圖片和文字落進同一個座標系。",
+stuck="影像模型要認新類別就得蒐集標註圖重訓；人類用一句話就能描述新東西，模型卻被固定類別綁死。",
+insight="拿大量「圖片＋說明文字」配對來學對齊：配對的圖文拉近、不配對的推遠。之後給文字描述，就能找圖、分類沒訓練過的類別。",
+metaphor="像圖書館員把每張照片和它的說明卡放在同一個櫃子裡，之後你念說明，他就抽得出照片。",
+world="CLIP 成為多模態的基礎零件：文字生圖用它理解 prompt，看圖說話的模型用它當眼睛。它也提醒：網路資料的偏見會一起被學進去。",
+labs=["resolution-recognition", "search-ranking"])
+paper(era=3, slug="alphafold2", year=2021, nick="蛋白質的形狀，為什麼 AI 猜得出來？",
+en="Highly Accurate Protein Structure Prediction with AlphaFold",
+authors="John Jumper 等（DeepMind）", venue="Nature 期刊",
+url="https://doi.org/10.1038/s41586-021-03819-2", level="入門", icon="fold",
+one="給蛋白質的胺基酸序列，模型預測出它的三維形狀，準到接近實驗量測。",
+stuck="蛋白質的功能取決於摺成的形狀，但用實驗解一個結構可能要花上數月到數年。序列資料很多，結構資料很少，生物學被這道牆擋了五十年。",
+insight="把注意力架構用在序列與結構的關係上，讓模型從已知結構與演化資訊中，學會推測形狀。",
+metaphor="像只看一條項鍊的珠子順序，就猜出它打結後的三維形狀——而且猜得跟實測幾乎一樣。",
+world="AlphaFold2 之後，預測結構大量公開，藥物與生物研究的工作方式被改寫。它示範了 AI 在科學問題上的價值，也示範了驗證的重要：成績是在公開競賽與實驗對照下成立的。",
+labs=["data-leakage", "hallucination-check"])
+paper(era=3, slug="stochastic-parrots", year=2021, nick="會說話，為什麼不等於懂？",
+en="On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?",
+authors="Emily M. Bender、Timnit Gebru、Angelina McMillan-Major、Shmargaret Shmitchell",
+venue="FAccT 2021（ACM）", url="https://doi.org/10.1145/3442188.3445922", level="入門", icon="parrot",
+one="大型語言模型像鸚鵡學舌：拼湊看過的語言形式，卻沒有在指涉任何意義——而代價由誰付，要算清楚。",
+stuck="模型越做越大，討論卻多半只談能力。訓練的能源與金錢成本、資料裡的偏見、被流利文字誤導的風險，缺乏系統性的檢視。",
+insight="把問題攤開來算：資料從哪來、代表誰、成本多少、流利的輸出如何讓人高估理解。這篇不提出新模型，提出的是算帳的方法。",
+metaphor="鸚鵡能把「我愛你」說得字正腔圓，但你不會因此相信它懂愛——流利和理解是兩回事。",
+world="「隨機鸚鵡」成為討論語言模型時繞不開的詞，也引發產業內的公開爭議。提醒讀者：用得越順手，越要記得它是在接話，不是在負責。",
+labs=["hallucination-check", "training-data-bias"])
+paper(era=3, slug="instructgpt", year=2022, nick="AI 很會接話，為什麼還要教它聽人話？",
+en="Training Language Models to Follow Instructions with Human Feedback",
+authors="Long Ouyang 等", venue="NeurIPS 2022（arXiv 2022）",
+url="https://arxiv.org/abs/2203.02155", level="進階", icon="thumbs",
+one="用人類對回答的排序來微調模型，模型變得更聽指令、更少胡言亂語。",
+stuck="GPT-3 很會接話，但不聽話：你問問題，它可能續寫更多問題；你給指令，它可能答非所問。能力有了，行為卻不合用。",
+insight="先收集人類示範的回答微調，再讓人類替多個回答排序、訓練獎勵模型，用強化學習把模型往「人偏好的回答」推。",
+metaphor="像訓練客服人員：先看範例，再由主管逐通電話打分數，久了就知道什麼樣的回答才算幫上忙。",
+world="這套人類回饋流程成為聊天助理的標準配備。它的限制也很清楚：人類排序的品質與偏見，會直接變成模型的行為。",
+labs=["human-approval-gates", "prompt-specificity"])
+paper(era=3, slug="latent-diffusion", year=2022, nick="文字生圖為什麼突然跑得起、玩得起？",
+en="High-Resolution Image Synthesis with Latent Diffusion Models",
+authors="Robin Rombach、Andreas Blattmann、Dominik Lorenz、Patrick Esser、Björn Ommer",
+venue="CVPR 2022（arXiv 2021）", url="https://arxiv.org/abs/2112.10752",
+level="進階", icon="noise",
+one="先把圖壓縮到小得多的潛在空間再做擴散，文字生圖便宜到一般人跑得起。",
+stuck="擴散模型品質好，但直接在高解析度像素上一步步去噪，算力貴到只有大公司玩得起。",
+insight="先用自動編碼器把圖壓成精簡的潛在表示，擴散在小空間裡進行，最後再解碼回圖片；文字條件也接進來引導生成。",
+metaphor="像先把大行李壓縮打包再搬運，到目的地再打開——搬的過程輕鬆很多，東西還是一樣的。",
+world="這條路線後來成為 Stable Diffusion 等工具的基礎，文字生圖從實驗室走進大眾電腦。便宜也帶來濫用問題：假圖的生產成本一起降下來了。",
+labs=["deepfake-verification", "copyright-citation"])
+paper(era=4, slug="llama", year=2023, nick="權重公開之後，發生了什麼事？",
+en="LLaMA: Open and Efficient Foundation Language Models",
+authors="Hugo Touvron 等（Meta）", venue="arXiv 2023",
+url="https://arxiv.org/abs/2302.13971", level="進階", icon="open",
+one="用公開資料訓練、把權重釋出給研究社群，中小模型也能打得有聲有色。",
+stuck="最強的語言模型都在大公司手裡，外界只能透過 API 使用，無法檢視、無法在本機跑、研究也受制於人。",
+insight="證明用公開資料、把訓練配比調好，較小的模型可以達到過去大模型的表現，並把權重開放出來。",
+metaphor="像把食譜和半成品一起公開：各家廚房都能接著改良，進步的速度突然變快。",
+world="權重釋出後，開源社群在幾個月內長出大量衍生模型與工具，本機跑大模型變成常態。開放的另一面是濫用防線變薄，這個帳至今還在算。",
+labs=["cost-speed-quality", "token-cost"])
+paper(era=4, slug="llava", year=2023, nick="語言模型為什麼能看圖說話？",
+en="Visual Instruction Tuning",
+authors="Haotian Liu、Chunyuan Li、Qingyang Wu、Yong Jae Lee", venue="NeurIPS 2023（arXiv 2023）",
+url="https://arxiv.org/abs/2304.08485", level="進階", icon="eye",
+one="把視覺編碼器接到語言模型上，用合成的看圖問答資料教它看圖聊天。",
+stuck="語言模型看不見圖，視覺模型不會聊天。兩邊都很強，卻沒有便宜的方法把它們接起來並教會它回答關於圖片的問題。",
+insight="用 CLIP 當眼睛、把影像特徵投影進語言模型的空間，再用 GPT-4 產生的看圖問答資料做指令微調。",
+metaphor="像幫一位很會說話的人配上眼鏡，再陪他練習描述眼前的東西，練久了就能看圖回答。",
+world="LLaVA 示範了多模態助理的平民化路線，之後開源看圖模型大量出現。看得見不等於看得準：細節誤認與幻覺，是這類模型要持續查證的地方。",
+labs=["resolution-recognition", "ocr-degradation"])
+paper(era=4, slug="dpo", year=2023, nick="教 AI 偏好好回答，為什麼不用繞遠路？",
+en="Direct Preference Optimization: Your Language Model Is Secretly a Reward Model",
+authors="Rafael Rafailov、Archit Sharma、Eric Mitchell、Stefano Ermon、Christopher D. Manning、Chelsea Finn",
+venue="NeurIPS 2023（arXiv 2023）", url="https://arxiv.org/abs/2305.18290",
+level="進階", icon="thumbs",
+one="直接用「哪個回答比較好」的配對資料微調模型，跳過獎勵模型與強化學習的複雜流程。",
+stuck="InstructGPT 的人類回饋流程有效但工程繁重：要訓練獎勵模型、跑強化學習、調一堆參數，中小團隊難以複製。",
+insight="在數學上證明：偏好配對可以直接寫成一個簡單的訓練目標，模型本身就內含獎勵的角色。",
+metaphor="像教學生寫作：不用先訓練一位評分老師再讓學生猜老師喜好，直接拿好壞兩篇對照著改就好。",
+world="DPO 讓對齊微調變成一般團隊做得起的事，開源模型的品質因此快速提升。它依賴的仍是偏好資料的品質——資料偏，模型就偏。",
+labs=["human-approval-gates", "spec-acceptance"])
+
+# 現象節點（問題驅動，論文只是路標）
+paper(era=3, slug="why-chatgpt", year=2022, nick="為什麼 ChatGPT 讓大家覺得這麼厲害？",
+ en="ChatGPT（2022-11-30 上線）｜路標：GPT-3、InstructGPT", authors="OpenAI 官方公告 Introducing ChatGPT",
+ venue="OpenAI", url="https://openai.com/index/chatgpt/", level="入門", icon="chat",
+ one="不是單一發明：大模型規模＋指令微調＋聊天介面，把能力變成人人打開就能用。",
+ stuck="2022 年之前，大型語言模型已經很強，但一般人摸不到：要用 API、要會寫程式，模型還常常答非所問。能力在實驗室裡，感受不到。",
+ insight="三件事疊在一起：模型夠大（GPT-3 路線）、用人類回饋教它聽指令（InstructGPT 路線）、再套上人人都會用的聊天視窗免費開放。",
+ metaphor="像一台性能很好的引擎終於裝上方向盤和座椅：引擎早就有了，整台車能開上路，大家才驚呼。",
+ world="2022 年 11 月 30 日上線後，ChatGPT 幾天內湧入大量使用者，AI 從科技新聞變成日常話題。厲害的感受來自「第一次親手用到」，也來自它真的會犯錯——查證變成全民課題。",
+ labs=["prompt-specificity", "hallucination-check"])
+paper(era=3, slug="why-ai-art-boom", year=2022, nick="為什麼 AI 畫圖突然爆紅？",
+ en="Stable Diffusion / Midjourney（2022）｜路標：CLIP、潛在擴散", authors="Stability AI 等公開釋出",
+ venue="產品現象", url="https://arxiv.org/abs/2112.10752", level="入門", icon="noise",
+ one="打一句話就生圖、模型又能下載回家跑，畫圖第一次變成人人能玩的即時玩具。",
+ stuck="文字生圖以前又慢又貴，品質也不穩，一般人只能看示範影片。想自己玩，得有大公司的算力。",
+ insight="潛在擴散把生成成本壓下來，CLIP 讓模型聽得懂文字描述；開源權重釋出後，社群在幾個月內做出大量工具與玩法。",
+ metaphor="像相機從暗房搬進手機：不是攝影原理變了，是成本和門檻一起掉下來，人人開始拍。",
+ world="2022 年下半年，AI 圖像在社群洗版，插畫與設計行業首當其衝，版權與假圖問題跟著浮上檯面。爆紅的原因一半是技術，一半是「我也能玩」。",
+ labs=["deepfake-verification", "copyright-citation"])
+paper(era=4, slug="why-hallucination", year=2023, nick="為什麼 AI 會一本正經胡說八道？",
+ en="幻覺現象｜路標：隨機鸚鵡、GPT-3", authors="現象整理（路標論文見頁尾）",
+ venue="科普節點", url="https://doi.org/10.1145/3442188.3445922", level="入門", icon="parrot",
+ one="它被訓練成「接出最像樣的下一句」，不是「說出查證過的事實」，流利和正確是兩回事。",
+ stuck="ChatGPT 普及後，大家發現它會編造不存在的論文、法條與人名，而且語氣跟說真話時一模一樣。為什麼越流利反而越危險？",
+ insight="語言模型的目標是預測下一個詞，讓文字看起來合理；它沒有內建的查證步驟。格式越完整（作者、年份、頁碼），越容易讓人放下戒心。",
+ metaphor="像一位口才極好的即興演員：台詞接得天衣無縫，但你不能拿他的即興台詞當新聞稿。",
+ world="幻覺讓「查證」成為使用 AI 的基本功：引用要查得到、數字要對得上。檢索增強、人類回饋都在緩解它，但目前沒有任何方法保證零幻覺。",
+ labs=["hallucination-check", "next-token-prediction"])
+paper(era=4, slug="why-open-source-fast", year=2023, nick="為什麼開源模型追這麼快？",
+ en="LLaMA 之後（2023）｜路標：LLaMA、DPO", authors="Meta 等公開權重與社群",
+ venue="產品現象", url="https://arxiv.org/abs/2302.13971", level="入門", icon="open",
+ one="權重一公開，全球社群同時接力改良；加上對齊方法變便宜，差距以月為單位縮小。",
+ stuck="2023 年初，最強模型都在大公司手裡，外界以為開源至少落後好幾年，追不上。",
+ insight="LLaMA 權重釋出後，微調工具、量化壓縮、便宜的對齊方法（DPO）接連出現；中小模型在很多任務上夠用，成本還低得多。",
+ metaphor="像食譜公開後，全世界的廚房同時試做改良：原創者的領先還在，但家常版很快就到處都是。",
+ world="開源讓學生與中小團隊能在本機跑模型、自己掌控資料。另一面是濫用防線變薄、安全責任分散，這筆帳至今還在算。",
+ labs=["cost-speed-quality", "token-cost"])
+paper(era=4, slug="when-ai-agents", year=2023, nick="什麼時候大家開始談 AI 代理？",
+ en="AutoGPT / BabyAGI（2023-03）→ MCP（2024-11-25）｜路標：ReAct（2022）",
+ authors="Anthropic 官方公告 Introducing the Model Context Protocol 等",
+ venue="Anthropic／開源社群", url="https://www.anthropic.com/news/model-context-protocol",
+ level="入門", icon="focus",
+ one="2023 年春天 AutoGPT 帶起話題但多半是玩具；工具呼叫與 MCP 標準化後，代理才慢慢變實用。",
+ stuck="聊天機器人只會說不會做：查不了即時資料、操作不了軟體。大家想要的是能自己拆任務、用工具、把事做完的 AI。",
+ insight="路線分三步：2022 年 ReAct 論文提出「想一步、做一步、看結果」的迴圈；2023 年 3 月 BabyAGI 與 AutoGPT 把迴圈做成開源玩具引爆話題，同年 6 月 OpenAI 推出 function calling 讓模型穩定呼叫工具；2024 年 11 月 25 日 Anthropic 推出 MCP，把連接工具與資料的方法標準化。",
+ metaphor="像助理從「只會出主意」進化到「有鑰匙、有電話、能自己跑流程」——關鍵不只是聰明，還要有標準化的工具接口。",
+ world="之後電腦操作與 coding agent 逐漸實用化，代理從演示變成工作流的一部分。風險也同步放大：能做事的 AI，更需要權限閘門與人工核准。",
+ labs=["agent-loop", "human-approval-gates"])
+paper(era=4, slug="why-nano-banana", year=2025, nick="為什麼 Google Nano Banana 改圖這麼厲害？",
+ en="Nano Banana（Gemini 2.5 Flash Image，2025-08-26）｜路標：CLIP、擴散、多模態",
+ authors="Google 官方部落格 Nano Banana: Image editing in Google Gemini gets a major upgrade",
+ venue="Google", url="https://blog.google/products-and-platforms/products/gemini/updated-image-editing-model/",
+ level="入門", icon="eye",
+ one="生圖和改圖長在同一個多模態模型裡：聽得懂指令、記得住人物長相、能一輪一輪接著改。",
+ stuck="早期的文字生圖像開盲盒：改一個地方、整張圖重抽，人物每次長得不一樣，想微調幾乎不可能。",
+ insight="Gemini 的原生影像生成與編輯把理解與生成放在一起：模型同時看懂原圖與文字指令，特別加強角色一致性，支援多圖合成與多輪編輯。Google 於 2025 年 8 月 26 日在 Gemini app 推出 Nano Banana（技術名 Gemini 2.5 Flash Image），之後還有 Pro 等新版本。",
+ metaphor="像一位記得住模特兒長相的修圖師：你說「換背景、保留本人」，他改的是背景，不是把人也換掉。",
+ world="改圖門檻掉下來，創作與惡搞同時變容易。Google 表示 Gemini app 生成或編輯的圖片帶有可見浮水印與 SynthID 數位浮水印——看圖先問來源，變得更重要。",
+ labs=["deepfake-verification", "resolution-recognition"])
+
 # ============ 模板與產出 ============
 SISTER_LINKS = """
 <div class="topbar"><nav>
@@ -2193,17 +2581,28 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAVEDU AI Literacy Playground｜看懂 AI、查證 AI、安全地用 AI</title>
-<meta name="description" content="36 個互動 lab：AI 怎麼學、怎麼生成、怎麼判斷它對不對、怎麼安全地用。不需帳號、不需 API Key，瀏覽器打開就能玩。">
+<meta name="description" content="36 個互動 lab＋30 個 AI 脈絡節點：AI 怎麼學、怎麼生成、怎麼判斷它對不對、怎麼安全地用。不需帳號、不需 API Key，瀏覽器打開就能玩。">
 <link rel="stylesheet" href="assets/lab.css">
 </head>
 <body>
 __TOPBAR__
 <main class="wrap">
 <section class="hero">
-<h1>AI Literacy Playground</h1>
-<p>看懂 AI、查證 AI、安全地用 AI。對象：國中以上學生、教師、一般成人。每個 lab 都能動手調參數、即時看到數字變化，並打破一個常見誤解。</p>
-<p class="count">本站共有 <b id="totalCount">…</b> 個 lab，全部可玩，不需帳號、不需 API Key。</p>
+<p class="kicker">CAVEDU PLAYGROUND</p>
+<h1>AI Literacy<br>看懂 AI、查證 AI、安全地用 AI</h1>
+<p>國中以上學生、教師、一般成人都能玩。每個 lab 動手調參數、即時看數字，打破一個常見誤解。</p>
+<div class="stats">
+<div class="stat"><div class="num" id="totalCount">…</div><div class="lbl">個互動 lab，全部可玩</div></div>
+<div class="stat"><div class="num">__PAPER_COUNT__</div><div class="lbl">個 AI 脈絡節點（另外計算）</div></div>
+<div class="stat"><div class="num">0</div><div class="lbl">帳號與 API Key，不需要</div></div>
+</div>
 </section>
+<a class="papers-entry" href="papers.html">
+<span class="big">__PAPER_COUNT__</span>
+<span><h2>AI 脈絡：大家最想問的問題</h2>
+<p>為什麼 ChatGPT 這麼厲害？Nano Banana 改圖為什麼強？什麼時候開始談 AI 代理？先回答問題，論文只是路標。</p></span>
+<span class="go">看時間軸 →</span>
+</a>
 <div class="toolbar">
 <div class="filters" id="filters"></div>
 <div class="search"><input type="search" id="search" placeholder="搜尋 lab（標題或關鍵字）" aria-label="搜尋 lab"></div>
@@ -2211,13 +2610,20 @@ __TOPBAR__
 <p class="showing" id="showing"></p>
 <div class="grid" id="grid"></div>
 <footer class="site">
-<p>CAVEDU Education｜四站互連：<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a>、<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a>、<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker Playground（姊妹站）</a>。本站 lab 數由清單資料自動計算，清單裡每一格都可玩。</p>
+<p>CAVEDU Education｜四站互連：<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a>、<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a>、<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker Playground（姊妹站）</a>。本站 lab 數由清單資料自動計算，清單裡每一格都可玩；脈絡節點另外計算，不灌水。</p>
 </footer>
 </main>
 <script>
 "use strict";
 var CATS = __CATS_JSON__;
 var LABS = __LABS_JSON__;
+var ICONS = {
+A:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><circle cx="14" cy="34" r="5" fill="#fbbf24" stroke="none"/><circle cx="24" cy="20" r="5" fill="#fff" stroke="none"/><circle cx="35" cy="32" r="5" fill="#fbbf24" stroke="none"/><path d="M8 10 L40 40" stroke-linecap="round"/></svg>',
+B:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><rect x="6" y="10" width="36" height="22" rx="6"/><path d="M16 32 L14 42 L28 32" stroke-linejoin="round"/><circle cx="17" cy="21" r="2.4" fill="#fbbf24" stroke="none"/><circle cx="24" cy="21" r="2.4" fill="#fff" stroke="none"/><circle cx="31" cy="21" r="2.4" fill="#fbbf24" stroke="none"/></svg>',
+C:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M4 24 Q24 6 44 24 Q24 42 4 24Z" stroke-linejoin="round"/><circle cx="24" cy="24" r="2.6" fill="#fbbf24" stroke="none"/></svg>',
+D:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><circle cx="20" cy="20" r="12"/><path d="M29 29 L42 42" stroke-linecap="round"/><path d="M14 20 L18 24 L27 15" stroke="#fbbf24" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+E:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M24 5 L40 11 V24 Q40 37 24 44 Q8 37 8 24 V11Z" stroke-linejoin="round"/><path d="M17 24 L22 29 L32 18" stroke="#fbbf24" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+F:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><circle cx="12" cy="36" r="5"/><circle cx="24" cy="14" r="5"/><circle cx="37" cy="30" r="5"/><path d="M16 32 L20 19 M28 17 L33 26 M17 36 L32 32" stroke-linecap="round"/></svg>'};
 var activeCat = "ALL";
 function catOf(code){ for (var i=0;i<CATS.length;i++) if (CATS[i][0]===code) return CATS[i]; return CATS[0]; }
 function renderFilters(){
@@ -2248,9 +2654,10 @@ function render(){
   document.getElementById("grid").innerHTML = list.map(function(l){
     var c = catOf(l.cat);
     return '<a class="card" style="--c:' + c[3] + '" href="labs/' + l.slug + '.html">' +
-      '<span class="tag">' + c[0] + '．' + c[1] + '</span>' +
-      '<h3>' + l.title + '</h3><p>' + l.blurb + '</p>' +
-      '<p class="meta">建議時間 ' + l.time + '</p></a>';
+      '<span class="card-head">' + ICONS[c[0]] +
+      '<span class="tag">' + c[0] + '．' + c[1] + '</span></span>' +
+      '<span class="card-body"><h3>' + l.title + '</h3><p>' + l.blurb + '</p>' +
+      '<p class="meta"><span class="timechip">建議 ' + l.time + '</span></p></span></a>';
   }).join("") || '<p class="note">沒有符合的 lab，換個關鍵字或分類試試。</p>';
 }
 document.getElementById("totalCount").textContent = LABS.length;
@@ -2275,25 +2682,28 @@ LAB_TEMPLATE = """<!DOCTYPE html>
 __TOPBAR__
 <main class="wrap">
 <p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
-<p class="catline"><span style="color:__CATCOLOR__;font-weight:700">__CATCODE__．__CATNAME__</span>（__CATSUB__）</p>
+<p class="catline"><span style="color:__CATCOLOR__;font-weight:700">__CATCODE__．__CATNAME__</span>（__CATSUB__）　<span class="timechip">建議 __TIME__</span></p>
 <h1 class="lab">__TITLE__</h1>
-<div class="meta-grid">
-<div class="meta-box"><h4>學習目標</h4><p>__GOAL__</p></div>
-<div class="meta-box"><h4>要打破的誤解</h4><p>__MYTH__</p></div>
-<div class="meta-box"><h4>教師提問</h4><p>__TEACHER__</p></div>
-<div class="meta-box"><h4>建議時間</h4><p>__TIME__</p></div>
-</div>
+<p class="blurb">__BLURB__</p>
 <section class="panel">
 <h2>動手玩</h2>
 __BODY__
 </section>
-<section class="promptbox">
-<h2>複製這段 prompt 問 AI</h2>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>__GOAL__</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>__MYTH__</p></div>
+</div>
+<details class="fold">
+<summary>教師提問</summary>
+<p>__TEACHER__</p>
+</details>
+<details class="fold promptbox">
+<summary>複製這段 prompt 問 AI</summary>
 <pre id="promptText">__PROMPT__</pre>
 <button class="btn" id="copyPrompt" type="button">複製 prompt</button>
-</section>
+</details>
 <p class="closing">__CLOSING__</p>
-<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a>　<a href="../papers.html">AI 脈絡時間軸 →</a></p>
 <footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
 </main>
 <script src="../assets/lab.js"></script>
@@ -2320,6 +2730,7 @@ def render_index():
     cats_json = json.dumps(CATS, ensure_ascii=False)
     return (INDEX_TEMPLATE
             .replace("__TOPBAR__", SISTER_LINKS.replace("__HOME__", "index.html"))
+            .replace("__PAPER_COUNT__", str(len(PAPERS)))
             .replace("__CATS_JSON__", cats_json)
             .replace("__LABS_JSON__", labs_json))
 
@@ -2340,6 +2751,124 @@ def render_lab(l):
     for k, val in repl.items():
         page = page.replace(k, val)
     return page
+
+PAPERS_INDEX_TEMPLATE = """<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 脈絡：大家最想問的問題｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="為什麼 ChatGPT 這麼厲害、Nano Banana 改圖為什麼強、什麼時候開始談 AI 代理？用大眾問題串起 AI 脈絡，論文只是路標。">
+<link rel="stylesheet" href="assets/lab.css">
+</head>
+<body>
+%s
+<main class="wrap">
+<p class="crumb"><a href="index.html">← 回 AI Literacy Playground 首頁</a></p>
+<section class="hero">
+<p class="kicker">AI TIMELINE</p>
+<h1>AI 脈絡：先回答<br>大家最想問的問題</h1>
+<p>這不是一起讀論文。每個節點先是一個問題，背後的論文只是路標，放在頁尾小字。</p>
+<div class="stats">
+<div class="stat"><div class="num">%d</div><div class="lbl">個脈絡節點（與 36 個 lab 分開計算）</div></div>
+<div class="stat"><div class="num">5</div><div class="lbl">個時代</div></div>
+<div class="stat"><div class="num">2</div><div class="lbl">篇批判線，提醒你算帳</div></div>
+</div>
+</section>
+<h2 class="top-q-title">先看這三個問題</h2>
+<div class="paper-grid top-grid">%s</div>
+%s
+<footer class="site"><p>CAVEDU Education｜問題先行、論文是路標；原文與官方來源在每篇頁尾。批判線兩篇（人臉辨識公平、隨機鸚鵡）和技術線一樣重要。</p></footer>
+</main>
+</body>
+</html>
+"""
+
+PAPER_TEMPLATE = """<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%s（%d）｜AI 脈絡｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="%s">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+%s
+<main class="wrap">
+<p class="crumb"><a href="../papers.html">← 回 AI 脈絡時間軸</a>　<a href="../index.html">回首頁</a></p>
+<section class="paper-hero" style="background:%s">
+<div class="yr">%d</div>
+<h1>%s</h1>
+<p class="en">路標：%s｜%s %s</p>
+%s
+%s
+</section>
+<section class="block"><h2>那時候卡在哪</h2><p>%s</p></section>
+<section class="block"><h2>關鍵一步</h2><p><strong>%s</strong></p>
+<p class="metaphor">生活比喻：%s</p></section>
+<section class="block"><h2>世界變了什麼</h2><p>%s</p></section>
+<section class="block"><h2>動手玩</h2><p>不用先讀論文，先玩這兩個 lab，感覺會先到：</p>
+<div class="lab-links">%s</div></section>
+<p class="src">路標出處：%s（%d），%s。難度：%s。原文／官方來源：<a href="%s">%s</a><br>
+本頁為白話導讀，圖為自製示意，未使用論文圖文；細節與數字請以原文為準。</p>
+<p class="crumb"><a href="../papers.html">← 回時間軸看全部節點</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+</body>
+</html>
+"""
+
+def paper_svg(icon):
+ shapes = {
+  "trees": '<path d="M60 90 V55 M60 70 L35 45 M60 62 L88 38" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="35" cy="40" r="13" fill="#fbbf24"/><circle cx="90" cy="33" r="13" fill="#fff"/><circle cx="60" cy="48" r="11" fill="#fbbf24"/><path d="M170 90 V55 M170 70 L145 45 M170 62 L198 38" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="145" cy="40" r="13" fill="#fff"/><circle cx="200" cy="33" r="13" fill="#fbbf24"/><circle cx="170" cy="48" r="11" fill="#fff"/><path d="M280 90 V55 M280 70 L255 45 M280 62 L308 38" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="255" cy="40" r="13" fill="#fbbf24"/><circle cx="310" cy="33" r="13" fill="#fff"/><circle cx="280" cy="48" r="11" fill="#fbbf24"/>',
+  "dots": '<circle cx="80" cy="35" r="12" fill="#fbbf24"/><circle cx="115" cy="55" r="12" fill="#fff"/><circle cx="90" cy="78" r="12" fill="#fff"/><circle cx="230" cy="30" r="12" fill="#fff"/><circle cx="265" cy="52" r="12" fill="#fbbf24"/><circle cx="240" cy="78" r="12" fill="#fff"/><path d="M140 55 H200" stroke="#fff" stroke-width="4" stroke-dasharray="8 7"/>',
+  "funnel": '<rect x="40" y="25" width="70" height="60" rx="8" fill="#fff"/><rect x="150" y="40" width="40" height="30" rx="8" fill="#fbbf24"/><rect x="230" y="25" width="70" height="60" rx="8" fill="#fff"/><path d="M115 55 H145 M195 55 H225" stroke="#fff" stroke-width="5" stroke-linecap="round"/>',
+  "grid": ''.join('<rect x="%d" y="%d" width="42" height="42" rx="7" fill="%s"/>' % (40+(i%6)*52, 18+(i//6)*52, '#fbbf24' if i%3==0 else '#fff') for i in range(12)),
+  "layers": '<rect x="50" y="20" width="240" height="16" rx="8" fill="#fff"/><rect x="80" y="46" width="180" height="16" rx="8" fill="#fbbf24"/><rect x="110" y="72" width="120" height="16" rx="8" fill="#fff"/>',
+  "arrow": '<circle cx="70" cy="70" r="14" fill="#fff"/><circle cx="270" cy="30" r="14" fill="#fbbf24"/><path d="M88 62 L248 36" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M232 28 L252 34 L238 50" stroke="#fbbf24" stroke-width="5" fill="none" stroke-linecap="round"/>',
+  "versus": '<circle cx="95" cy="55" r="34" fill="#fff"/><circle cx="245" cy="55" r="34" fill="#fbbf24"/><path d="M140 55 H200 M185 40 L202 55 L185 70" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>',
+  "focus": '<circle cx="170" cy="55" r="16" fill="#fbbf24"/><circle cx="60" cy="25" r="9" fill="#fff"/><circle cx="60" cy="85" r="9" fill="#fff"/><circle cx="285" cy="25" r="9" fill="#fff"/><circle cx="285" cy="85" r="9" fill="#fff"/><path d="M70 30 L152 48 M70 80 L152 62 M275 30 L188 48 M275 80 L188 62" stroke="#fff" stroke-width="3" opacity=".75"/>',
+  "shortcut": '<rect x="45" y="35" width="55" height="42" rx="8" fill="#fff"/><rect x="145" y="35" width="55" height="42" rx="8" fill="#fff" opacity=".55"/><rect x="245" y="35" width="55" height="42" rx="8" fill="#fbbf24"/><path d="M60 100 Q172 128 285 100" stroke="#fbbf24" stroke-width="5" fill="none" stroke-linecap="round"/>',
+  "board": ''.join('<rect x="%d" y="%d" width="34" height="34" rx="5" fill="%s"/>' % (95+(i%5)*36, 8+(i//5)*36, '#fbbf24' if i in (6,12) else ('#fff' if (i//5+i)%2 else '#ffffff55')) for i in range(15)) + '<circle cx="189" cy="62" r="11" fill="#2e1065"/>',
+  "book": '<path d="M170 25 Q130 8 80 20 V90 Q130 78 170 95 Q210 78 260 90 V20 Q210 8 170 25Z" fill="#fff"/><path d="M170 25 V95" stroke="#fbbf24" stroke-width="5"/>',
+  "faces": '<circle cx="85" cy="42" r="24" fill="#fde68a"/><circle cx="170" cy="42" r="24" fill="#d97706"/><circle cx="255" cy="42" r="24" fill="#92400e"/><rect x="55" y="80" width="60" height="12" rx="6" fill="#fff"/><rect x="140" y="80" width="60" height="12" rx="6" fill="#fbbf24"/><rect x="225" y="80" width="60" height="12" rx="6" fill="#be185d"/>',
+  "curve": '<path d="M40 15 Q120 85 300 95" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="75" cy="48" r="9" fill="#fbbf24"/><circle cx="150" cy="78" r="9" fill="#fbbf24"/><circle cx="240" cy="90" r="9" fill="#fbbf24"/><path d="M40 105 H305 M40 105 V10" stroke="#fff" stroke-width="3" opacity=".6"/>',
+  "chat": '<rect x="45" y="18" width="170" height="52" rx="14" fill="#fff"/><path d="M80 70 L72 95 L115 70Z" fill="#fff"/><circle cx="85" cy="44" r="8" fill="#6d28d9"/><circle cx="125" cy="44" r="8" fill="#f59e0b"/><circle cx="165" cy="44" r="8" fill="#6d28d9"/><rect x="235" y="35" width="75" height="40" rx="12" fill="#fbbf24"/>',
+  "noise": ''.join('<circle cx="%d" cy="%d" r="%d" fill="%s" opacity=".9"/>' % (35+(i*37)%270, 18+(i*23)%78, 3+(i%4), '#fbbf24' if i%4==0 else '#fff') for i in range(46)) + '<circle cx="255" cy="55" r="30" fill="none" stroke="#fbbf24" stroke-width="6"/>',
+  "align": '<rect x="45" y="22" width="80" height="66" rx="10" fill="#fff"/><circle cx="85" cy="48" r="14" fill="#f59e0b"/><path d="M55 82 L78 62 L95 74 L108 64 L118 82Z" fill="#6d28d9"/><rect x="215" y="30" width="95" height="14" rx="7" fill="#fff"/><rect x="215" y="55" width="70" height="14" rx="7" fill="#fbbf24"/><path d="M135 55 H205" stroke="#fff" stroke-width="5" stroke-dasharray="8 7"/>',
+  "fold": '<path d="M60 85 Q110 10 165 55 Q220 100 280 25" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="60" cy="85" r="13" fill="#fbbf24"/><circle cx="165" cy="55" r="13" fill="#fbbf24"/><circle cx="280" cy="25" r="13" fill="#fff"/>',
+  "parrot": '<ellipse cx="160" cy="58" rx="42" ry="36" fill="#fbbf24"/><circle cx="198" cy="34" r="22" fill="#fff"/><path d="M216 30 Q245 38 218 54Z" fill="#be185d"/><circle cx="202" cy="30" r="5" fill="#2e1065"/><path d="M125 85 Q95 105 70 100 Q100 78 118 66Z" fill="#fff"/><rect x="240" y="20" width="70" height="34" rx="12" fill="#fff"/><circle cx="258" cy="37" r="5" fill="#6d28d9"/><circle cx="275" cy="37" r="5" fill="#f59e0b"/><circle cx="292" cy="37" r="5" fill="#6d28d9"/>',
+  "thumbs": '<rect x="70" y="25" width="85" height="60" rx="12" fill="#fff"/><path d="M92 68 L105 42 Q112 30 120 40 L116 52 H136 V72 H98Z" fill="#6d28d9"/><rect x="195" y="25" width="85" height="60" rx="12" fill="#ffffff66"/><path d="M217 42 L230 68 Q237 80 245 70 L241 58 H261 V38 H223Z" fill="#fff"/>',
+  "open": '<rect x="95" y="30" width="110" height="70" rx="10" fill="#fff"/><path d="M205 42 L275 22 V82 L205 100Z" fill="#fbbf24"/><circle cx="150" cy="65" r="16" fill="#6d28d9"/>',
+  "eye": '<path d="M35 55 Q170 -15 305 55 Q170 125 35 55Z" fill="#fff"/><circle cx="170" cy="55" r="30" fill="#6d28d9"/><circle cx="170" cy="55" r="13" fill="#fbbf24"/>',
+ }
+ return '<svg viewBox="0 0 340 115" role="img" aria-label="示意圖">' + shapes.get(icon, shapes["dots"]) + '</svg>'
+
+TOP_QUESTIONS = ["why-chatgpt", "why-nano-banana", "when-ai-agents"]
+
+def render_papers_index():
+ by_slug = {pp["slug"]: pp for pp in PAPERS}
+ top = []
+ for slug in TOP_QUESTIONS:
+  pp = by_slug[slug]
+  top.append('<a class="paper-card top-q" style="--ec:#b45309" href="papers/%s.html"><span class="yr">?</span><h3>%s</h3><p>%s</p></a>' % (slug, html.escape(pp["nick"]), html.escape(pp["one"])))
+ era_html = []
+ for idx, (name, years, color, question, story) in enumerate(ERAS):
+  cards = []
+  for pp in sorted([x for x in PAPERS if x["era"] == idx], key=lambda x: x["year"]):
+   crit = '<span class="crit">批判線：提醒</span>' if "批判線" in pp["nick"] else ""
+   cards.append('<a class="paper-card" style="--ec:%s" href="papers/%s.html"><span class="yr">%d</span><h3>%s</h3><p class="en">%s</p><p>%s</p>%s</a>' % (color, pp["slug"], pp["year"], html.escape(pp["nick"].replace("", "")), html.escape(pp["en"]), html.escape(pp["one"]), crit))
+  era_html.append('<section class="era"><div class="era-band" style="--ec:%s"><div class="years">%s</div><h2>%s</h2><p class="q">%s</p><p>%s</p></div><div class="paper-grid">%s</div></section>' % (color, years, name, html.escape(question), html.escape(story), "".join(cards)))
+ return PAPERS_INDEX_TEMPLATE % (SISTER_LINKS.replace("__HOME__", "index.html"), len(PAPERS), "".join(top), "".join(era_html))
+
+def render_paper(pp):
+ name, years, color, _q, _st = ERAS[pp["era"]]
+ lab_by_slug = {l["slug"]: l for l in LABS}
+ lab_links = "".join('<a href="../labs/%s.html">%s →</a>' % (slug, html.escape(lab_by_slug[slug]["title"])) for slug in pp["labs"])
+ crit = '<p><span class="crit">批判線：這篇是提醒，不是新模型</span></p>' if "批判線" in pp["nick"] else ""
+ title = pp["nick"].replace("", "")
+ return PAPER_TEMPLATE % (html.escape(title), pp["year"], html.escape(pp["one"]), SISTER_LINKS.replace("__HOME__", "../index.html"), color, pp["year"], html.escape(title), html.escape(pp["en"]), name, years, crit, paper_svg(pp["icon"]), html.escape(pp["stuck"]), html.escape(pp["insight"]), html.escape(pp["metaphor"]), html.escape(pp["world"]), lab_links, html.escape(pp["authors"]), pp["year"], html.escape(pp["venue"]), pp["level"], pp["url"], pp["url"])
 
 def render_readme():
     lines = [
@@ -2385,6 +2914,21 @@ def render_readme():
             lines.append("| %s | `labs/%s.html` | %s |" % (l["title"], l["slug"], l["time"]))
         lines.append("")
     lines += [
+        "## AI 脈絡時間軸（%d 個節點，與 lab 分開計算）" % len(PAPERS),
+        "",
+        "入口：`papers.html`（頂部三個點名問題＋五時代時間軸）；每節點一頁在 `papers/<slug>.html`，問題式標題，論文只是路標。",
+        "四塊：那時候卡在哪／關鍵一步（含生活比喻）／世界變了什麼／動手玩（連既有 lab）。",
+        "定位是大眾科普問題驅動，不是學術站：先回答為什麼 ChatGPT 厲害、Nano Banana 改圖強、何時開始談 AI 代理；故事先行、白話零公式、圖為自製 SVG 示意，",
+        "原文／官方來源連結放在每篇頁尾小字。含兩篇批判線與六個產品／現象節點。",
+        "",
+    ]
+    for idx, (name, years, _color, _q, _st) in enumerate(ERAS):
+        lines.append("### %s（%s）" % (name, years))
+        lines.append("")
+        for pp in [x for x in PAPERS if x["era"] == idx]:
+            lines.append("- %d %s（`papers/%s.html`）：%s" % (pp["year"], pp["nick"], pp["slug"], pp["one"]))
+        lines.append("")
+    lines += [
         "## 每個 lab 的共同規格",
         "",
         "- 至少 2 個真控制項（滑桿／選單／按鈕／輸入／勾選），調整即時改變畫面與量化回饋。",
@@ -2403,7 +2947,14 @@ def main():
     for code, _n, _s, _c in CATS:
         n = sum(1 for l in LABS if l["cat"] == code)
         assert n == 6, "分類 %s 應為 6 個，實際 %d" % (code, n)
+    assert len(PAPERS) == 30, "脈絡節點應為 30 個，實際 %d" % len(PAPERS)
+    pslugs = [pp["slug"] for pp in PAPERS]
+    assert len(set(pslugs)) == len(pslugs), "論文 slug 重複"
+    for pp in PAPERS:
+        for slug in pp["labs"]:
+            assert slug in slugs, "論文 %s 連到不存在的 lab %s" % (pp["slug"], slug)
     os.makedirs(os.path.join(ROOT, "labs"), exist_ok=True)
+    os.makedirs(os.path.join(ROOT, "papers"), exist_ok=True)
     os.makedirs(os.path.join(ROOT, "assets"), exist_ok=True)
     def write(path, content):
         with open(path, "w", encoding="utf-8") as f:
@@ -2414,8 +2965,11 @@ def main():
     write(os.path.join(ROOT, "index.html"), render_index())
     for l in LABS:
         write(os.path.join(ROOT, "labs", l["slug"] + ".html"), render_lab(l))
+    write(os.path.join(ROOT, "papers.html"), render_papers_index())
+    for pp in PAPERS:
+        write(os.path.join(ROOT, "papers", pp["slug"] + ".html"), render_paper(pp))
     write(os.path.join(ROOT, "README.md"), render_readme())
-    print("done: %d labs" % len(LABS))
+    print("done: %d labs + %d timeline nodes" % (len(LABS), len(PAPERS)))
 
 if __name__ == "__main__":
     main()

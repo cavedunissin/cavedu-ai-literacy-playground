@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>為什麼人臉辨識對某些人不公平？（2018）｜AI 脈絡｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="商用性別分類系統對深膚色女性的錯誤率，遠高於淺膚色男性——平均準確率把這件事藏起來了。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../papers.html">← 回 AI 脈絡時間軸</a>　<a href="../index.html">回首頁</a></p>
+<section class="paper-hero" style="background:#9333ea">
+<div class="yr">2018</div>
+<h1>為什麼人臉辨識對某些人不公平？</h1>
+<p class="en">路標：Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification｜語言 2017–2020</p>
+
+<svg viewBox="0 0 340 115" role="img" aria-label="示意圖"><circle cx="85" cy="42" r="24" fill="#fde68a"/><circle cx="170" cy="42" r="24" fill="#d97706"/><circle cx="255" cy="42" r="24" fill="#92400e"/><rect x="55" y="80" width="60" height="12" rx="6" fill="#fff"/><rect x="140" y="80" width="60" height="12" rx="6" fill="#fbbf24"/><rect x="225" y="80" width="60" height="12" rx="6" fill="#be185d"/></svg>
+</section>
+<section class="block"><h2>那時候卡在哪</h2><p>廠商宣稱系統「準確率很高」，但沒人公開檢查：對誰準、對誰不準？測試資料本身如果偏向某一群人，成績單就看不出問題。</p></section>
+<section class="block"><h2>關鍵一步</h2><p><strong>自己建立膚色與性別交叉分組的測試集，逐組量錯誤率，差距就現形了。</strong></p>
+<p class="metaphor">生活比喻：像藥廠只公布平均療效，卻不說對某個族群幾乎無效——平均數可以把傷害藏得很好。</p></section>
+<section class="block"><h2>世界變了什麼</h2><p>這篇是批判線的代表：它逼產業正視訓練資料與測試資料的代表性，之後多家廠商改進並公開分組成績。提醒讀者：看到準確率，先問「對誰的準確率」。</p></section>
+<section class="block"><h2>動手玩</h2><p>不用先讀論文，先玩這兩個 lab，感覺會先到：</p>
+<div class="lab-links"><a href="../labs/face-recognition-threshold.html">人臉辨識門檻 →</a><a href="../labs/fairness-metrics.html">公平指標互相打架 →</a></div></section>
+<p class="src">路標出處：Joy Buolamwini、Timnit Gebru（2018），FAccT 2018（PMLR 論文集）。難度：入門。原文／官方來源：<a href="https://proceedings.mlr.press/v81/buolamwini18a.html">https://proceedings.mlr.press/v81/buolamwini18a.html</a><br>
+本頁為白話導讀，圖為自製示意，未使用論文圖文；細節與數字請以原文為準。</p>
+<p class="crumb"><a href="../papers.html">← 回時間軸看全部節點</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+</body>
+</html>

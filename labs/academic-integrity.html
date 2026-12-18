@@ -19,14 +19,9 @@
 
 <main class="wrap">
 <p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
-<p class="catline"><span style="color:#b03a5b;font-weight:700">E．倫理、隱私與安全</span>（安全地用）</p>
+<p class="catline"><span style="color:#be185d;font-weight:700">E．倫理、隱私與安全</span>（安全地用）　<span class="timechip">建議 12 分鐘</span></p>
 <h1 class="lab">學術誠信情境</h1>
-<div class="meta-grid">
-<div class="meta-box"><h4>學習目標</h4><p>依 AI 參與程度、作業目的與揭露與否，判斷使用邊界。</p></div>
-<div class="meta-box"><h4>要打破的誤解</h4><p>「用 AI＝作弊（或完全沒事）」——邊界取決於作業在評量什麼、你揭露了沒。</p></div>
-<div class="meta-box"><h4>教師提問</h4><p>同樣的 AI 參與程度，為什麼在練習作業與考試裡結論不同？</p></div>
-<div class="meta-box"><h4>建議時間</h4><p>12 分鐘</p></div>
-</div>
+<p class="blurb">作業情境分級：可用、需揭露、不可用。</p>
 <section class="panel">
 <h2>動手玩</h2>
 
@@ -47,13 +42,21 @@
 <p class="note">參與程度參考：查資料/問概念約 10%、潤稿約 30%、產生大綱約 50%、整段代寫約 90%。分級依「評量目的被取代多少」計算。</p>
 
 </section>
-<section class="promptbox">
-<h2>複製這段 prompt 問 AI</h2>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>依 AI 參與程度、作業目的與揭露與否，判斷使用邊界。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「用 AI＝作弊（或完全沒事）」——邊界取決於作業在評量什麼、你揭露了沒。</p></div>
+</div>
+<details class="fold">
+<summary>教師提問</summary>
+<p>同樣的 AI 參與程度，為什麼在練習作業與考試裡結論不同？</p>
+</details>
+<details class="fold promptbox">
+<summary>複製這段 prompt 問 AI</summary>
 <pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「學術誠信情境」這個 lab。頁面上有這些真實控制項：「作業類型」選單（練習／報告／考試）、「AI 參與程度」滑桿（0–100%）、「是否主動揭露」勾選。學習目標是：依 AI 參與程度、作業目的與揭露與否，判斷使用邊界。 要打破的誤解是：「用 AI＝作弊（或完全沒事）」——邊界取決於作業在評量什麼、你揭露了沒。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
 <button class="btn" id="copyPrompt" type="button">複製 prompt</button>
-</section>
+</details>
 <p class="closing">先問這份作業在評量什麼能力，再決定 AI 可以幫到哪。</p>
-<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a>　<a href="../papers.html">AI 脈絡時間軸 →</a></p>
 <footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
 </main>
 <script src="../assets/lab.js"></script>
@@ -70,8 +73,8 @@ function updateLab(){
   else{level='不可用';advice='AI 已取代這份作業要評量的核心能力，即使揭露也不符合學習目的。';}
   var score=Math.round((1-replaced)*100);
   L.bars('viz',[
-    {label:'AI 參與程度',value:inv*100,max:100,color:'#1d6fb8',text:L.pct(inv,0)},
-    {label:'評量目的被取代',value:replaced*100,max:100,color:'#b03a5b',text:L.pct(replaced,0)},
+    {label:'AI 參與程度',value:inv*100,max:100,color:'#7c3aed',text:L.pct(inv,0)},
+    {label:'評量目的被取代',value:replaced*100,max:100,color:'#be185d',text:L.pct(replaced,0)},
     {label:'你的實際貢獻',value:score,max:100,color:'#3d7a3a',text:score+' / 100'}
   ]);
   L.el('verdict').textContent='分級：'+level+'。'+advice;

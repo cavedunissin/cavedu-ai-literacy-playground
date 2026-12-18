@@ -19,14 +19,9 @@
 
 <main class="wrap">
 <p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
-<p class="catline"><span style="color:#b03a5b;font-weight:700">E．倫理、隱私與安全</span>（安全地用）</p>
+<p class="catline"><span style="color:#be185d;font-weight:700">E．倫理、隱私與安全</span>（安全地用）　<span class="timechip">建議 12 分鐘</span></p>
 <h1 class="lab">人臉辨識門檻</h1>
-<div class="meta-grid">
-<div class="meta-box"><h4>學習目標</h4><p>理解人臉辨識是相似度門檻判斷，誤認率與漏認率此消彼長。</p></div>
-<div class="meta-box"><h4>要打破的誤解</h4><p>「辨識是是非題」——它輸出的是相似度分數，門檻決定一切。</p></div>
-<div class="meta-box"><h4>教師提問</h4><p>門禁與抓逃犯，門檻各該偏哪邊？誤認的代價由誰承擔？</p></div>
-<div class="meta-box"><h4>建議時間</h4><p>12 分鐘</p></div>
-</div>
+<p class="blurb">模擬數據調門檻，誤認與漏認的取捨。</p>
 <section class="panel">
 <h2>動手玩</h2>
 
@@ -41,13 +36,21 @@
 <p class="note">本人比對相似度平均 0.82、他人平均 0.45（常態分布）。滑桿是每日比對次數的 log10（2＝100 次、5＝十萬次）。比對量越大，同樣的誤認率變成越多真實冤案。</p>
 
 </section>
-<section class="promptbox">
-<h2>複製這段 prompt 問 AI</h2>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>理解人臉辨識是相似度門檻判斷，誤認率與漏認率此消彼長。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「辨識是是非題」——它輸出的是相似度分數，門檻決定一切。</p></div>
+</div>
+<details class="fold">
+<summary>教師提問</summary>
+<p>門禁與抓逃犯，門檻各該偏哪邊？誤認的代價由誰承擔？</p>
+</details>
+<details class="fold promptbox">
+<summary>複製這段 prompt 問 AI</summary>
 <pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「人臉辨識門檻」這個 lab。頁面上有這些真實控制項：「相似度門檻」滑桿（0.3–0.95）、「每日比對次數」滑桿（100–100,000 次）。學習目標是：理解人臉辨識是相似度門檻判斷，誤認率與漏認率此消彼長。 要打破的誤解是：「辨識是是非題」——它輸出的是相似度分數，門檻決定一切。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
 <button class="btn" id="copyPrompt" type="button">複製 prompt</button>
-</section>
+</details>
 <p class="closing">門檻設在哪，決定系統比較常冤枉人、還是比較常放過人。</p>
-<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a>　<a href="../papers.html">AI 脈絡時間軸 →</a></p>
 <footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
 </main>
 <script src="../assets/lab.js"></script>
@@ -63,8 +66,8 @@ function updateLab(){
     frrCurve.push([t*100,L.cdf((t-0.82)/0.09)*100]);
   }
   L.lines('viz',[
-    {pts:farCurve,color:'#b03a5b',label:'誤認率 FAR',lx:0,ly:0},
-    {pts:frrCurve,color:'#1d6fb8',label:'漏認率 FRR',lx:110,ly:0}
+    {pts:farCurve,color:'#be185d',label:'誤認率 FAR',lx:0,ly:0},
+    {pts:frrCurve,color:'#7c3aed',label:'漏認率 FRR',lx:110,ly:0}
   ],{xmax:100,ymax:60,markerX:thr*100,xlabel:'相似度門檻（×100）',ydec:0});
   L.el('metrics').innerHTML=
     L.metric('誤認率 FAR',L.pct(far,3),'他人被認成本人')+

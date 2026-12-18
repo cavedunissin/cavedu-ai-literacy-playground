@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深網路為什麼以前練不動？（2006）｜AI 脈絡｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="先一層一層預訓練，再整體微調，深層神經網路終於練得起來。">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+
+<div class="topbar"><nav>
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html">AI Literacy（本站）</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker（姊妹站）</a>
+</nav></div>
+
+<main class="wrap">
+<p class="crumb"><a href="../papers.html">← 回 AI 脈絡時間軸</a>　<a href="../index.html">回首頁</a></p>
+<section class="paper-hero" style="background:#7c6aae">
+<div class="yr">2006</div>
+<h1>深網路為什麼以前練不動？</h1>
+<p class="en">路標：Reducing the Dimensionality of Data with Neural Networks｜醞釀 2000–2011</p>
+
+<svg viewBox="0 0 340 115" role="img" aria-label="示意圖"><rect x="40" y="25" width="70" height="60" rx="8" fill="#fff"/><rect x="150" y="40" width="40" height="30" rx="8" fill="#fbbf24"/><rect x="230" y="25" width="70" height="60" rx="8" fill="#fff"/><path d="M115 55 H145 M195 55 H225" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+</section>
+<section class="block"><h2>那時候卡在哪</h2><p>多層神經網路的想法早就有了，但層數一深就練不動：訊號傳到前面幾層幾乎消失，網路學不到東西。很多人因此放棄深網路。</p></section>
+<section class="block"><h2>關鍵一步</h2><p><strong>先教網路把資料壓縮成短碼、再還原回來（自動編碼器），用這種逐層預訓練給深網路一個好的起點。</strong></p>
+<p class="metaphor">生活比喻：像學鋼琴先練音階再彈整首曲子：先把每一層的基本功練好，合起來才不會垮。</p></section>
+<section class="block"><h2>世界變了什麼</h2><p>這篇常被視為深度學習重新出發的訊號之一。它的重要性不在壓縮本身，而是證明了「深」這條路走得通——後來方法換了，信心留下來了。</p></section>
+<section class="block"><h2>動手玩</h2><p>不用先讀論文，先玩這兩個 lab，感覺會先到：</p>
+<div class="lab-links"><a href="../labs/feature-selection.html">特徵選錯，全盤皆錯 →</a><a href="../labs/resolution-recognition.html">解析度與辨識 →</a></div></section>
+<p class="src">路標出處：Geoffrey E. Hinton、Ruslan R. Salakhutdinov（2006），Science 期刊。難度：進階。原文／官方來源：<a href="https://doi.org/10.1126/science.1127647">https://doi.org/10.1126/science.1127647</a><br>
+本頁為白話導讀，圖為自製示意，未使用論文圖文；細節與數字請以原文為準。</p>
+<p class="crumb"><a href="../papers.html">← 回時間軸看全部節點</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+</body>
+</html>

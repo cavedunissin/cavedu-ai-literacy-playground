@@ -19,14 +19,9 @@
 
 <main class="wrap">
 <p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
-<p class="catline"><span style="color:#c2622d;font-weight:700">D．判斷與查證</span>（數字素養）</p>
+<p class="catline"><span style="color:#b45309;font-weight:700">D．判斷與查證</span>（數字素養）　<span class="timechip">建議 15 分鐘</span></p>
 <h1 class="lab">相關不等於因果</h1>
-<div class="meta-grid">
-<div class="meta-box"><h4>學習目標</h4><p>用真實計算的相關係數看懂：兩件事一起變，可能是第三個因素在推動。</p></div>
-<div class="meta-box"><h4>要打破的誤解</h4><p>「一起變＝一個造成另一個」——混雜變因可以製造完美的假相關。</p></div>
-<div class="meta-box"><h4>教師提問</h4><p>控制氣溫之後，冰淇淋與溺水的相關還剩多少？這說明什麼？</p></div>
-<div class="meta-box"><h4>建議時間</h4><p>15 分鐘</p></div>
-</div>
+<p class="blurb">冰淇淋與溺水一起變，找出背後的混雜變因。</p>
 <section class="panel">
 <h2>動手玩</h2>
 
@@ -41,13 +36,21 @@
 <p class="note">每點是一天：橫軸冰淇淋銷量、縱軸溺水人數。兩者都由氣溫推動、彼此沒有因果。相關係數是真的從生成資料算出來的；「控制氣溫後」是把氣溫解釋掉之後的偏相關。</p>
 
 </section>
-<section class="promptbox">
-<h2>複製這段 prompt 問 AI</h2>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>用真實計算的相關係數看懂：兩件事一起變，可能是第三個因素在推動。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「一起變＝一個造成另一個」——混雜變因可以製造完美的假相關。</p></div>
+</div>
+<details class="fold">
+<summary>教師提問</summary>
+<p>控制氣溫之後，冰淇淋與溺水的相關還剩多少？這說明什麼？</p>
+</details>
+<details class="fold promptbox">
+<summary>複製這段 prompt 問 AI</summary>
 <pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「相關不等於因果」這個 lab。頁面上有這些真實控制項：「氣溫影響強度」滑桿（0–100%）、「資料天數」滑桿（30–365 天）。學習目標是：用真實計算的相關係數看懂：兩件事一起變，可能是第三個因素在推動。 要打破的誤解是：「一起變＝一個造成另一個」——混雜變因可以製造完美的假相關。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
 <button class="btn" id="copyPrompt" type="button">複製 prompt</button>
-</section>
+</details>
 <p class="closing">先找共同原因，再談因果——相關只是起點，不是結論。</p>
-<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a>　<a href="../papers.html">AI 脈絡時間軸 →</a></p>
 <footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
 </main>
 <script src="../assets/lab.js"></script>
@@ -80,7 +83,7 @@ function updateLab(){
   var rRaw=corr(ice,drown);
   var rPartial=corr(residuals(ice,temp),residuals(drown,temp));
   var pts=ice.map(function(x,i){
-    return {x:(x+6)/12,y:(drown[i]+6)/12,c:'#c2622d',a:0.65,r:4};
+    return {x:(x+6)/12,y:(drown[i]+6)/12,c:'#d97706',a:0.65,r:4};
   });
   L.scatter('viz',pts,{xlabel:'冰淇淋銷量 →',ylabel:'溺水人數 →'});
   L.el('metrics').innerHTML=

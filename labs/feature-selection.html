@@ -19,14 +19,9 @@
 
 <main class="wrap">
 <p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
-<p class="catline"><span style="color:#0e7c86;font-weight:700">A．資料與學習</span>（AI 怎麼學）</p>
+<p class="catline"><span style="color:#4c1d95;font-weight:700">A．資料與學習</span>（AI 怎麼學）　<span class="timechip">建議 10 分鐘</span></p>
 <h1 class="lab">特徵選錯，全盤皆錯</h1>
-<div class="meta-grid">
-<div class="meta-box"><h4>學習目標</h4><p>理解模型只能用你給的特徵做判斷，特徵沒鑑別力，再強的模型也沒用。</p></div>
-<div class="meta-box"><h4>要打破的誤解</h4><p>「AI 看到的和人看到的一樣」——它只看到你餵給它的數字欄位。</p></div>
-<div class="meta-box"><h4>教師提問</h4><p>只用顏色時為什麼分不好？現實中哪些欄位看似有用、其實是假線索？</p></div>
-<div class="meta-box"><h4>建議時間</h4><p>10 分鐘</p></div>
-</div>
+<p class="blurb">只用顏色、只用形狀或兩者都用，來分蘋果與橘子。</p>
 <section class="panel">
 <h2>動手玩</h2>
 
@@ -44,16 +39,24 @@
 </div>
 <canvas class="viz" id="viz" width="680" height="400"></canvas>
 <div class="metrics" id="metrics"></div>
-<p class="note">青點＝蘋果、橘點＝橘子，各 80 顆。分類器用「最近類別中心」判斷，只看你選的特徵。重疊程度越高，兩類在該特徵上越分不開。</p>
+<p class="note">紫點＝蘋果、橘點＝橘子，各 80 顆。分類器用「最近類別中心」判斷，只看你選的特徵。重疊程度越高，兩類在該特徵上越分不開。</p>
 
 </section>
-<section class="promptbox">
-<h2>複製這段 prompt 問 AI</h2>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>理解模型只能用你給的特徵做判斷，特徵沒鑑別力，再強的模型也沒用。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「AI 看到的和人看到的一樣」——它只看到你餵給它的數字欄位。</p></div>
+</div>
+<details class="fold">
+<summary>教師提問</summary>
+<p>只用顏色時為什麼分不好？現實中哪些欄位看似有用、其實是假線索？</p>
+</details>
+<details class="fold promptbox">
+<summary>複製這段 prompt 問 AI</summary>
 <pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「特徵選錯，全盤皆錯」這個 lab。頁面上有這些真實控制項：「使用特徵」選單（只用顏色／只用形狀／顏色＋形狀）、「顏色重疊程度」滑桿（0–100%）、「形狀重疊程度」滑桿（0–100%）。學習目標是：理解模型只能用你給的特徵做判斷，特徵沒鑑別力，再強的模型也沒用。 要打破的誤解是：「AI 看到的和人看到的一樣」——它只看到你餵給它的數字欄位。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
 <button class="btn" id="copyPrompt" type="button">複製 prompt</button>
-</section>
+</details>
 <p class="closing">模型的天花板，在選特徵那一刻就決定了。</p>
-<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a></p>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a>　<a href="../papers.html">AI 脈絡時間軸 →</a></p>
 <footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
 </main>
 <script src="../assets/lab.js"></script>
@@ -83,7 +86,7 @@ function updateLab(){
   var draw=pts.map(function(p){
     var pred=dist(p,cA.color,cA.shape)<dist(p,cO.color,cO.shape)?1:0;
     if(pred===p.cls)correct++;
-    return {x:p.color,y:p.shape,c:p.cls?'#0e7c86':'#c2622d',r:pred===p.cls?4.5:7};
+    return {x:p.color,y:p.shape,c:p.cls?'#6d28d9':'#d97706',r:pred===p.cls?4.5:7};
   });
   L.scatter('viz',draw,{xlabel:'顏色（紅 ← → 橘）',ylabel:'形狀（圓 ← → 扁）'});
   L.el('metrics').innerHTML=
