@@ -17,4 +17,5 @@ eras.forEach(([y,t,q])=>{w.innerHTML+=`<section class="era"><div class="year">${
 w.innerHTML+=`<section class="era"><div class="year">2027</div><h2>這一格留白，給你寫</h2><p>你預測 2027 年 AI 會做到什麼？寫下來，封進膠囊。</p><textarea id="pred" placeholder="我預測 2027 年…"></textarea><p><button onclick="save()">封進時間膠囊 🔒</button></p><p class="note" id="msg">只存在你這台裝置的瀏覽器，不上傳。</p></section>`;
 const old=localStorage.getItem('capsule2027');if(old){document.getElementById('pred').value=old;document.getElementById('msg').textContent='膠囊裡已有你的預測，可修改後重新封存。'}
 function save(){localStorage.setItem('capsule2027',document.getElementById('pred').value);document.getElementById('msg').textContent='封好了 🔒 明年回來看你猜中沒。'}
-</script></body></html>
+</script><script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
