@@ -40,6 +40,7 @@
 <div class="stat"><div class="num" id="totalCount">36</div><div class="lbl">個互動 lab</div></div>
 <div class="stat"><div class="num">51</div><div class="lbl">個 AI 脈絡節點</div></div>
 <div class="stat"><div class="num">0</div><div class="lbl">帳號與 API Key</div></div>
+<div class="stat"><div class="num" id="siteVisits">…</div><div class="lbl">👁️ 首頁真實瀏覽（GoatCounter）</div></div>
 </div>
 </div>
 
@@ -169,6 +170,14 @@ clearBtn.addEventListener("click", function(){
 });
 renderFilters();
 render();
+</script>
+<script>
+(function(){var el=document.getElementById('siteVisits');if(!el)return;
+fetch('https://cavedu.goatcounter.com/counter/'+encodeURIComponent('/cavedu-ai-literacy-playground/')+'.json')
+.then(function(r){return r.ok?r.json():null})
+.then(function(d){var n=d?Number(String(d.count||'').replace(/[^0-9]/g,'')):NaN;
+ if(Number.isFinite(n)){el.textContent=n.toLocaleString()}else{el.closest('.stat').style.display='none'}})
+.catch(function(){el.closest('.stat').style.display='none'})})();
 </script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
