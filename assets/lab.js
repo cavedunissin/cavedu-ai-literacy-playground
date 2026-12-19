@@ -113,3 +113,17 @@ window.L = (function(){
   return {el:el,v:v,s:s,chk:chk,fmt:fmt,pct:pct,rng:rng,gauss:gauss,cdf:cdf,
     softmax:softmax,metric:metric,bars:bars,lines:lines,scatter:scatter,init:init,ctx:ctx};
 })();
+
+/* Per-lab real view counter (GoatCounter public counts; 404 body = 0 views) */
+document.addEventListener("DOMContentLoaded",function(){
+ var nav=document.querySelector(".topbar nav"); if(!nav||document.getElementById("labVisits"))return;
+ var pill=document.createElement("span"); pill.id="labVisits";
+ pill.textContent="👁️ 真實瀏覽 … 次"; pill.title="本頁 GoatCounter 真實瀏覽次數";
+ pill.style.cssText="margin-left:auto;padding:.3rem .75rem;border-radius:999px;font-size:.85rem;font-weight:700;white-space:nowrap;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)";
+ nav.appendChild(pill);
+ fetch("https://cavedu.goatcounter.com/counter/"+encodeURIComponent(location.pathname+location.search)+".json")
+  .then(function(r){return r.json()})
+  .then(function(d){var n=Number(String(d.count||"").replace(/[^0-9]/g,""));
+   if(Number.isFinite(n))pill.textContent="👁️ 真實瀏覽 "+n.toLocaleString()+" 次";else pill.style.display="none"})
+  .catch(function(){pill.style.display="none"});
+});
