@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>參數量 vs 模型智商｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="拉參數從 1B 到 1T，看能力、湧現與成本怎麼變（示意）。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="參數量 vs 模型智商｜CAVEDU AI Literacy Playground">
+<meta property="og:description" content="拉參數從 1B 到 1T，看能力、湧現與成本怎麼變（示意）。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c1d95'/%3E%3Ccircle cx='22' cy='40' r='6' fill='%23fbbf24'/%3E%3Ccircle cx='34' cy='22' r='6' fill='%23fff'/%3E%3Ccircle cx='46' cy='38' r='6' fill='%23fbbf24'/%3E%3Cpath d='M22 40L34 22L46 38' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="topbar"><nav aria-label="CAVEDU Playground 導覽">
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html" aria-current="page">AI Literacy</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a>
+</nav></header>
+<main id="main" class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#6d28d9;font-weight:700">B．生成式 AI 與語言模型</span>（模型怎麼生成）　<span class="timechip">建議 12 分鐘</span></p>
+<h1 class="lab">參數量 vs 模型智商</h1>
+<p class="blurb">拉參數從 1B 到 1T，看能力、湧現與成本怎麼變（示意）。</p>
+<section class="panel">
+<h2>動手玩</h2>
+<div class="controls">
+<label class="ctrl"><span>模型參數量 <b id="paramsVal"></b></span><input type="range" id="params" min="0" max="30" step="1" value="10" data-unit=""></label>
+<label class="ctrl"><span>訓練資料量 <b id="dataVal"></b></span><input type="range" id="data" min="10" max="200" step="5" value="100" data-unit="%"></label>
+<label class="ctrl"><span>量化位元數 <b id="bitsVal"></b></span><input type="range" id="bits" min="4" max="16" step="2" value="16" data-unit=" bit"></label></div>
+<canvas class="viz" id="viz" width="680" height="360"></canvas><div class="metrics" id="metrics"></div>
+<p class="note"><b>誠實標示：這是示意圖，不載入任何真實大模型。</b>做法比照「下一個字猜猜看」——那頁的機率分布是頁面內建的示意分布（logits 經 softmax），不是真的 LLM 在跑；這一頁同理，能力曲線是依 scaling law 的形狀（對數成長、邊際遞減）畫的教學示意，數字是相對量級，不是某個模型的實測智商。真實模型還受資料品質、架構、訓練配方影響，參數大不保證聰明。</p>
+</section>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>理解 scaling：參數變大能力以對數方式成長、邊際遞減，成本與耗電卻近乎線性暴漲。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「參數翻倍＝智商翻倍」——能力是對數成長，帳單才是線性成長。</p></div>
+</div>
+<details class="fold">
+<summary>教師提問</summary>
+<p>從 10B 到 100B、100B 到 1T，哪一段最划算？湧現能力為什麼常在某個規模突然出現？</p>
+</details>
+<details class="fold promptbox">
+<summary>複製這段 prompt 問 AI</summary>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「參數量 vs 模型智商」這個 lab（示意圖，不載入真實大模型）。頁面上有這些真實控制項：「模型參數量」滑桿（1B–1T，對數刻度）、「訓練資料量」滑桿、「量化位元數」滑桿。學習目標是理解 scaling 的對數成長與成本。請依序問我三個問題，帶我調整控制項觀察能力曲線、湧現門檻與成本怎麼變，最後請我用一句話總結，你再檢查。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</details>
+<p class="closing">聰明是對數成長，帳單是線性成長——選模型先算總帳。</p>
+<section class="related" aria-label="相關實驗室" style="margin:1.2rem 0"><h2 style="color:#4c1d95;font-size:1.15rem">相關實驗室</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem"><a href="next-token-prediction.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>下一個字猜猜看</b><br><span style="color:#5b4b6b;font-size:.92rem">看候選字機率，一步步把句子生成出來。</span></a><a href="temperature-sampling.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>Temperature 溫度旋鈕</b><br><span style="color:#5b4b6b;font-size:.92rem">調溫度重複抽樣，看輸出從穩定變發散。</span></a><a href="token-cost.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>Token 怎麼切、怎麼算錢</b><br><span style="color:#5b4b6b;font-size:.92rem">貼上中英文句子，看 token 切分與費用估算。</span></a></div></section>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a>　<a href="../papers.html">AI 脈絡時間軸 →</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js?v=2"></script>
+<script>
+function fmtP(logB){var b=Math.pow(10,logB);return b>=1000?L.fmt(b/1000,b>=10000?0:1)+'T':L.fmt(b,b<10?1:0)+'B';}
+function ability(logB,data){var x=logB+Math.log10(data/100)*0.7;return 100/(1+Math.exp(-(x-1.15)*1.55));}
+function updateLab(){
+  var p=L.v('params')/10,data=L.v('data'),bits=L.v('bits');
+  L.el('paramsVal').textContent=fmtP(p);
+  var ab=ability(p,data);
+  var memGB=Math.pow(10,p)*bits/8;
+  var relCost=Math.pow(10,p-1)*(data/100);
+  var c=L.el('viz'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
+  var Lm=54,W=c.width-Lm-24,H=250,Tm=30;
+  function X(x){return Lm+W*x/3;} function Y(y){return Tm+H-H*y/100;}
+  g.font='12px sans-serif';g.fillStyle='#6b5b7a';g.textAlign='center';
+  [0,1,2,3].forEach(function(x){g.strokeStyle='#ddd6fe';g.beginPath();g.moveTo(X(x),Tm);g.lineTo(X(x),Tm+H);g.stroke();g.fillText(fmtP(x),X(x),Tm+H+20);});
+  [0,50,100].forEach(function(y){g.textAlign='right';g.fillText(y,Lm-6,Y(y)+4);g.textAlign='center';});
+  g.fillText('參數量（對數刻度）→',Lm+W/2,Tm+H+42);
+  // emergence zone
+  g.fillStyle='rgba(251,191,36,.22)';g.fillRect(X(1.5),Tm,X(2.3)-X(1.5),H);
+  g.fillStyle='#92400e';g.fillText('湧現區',X(1.9),Tm+16);
+  g.strokeStyle='#6d28d9';g.lineWidth=3;g.beginPath();
+  for(var i=0;i<=60;i++){var x=i/20,y=ability(x,data);i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y));}
+  g.stroke();
+  g.fillStyle='#be185d';g.beginPath();g.arc(X(p),Y(ab),8,0,6.2832);g.fill();
+  g.font='bold 14px sans-serif';g.fillText(fmtP(p)+' → 能力 '+L.fmt(ab,0),Math.min(Math.max(X(p),110),c.width-110),Y(ab)-16);
+  var emerge=p<1.5?'還沒到':(p<2.3?'湧現區內':'已過門檻');
+  L.el('metrics').innerHTML=
+    L.metric('參數量',fmtP(p),'對數刻度滑桿')+
+    L.metric('示意能力分',L.fmt(ab,0)+' / 100','對數成長、邊際遞減')+
+    L.metric('湧現狀態',emerge,'多步推理等能力常在此區出現')+
+    L.metric('權重記憶體',memGB>=1000?L.fmt(memGB/1000,1)+' TB':L.fmt(memGB,0)+' GB',bits+' bit 量化')+
+    L.metric('相對訓練成本','×'+(relCost>=100?L.fmt(relCost,0):L.fmt(relCost,1)),'以 10B、資料 100% 為 1')+
+    L.metric('誠實標示','示意圖','不載入真實大模型');
+}
+L.init(updateLab);
+</script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
