@@ -42,12 +42,24 @@
 <textarea id="text">人工智慧正在改變教育，學生可以用 AI 練習寫作與程式設計，但查證能力比生成速度更重要。</textarea></label>
 <div class="chips" id="chips"></div>
 <div class="metrics" id="metrics"></div>
-<p class="note">切分規則（教學用近似，接近常見 BPE 行為）：中文字一字約 1 token、常見標點 1 token；英文單字依長度切成約每 4 字母 1 token；數字每 1–3 位 1 token。實際模型切法略有差異，量級相同。</p>
+<p class="note">切分規則（教學用近似）：中文字一字約 1 token、常見標點 1 token；英文約每 4 字母 1 token；數字每 1–3 位 1 token。<b>但每家模型用自己的分詞器（tokenizer），同一句話切出來的 token 數可以差很多</b>，本頁只是量級估算，真正計費看該模型的官方計數。</p>
+<details class="fold" open>
+<summary>不同模型，切法真的不一樣（近似值）</summary>
+<p>分詞器就是模型的「切字刀」，詞彙表越大、中文訓練資料越多，中文切得越省：</p>
+<ul>
+<li><b>GPT-4 世代（cl100k_base，詞彙約 10 萬）</b>：中文同義句約為英文的 <b>2 倍</b> token，生僻字甚至一字拆 2–3 個。</li>
+<li><b>GPT-4o／GPT-5 世代（o200k_base，詞彙約 20 萬）</b>：中文約英文的 <b>1.3 倍</b>，常見詞如「人工智慧」4 字只切 2 個 token。</li>
+<li><b>Claude、Gemini</b>：各有自家分詞器，中文約比英文多 <b>一成左右</b>（實測因句子而異）。</li>
+<li><b>Qwen、DeepSeek</b>（中文資料多）：中文一字約 <b>0.55–0.6 token</b>，同義句甚至比英文還省。</li>
+<li><b>Llama</b>：英文為主，中文一字約 0.65–0.9 token，介於中間。</li>
+</ul>
+<p>粗略換算：英文約 4 字元／token；中文在新模型約 1.3 字／token、舊模型不到 1 字／token。以上為公開實測的近似範圍，換句子就會變，別拿來精算帳單。</p>
+</details>
 
 </section>
 <div class="meta-grid">
 <div class="meta-box"><h4>學習目標</h4><p>理解 token 不是字也不是詞，並能估算一段文字的 token 數與成本。</p></div>
-<div class="meta-box"><h4>要打破的誤解</h4><p>「一個字＝一個 token」——英文常一詞多 token，中文一字約一到兩個 token。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「一個字＝一個 token」和「每家模型切法一樣」——英文常一詞多 token，中文依分詞器一字約 0.6–2 個 token。</p></div>
 </div>
 <details class="fold">
 <summary>教師提問</summary>
@@ -55,7 +67,7 @@
 </details>
 <details class="fold promptbox">
 <summary>複製這段 prompt 問 AI</summary>
-<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「Token 怎麼切、怎麼算錢」這個 lab。頁面上有這些真實控制項：「輸入文字」文字框、「每千 token 價格」滑桿（NT$0.1–10）、「範例」選單（中文／英文／程式碼）。學習目標是：理解 token 不是字也不是詞，並能估算一段文字的 token 數與成本。 要打破的誤解是：「一個字＝一個 token」——英文常一詞多 token，中文一字約一到兩個 token。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「Token 怎麼切、怎麼算錢」這個 lab。頁面上有這些真實控制項：「輸入文字」文字框、「每千 token 價格」滑桿（NT$0.1–10）、「範例」選單（中文／英文／程式碼）。學習目標是：理解 token 不是字也不是詞，並能估算一段文字的 token 數與成本。 要打破的誤解是：「一個字＝一個 token」——英文常一詞多 token，中文依分詞器一字約 0.6–2 個 token。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
 <button class="btn" id="copyPrompt" type="button">複製 prompt</button>
 </details>
 <p class="closing">先估 token，再談成本與長度——它是 AI 世界的計量單位。</p>
