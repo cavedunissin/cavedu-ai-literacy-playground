@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>長條、折線、圓餅怎麼選｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="同一組數據換圖型，看哪種最誠實。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="長條、折線、圓餅怎麼選｜CAVEDU AI Literacy Playground">
+<meta property="og:description" content="同一組數據換圖型，看哪種最誠實。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c1d95'/%3E%3Ccircle cx='22' cy='40' r='6' fill='%23fbbf24'/%3E%3Ccircle cx='34' cy='22' r='6' fill='%23fff'/%3E%3Ccircle cx='46' cy='38' r='6' fill='%23fbbf24'/%3E%3Cpath d='M22 40L34 22L46 38' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="topbar"><nav aria-label="CAVEDU Playground 導覽">
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html" aria-current="page">AI Literacy</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a>
+</nav></header>
+<main id="main" class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#0e7490;font-weight:700">G．圖表與統計</span>（科學與統計基礎）　<span class="timechip">建議 10 分鐘</span></p>
+<h1 class="lab">長條、折線、圓餅怎麼選</h1>
+<p class="blurb">同一組數據換圖型，看哪種最誠實。</p>
+<section class="panel">
+<h2>動手玩</h2>
+<div class="controls">
+<label class="ctrl"><span>圖型</span><select id="kind"><option value="bar">長條圖</option><option value="line">折線圖</option><option value="pie">圓餅圖</option></select></label>
+<label class="ctrl"><span>類別數 <b id="kVal"></b></span><input type="range" id="k" min="3" max="10" step="1" value="5" data-unit=" 類"></label></div>
+<canvas class="viz" id="viz" width="680" height="340"></canvas><div class="metrics" id="metrics"></div>
+<p class="note">同一組數據三種畫法。類別越多，圓餅越難讀；折線暗示連續趨勢，類別之間沒順序時會誤導。</p>
+</section>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>依資料型態選圖：比較用長條、趨勢用折線、占比用圓餅（小心）。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「圖越立體越厲害」——3D 圓餅最會騙眼睛。</p></div>
+</div>
+<details class="fold">
+<summary>教師提問</summary>
+<p>月營收趨勢該用哪種圖？市佔率呢？為什麼圓餅圖常被統計學家嫌棄？</p>
+</details>
+<details class="fold promptbox">
+<summary>複製這段 prompt 問 AI</summary>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「長條、折線、圓餅怎麼選」這個 lab。頁面上有這些真實控制項：「圖型」選單、「類別數」滑桿。學習目標是：依資料型態選圖：比較用長條、趨勢用折線、占比用圓餅（小心）。 要打破的誤解是：「圖越立體越厲害」——3D 圓餅最會騙眼睛。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</details>
+<p class="closing">先想你要讀者比較什麼，再選圖。</p>
+<section class="related" aria-label="相關實驗室" style="margin:1.2rem 0"><h2 style="color:#4c1d95;font-size:1.15rem">相關實驗室</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem"><a href="percent-change.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>百分比的陷阱</b><br><span style="color:#5b4b6b;font-size:.92rem">漲 50% 再跌 50%，為什麼回不到原點。</span></a><a href="distribution-shape.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>分布形狀：平均藏了什麼</b><br><span style="color:#5b4b6b;font-size:.92rem">調偏斜程度，看同一平均、完全不同的世界。</span></a><a href="regression-to-mean.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>回歸平均：神奇療法？</b><br><span style="color:#5b4b6b;font-size:.92rem">最差的一次之後通常變好，不必是療法有效。</span></a></div></section>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a>　<a href="../papers.html">AI 脈絡時間軸 →</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js?v=2"></script>
+<script>
+function updateLab(){var kind=L.s('kind'),k=L.v('k');var r=L.rng(7),vals=[];
+  for(var i=0;i<k;i++)vals.push(20+r()*70);
+  var c=L.el('viz'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
+  var cols=['#6d28d9','#be185d','#b45309','#0f766e','#1d4ed8','#7c3aed','#db2777','#d97706','#059669','#2563eb'];
+  var max=Math.max.apply(null,vals),sum=vals.reduce(function(a,b){return a+b;},0);
+  g.font='13px sans-serif';
+  if(kind==='bar'){var bw=(c.width-100)/k;vals.forEach(function(v,i){var h=240*v/max;g.fillStyle=cols[i];g.fillRect(60+i*bw+4,280-h,bw-8,h);g.fillStyle='#241533';g.textAlign='center';g.fillText(L.fmt(v,0),60+i*bw+bw/2,272-h);g.fillText('類'+(i+1),60+i*bw+bw/2,302);});}
+  else if(kind==='line'){g.strokeStyle='#6d28d9';g.lineWidth=3;g.beginPath();vals.forEach(function(v,i){var x=60+(c.width-120)*i/(k-1),y=280-240*v/max;i?g.lineTo(x,y):g.moveTo(x,y);});g.stroke();
+   vals.forEach(function(v,i){var x=60+(c.width-120)*i/(k-1),y=280-240*v/max;g.fillStyle='#be185d';g.beginPath();g.arc(x,y,5,0,6.2832);g.fill();g.fillStyle='#241533';g.textAlign='center';g.fillText('類'+(i+1),x,302);});}
+  else{var a=-Math.PI/2;vals.forEach(function(v,i){var sw=6.2832*v/sum;g.fillStyle=cols[i];g.beginPath();g.moveTo(340,165);g.arc(340,165,130,a,a+sw);g.closePath();g.fill();a+=sw;});
+   g.fillStyle='#241533';g.textAlign='left';vals.forEach(function(v,i){g.fillStyle=cols[i];g.fillRect(500,40+i*26,14,14);g.fillStyle='#241533';g.fillText('類'+(i+1)+' '+L.fmt(v/sum*100,0)+'%',522,52+i*26);});}
+  var verdict=kind==='bar'?'比較大小最清楚':kind==='line'?'適合有順序的趨勢':'占比直覺、精確比較差';
+  L.el('metrics').innerHTML=L.metric('目前圖型',{bar:'長條圖',line:'折線圖',pie:'圓餅圖'}[kind],verdict)+L.metric('類別數',k+' 類',k>6&&kind==='pie'?'圓餅開始難讀':'')+L.metric('最大值占比',L.fmt(max/sum*100,0)+'%','')+L.metric('選圖原則','比較／趨勢／占比','先定義問題');}
+  L.init(updateLab);
+</script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

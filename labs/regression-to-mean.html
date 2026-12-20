@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回歸平均：神奇療法？｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="最差的一次之後通常變好，不必是療法有效。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="回歸平均：神奇療法？｜CAVEDU AI Literacy Playground">
+<meta property="og:description" content="最差的一次之後通常變好，不必是療法有效。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c1d95'/%3E%3Ccircle cx='22' cy='40' r='6' fill='%23fbbf24'/%3E%3Ccircle cx='34' cy='22' r='6' fill='%23fff'/%3E%3Ccircle cx='46' cy='38' r='6' fill='%23fbbf24'/%3E%3Cpath d='M22 40L34 22L46 38' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="topbar"><nav aria-label="CAVEDU Playground 導覽">
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html" aria-current="page">AI Literacy</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a>
+</nav></header>
+<main id="main" class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#0e7490;font-weight:700">G．圖表與統計</span>（科學與統計基礎）　<span class="timechip">建議 12 分鐘</span></p>
+<h1 class="lab">回歸平均：神奇療法？</h1>
+<p class="blurb">最差的一次之後通常變好，不必是療法有效。</p>
+<section class="panel">
+<h2>動手玩</h2>
+<div class="controls">
+<label class="ctrl"><span>表現中運氣成分 <b id="luckVal"></b></span><input type="range" id="luck" min="0" max="100" step="1" value="60" data-unit="%"></label>
+<label class="ctrl"><span>挑選門檻（只看低於此分） <b id="cutVal"></b></span><input type="range" id="cut" min="30" max="70" step="1" value="45" data-unit=" 分"></label></div>
+<canvas class="viz" id="viz" width="680" height="340"></canvas><div class="metrics" id="metrics"></div>
+<p class="note">每人實力固定、表現＝實力＋運氣。只挑這次最低分的一群，下次不做任何事也會自動變好。</p>
+</section>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>理解極端表現下一次自然往平均靠，別把功勞全給介入。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「罵完就進步、誇完就退步」——多半只是回歸平均。</p></div>
+</div>
+<details class="fold">
+<summary>教師提問</summary>
+<p>球員封面魔咒、速度照相機裝在事故高峰路段，怎麼用回歸平均解釋？</p>
+</details>
+<details class="fold promptbox">
+<summary>複製這段 prompt 問 AI</summary>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「回歸平均：神奇療法？」這個 lab。頁面上有這些真實控制項：「運氣成分」滑桿、「挑選極端程度」滑桿。學習目標是：理解極端表現下一次自然往平均靠，別把功勞全給介入。 要打破的誤解是：「罵完就進步、誇完就退步」——多半只是回歸平均。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</details>
+<p class="closing">極端之後變正常，先別急著找功臣。</p>
+<section class="related" aria-label="相關實驗室" style="margin:1.2rem 0"><h2 style="color:#4c1d95;font-size:1.15rem">相關實驗室</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem"><a href="sampling-bias.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>抽樣偏差：問誰決定答案</b><br><span style="color:#5b4b6b;font-size:.92rem">只問方便問到的人，民調結果偏多少。</span></a><a href="error-bars.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>誤差線：數字不是一個點</b><br><span style="color:#5b4b6b;font-size:.92rem">拉樣本數，看信賴區間怎麼縮小。</span></a><a href="chart-choice.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>長條、折線、圓餅怎麼選</b><br><span style="color:#5b4b6b;font-size:.92rem">同一組數據換圖型，看哪種最誠實。</span></a></div></section>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a>　<a href="../papers.html">AI 脈絡時間軸 →</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js?v=2"></script>
+<script>
+function updateLab(){var luck=L.v('luck')/100,cut=L.v('cut');var r=L.rng(23),pts=[],sel=[];
+  for(var i=0;i<300;i++){var skill=65+L.gauss(r)*10*(1-luck*0.7);
+   var a=skill+L.gauss(r)*22*luck,b=skill+L.gauss(r)*22*luck;
+   pts.push({x:Math.max(0,Math.min(1,a/110)),y:Math.max(0,Math.min(1,b/110)),c:a<cut?'#be185d':'#7c3aed',a:a<cut?0.95:0.35});
+   if(a<cut)sel.push([a,b]);}
+  L.scatter('viz',pts,{xlabel:'這次表現 →',ylabel:'下次表現'});
+  var m1=sel.length?sel.reduce(function(s,p){return s+p[0];},0)/sel.length:0;
+  var m2=sel.length?sel.reduce(function(s,p){return s+p[1];},0)/sel.length:0;
+  L.el('metrics').innerHTML=L.metric('被挑中的人',sel.length+' 人','這次低於 '+cut+' 分')+L.metric('他們這次平均',L.fmt(m1,1),'')+L.metric('下次自動變',L.fmt(m2,1),'什麼都沒做')+L.metric('假進步','+'+L.fmt(m2-m1,1)+' 分','回歸平均');}
+  L.init(updateLab);
+</script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>抽樣偏差：問誰決定答案｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="只問方便問到的人，民調結果偏多少。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="抽樣偏差：問誰決定答案｜CAVEDU AI Literacy Playground">
+<meta property="og:description" content="只問方便問到的人，民調結果偏多少。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c1d95'/%3E%3Ccircle cx='22' cy='40' r='6' fill='%23fbbf24'/%3E%3Ccircle cx='34' cy='22' r='6' fill='%23fff'/%3E%3Ccircle cx='46' cy='38' r='6' fill='%23fbbf24'/%3E%3Cpath d='M22 40L34 22L46 38' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="topbar"><nav aria-label="CAVEDU Playground 導覽">
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html" aria-current="page">AI Literacy</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a>
+</nav></header>
+<main id="main" class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#0e7490;font-weight:700">G．圖表與統計</span>（科學與統計基礎）　<span class="timechip">建議 10 分鐘</span></p>
+<h1 class="lab">抽樣偏差：問誰決定答案</h1>
+<p class="blurb">只問方便問到的人，民調結果偏多少。</p>
+<section class="panel">
+<h2>動手玩</h2>
+<div class="controls">
+<label class="ctrl"><span>受訪者偏向支持方程度 <b id="biasVal"></b></span><input type="range" id="bias" min="0" max="100" step="1" value="60" data-unit="%"></label>
+<label class="ctrl"><span>樣本數 <b id="nVal"></b></span><input type="range" id="n" min="50" max="10000" step="50" value="1000" data-unit=" 人"></label></div>
+<canvas class="viz" id="viz" width="680" height="260"></canvas><div class="metrics" id="metrics"></div>
+<p class="note">真實支持率固定 50%。受訪管道越偏向支持方（例如只在粉絲專頁投票），量到的支持率越高；樣本數只縮小隨機誤差，修不了偏差。</p>
+</section>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>理解樣本組成偏了，結論就偏了——人數多也救不回來。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「問一萬人一定準」——一萬個同溫層，還是同溫層。</p></div>
+</div>
+<details class="fold">
+<summary>教師提問</summary>
+<p>網路投票和隨機抽樣差在哪？AI 訓練資料的抽樣偏差長什麼樣？</p>
+</details>
+<details class="fold promptbox">
+<summary>複製這段 prompt 問 AI</summary>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「抽樣偏差：問誰決定答案」這個 lab。頁面上有這些真實控制項：「受訪者偏向」滑桿、「樣本數」滑桿。學習目標是：理解樣本組成偏了，結論就偏了——人數多也救不回來。 要打破的誤解是：「問一萬人一定準」——一萬個同溫層，還是同溫層。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</details>
+<p class="closing">先問「問了誰」，再相信那個百分比。</p>
+<section class="related" aria-label="相關實驗室" style="margin:1.2rem 0"><h2 style="color:#4c1d95;font-size:1.15rem">相關實驗室</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem"><a href="error-bars.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>誤差線：數字不是一個點</b><br><span style="color:#5b4b6b;font-size:.92rem">拉樣本數，看信賴區間怎麼縮小。</span></a><a href="chart-choice.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>長條、折線、圓餅怎麼選</b><br><span style="color:#5b4b6b;font-size:.92rem">同一組數據換圖型，看哪種最誠實。</span></a><a href="percent-change.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>百分比的陷阱</b><br><span style="color:#5b4b6b;font-size:.92rem">漲 50% 再跌 50%，為什麼回不到原點。</span></a></div></section>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a>　<a href="../papers.html">AI 脈絡時間軸 →</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js?v=2"></script>
+<script>
+function updateLab(){var bias=L.v('bias')/100,n=L.v('n');var measured=0.5+bias*0.45;var moe=1.96*Math.sqrt(0.25/n);
+  L.bars('viz',[{label:'真實支持率',value:50,max:100,color:'#6d28d9',text:'50.0%'},{label:'量到的支持率',value:measured*100,max:100,color:'#be185d',text:L.pct(measured)},{label:'隨機誤差範圍 ±',value:moe*100,max:100,color:'#b45309',text:'±'+L.fmt(moe*100,1)+' 個百分點'}]);
+  L.el('metrics').innerHTML=L.metric('量到支持率',L.pct(measured),'真實值 50%')+L.metric('偏差',L.fmt((measured-0.5)*100,1)+' 個百分點','加樣本數不會消失')+L.metric('隨機誤差 ±',L.fmt(moe*100,1)+' 個百分點','樣本越大越小')+L.metric('結論',bias>0.3?'偏差主導':'大致可信','先看抽樣方式');}
+  L.init(updateLab);
+</script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

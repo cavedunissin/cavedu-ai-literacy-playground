@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分布形狀：平均藏了什麼｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="調偏斜程度，看同一平均、完全不同的世界。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="分布形狀：平均藏了什麼｜CAVEDU AI Literacy Playground">
+<meta property="og:description" content="調偏斜程度，看同一平均、完全不同的世界。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c1d95'/%3E%3Ccircle cx='22' cy='40' r='6' fill='%23fbbf24'/%3E%3Ccircle cx='34' cy='22' r='6' fill='%23fff'/%3E%3Ccircle cx='46' cy='38' r='6' fill='%23fbbf24'/%3E%3Cpath d='M22 40L34 22L46 38' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="topbar"><nav aria-label="CAVEDU Playground 導覽">
+<span class="brand">CAVEDU Playground</span>
+<a href="../index.html" aria-current="page">AI Literacy</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a>
+</nav></header>
+<main id="main" class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#0e7490;font-weight:700">G．圖表與統計</span>（科學與統計基礎）　<span class="timechip">建議 10 分鐘</span></p>
+<h1 class="lab">分布形狀：平均藏了什麼</h1>
+<p class="blurb">調偏斜程度，看同一平均、完全不同的世界。</p>
+<section class="panel">
+<h2>動手玩</h2>
+<div class="controls">
+<label class="ctrl"><span>分布形狀</span><select id="shape"><option value="normal">常態（鐘形）</option><option value="skew">右偏（長尾）</option><option value="bimodal">雙峰（兩群人）</option></select></label>
+<label class="ctrl"><span>離散程度 <b id="sdVal"></b></span><input type="range" id="sd" min="5" max="30" step="1" value="12" data-unit=" 分"></label></div>
+<canvas class="viz" id="viz" width="680" height="340"></canvas><div class="metrics" id="metrics"></div>
+<p class="note">三種分布平均都約 70 分。紅線平均、紫線中位數，形狀決定它們分不分岔。</p>
+</section>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>看分布形狀（常態、右偏、雙峰）而不只看平均。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「平均一樣就是一樣」——形狀不同，故事完全不同。</p></div>
+</div>
+<details class="fold">
+<summary>教師提問</summary>
+<p>考試平均 70 分，可能是全班 70，也可能一半 40 一半 100，教學對策差在哪？</p>
+</details>
+<details class="fold promptbox">
+<summary>複製這段 prompt 問 AI</summary>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「分布形狀：平均藏了什麼」這個 lab。頁面上有這些真實控制項：「分布形狀」選單、「離散程度」滑桿。學習目標是：看分布形狀（常態、右偏、雙峰）而不只看平均。 要打破的誤解是：「平均一樣就是一樣」——形狀不同，故事完全不同。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</details>
+<p class="closing">先看分布，再談平均。</p>
+<section class="related" aria-label="相關實驗室" style="margin:1.2rem 0"><h2 style="color:#4c1d95;font-size:1.15rem">相關實驗室</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem"><a href="regression-to-mean.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>回歸平均：神奇療法？</b><br><span style="color:#5b4b6b;font-size:.92rem">最差的一次之後通常變好，不必是療法有效。</span></a><a href="sampling-bias.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>抽樣偏差：問誰決定答案</b><br><span style="color:#5b4b6b;font-size:.92rem">只問方便問到的人，民調結果偏多少。</span></a><a href="error-bars.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>誤差線：數字不是一個點</b><br><span style="color:#5b4b6b;font-size:.92rem">拉樣本數，看信賴區間怎麼縮小。</span></a></div></section>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a>　<a href="../papers.html">AI 脈絡時間軸 →</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js?v=2"></script>
+<script>
+function updateLab(){var shape=L.s('shape'),sd=L.v('sd');var r=L.rng(11),xs=[];
+  for(var i=0;i<600;i++){var x;if(shape==='normal')x=70+L.gauss(r)*sd;
+   else if(shape==='skew')x=70-sd*0.9+Math.abs(L.gauss(r))*sd*1.35;
+   else x=(r()<0.5?70-sd*1.4:70+sd*1.4)+L.gauss(r)*sd*0.45;
+   xs.push(Math.max(0,Math.min(120,x)));}
+  var sorted=xs.slice().sort(function(a,b){return a-b;});
+  var mean=xs.reduce(function(a,b){return a+b;},0)/xs.length,med=sorted[300];
+  var bins=30,counts=new Array(bins).fill(0);
+  xs.forEach(function(x){counts[Math.min(bins-1,Math.floor(x/120*bins))]++;});
+  var maxC=Math.max.apply(null,counts),c=L.el('viz'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
+  var Lm=46,W=c.width-Lm-20,H=250;
+  counts.forEach(function(cnt,i){var bw=W/bins,bh=H*cnt/maxC;g.fillStyle='#7c3aed';g.fillRect(Lm+i*bw+1,30+H-bh,bw-2,bh);});
+  function vline(x,color,label){var px=Lm+W*x/120;g.strokeStyle=color;g.lineWidth=2.5;g.beginPath();g.moveTo(px,20);g.lineTo(px,30+H);g.stroke();g.fillStyle=color;g.font='13px sans-serif';g.textAlign='center';g.fillText(label,px,16);}
+  vline(med,'#6d28d9','中位數 '+L.fmt(med,0));vline(mean,'#be185d','平均 '+L.fmt(mean,0));
+  g.fillStyle='#6b5b7a';g.textAlign='center';g.fillText('分數 →',c.width/2,30+H+26);
+  L.el('metrics').innerHTML=L.metric('平均',L.fmt(mean,1),'')+L.metric('中位數',L.fmt(med,1),'')+L.metric('形狀',{normal:'常態',skew:'右偏長尾',bimodal:'雙峰'}[shape],'')+L.metric('讀圖順序','形狀→中心→離散','');}
+  L.init(updateLab);
+</script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
