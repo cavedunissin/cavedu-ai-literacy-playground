@@ -41,6 +41,23 @@
 <p class="note">每格是一則訊息（第 1 則是你的重要指示）。紫色＝還在視窗內、灰色＝已被擠出。系統提示通常固定保留，這裡只算對話部分。</p>
 
 </section>
+<section class="panel">
+<h2>裝不下怎麼辦？常見的上下文處理方法</h2>
+<p>視窗有限是事實，工程上就想辦法「只把對的東西放進去」。點一種方法，看它怎麼取捨（數字為示意量級，不是某家產品的實測）：</p>
+<div class="type-btns" id="stratBtns"></div>
+<div id="stratBox"></div>
+<div class="metrics" id="stratMetrics"></div>
+<p class="note">沒有免費午餐：省 token 的方法可能漏資訊，保資訊的方法要花錢或花時間。實務上常混用，例如 RAG 找片段＋摘要壓對話＋prompt caching 省重複前綴的錢。</p>
+<details class="fold"><summary>名詞速查</summary>
+<p><b>滑動視窗</b>：只留最近 N token，舊的丟掉。簡單，但早期指示會消失。</p>
+<p><b>截斷（truncation）</b>：超長就砍頭或砍尾。砍中間保頭尾也常見，因為開頭常是任務、結尾是最新問題。</p>
+<p><b>摘要／壓縮（summarization / compaction）</b>：把舊對話壓成一段摘要再塞回去。省空間，但細節與原話會遺失，摘要本身也可能寫錯。</p>
+<p><b>RAG 檢索</b>：文件先切塊（chunking）存進向量資料庫，提問時只撈最相關的幾塊放進視窗。文件再大也不用全塞，但撈錯塊就答錯。</p>
+<p><b>KV cache</b>：生成時把已算過的注意力結果存著重用，不必每生一個字就重算整段——這是加速，不是擴大視窗；對話越長，cache 吃的記憶體越多。</p>
+<p><b>Prompt caching</b>：相同的前綴（例如固定系統提示＋長文件）只算一次，之後重用打折。省錢省時，但內容一改就失效。</p>
+<p><b>長上下文模型</b>：直接把視窗做大（128K、1M token）。方便，但貴、慢，而且有「lost in the middle」：放在中間的資訊比較容易被忽略，開頭和結尾記得最好。</p>
+</details>
+</section>
 <div class="meta-grid">
 <div class="meta-box"><h4>學習目標</h4><p>理解 context window 是有限的滑動視窗，超出部分模型真的看不到。</p></div>
 <div class="meta-box"><h4>要打破的誤解</h4><p>「AI 記得整段對話」——視窗外的內容，對它來說不存在。</p></div>
@@ -51,7 +68,7 @@
 </details>
 <details class="fold promptbox">
 <summary>複製這段 prompt 問 AI</summary>
-<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「Context Window 會忘記」這個 lab。頁面上有這些真實控制項：「Context 容量」滑桿（500–8000 token）、「對話訊息數」滑桿（4–60 則）、「每則訊息長度」滑桿（50–600 token）。學習目標是：理解 context window 是有限的滑動視窗，超出部分模型真的看不到。 要打破的誤解是：「AI 記得整段對話」——視窗外的內容，對它來說不存在。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「Context Window 會忘記」這個 lab。頁面上有這些真實控制項：「Context 容量」滑桿（500–8000 token）、「對話訊息數」滑桿（4–60 則）、「每則訊息長度」滑桿（50–600 token），以及「上下文處理方法」按鈕（滑動視窗／截斷／摘要壓縮／RAG／prompt caching／長上下文）。學習目標是：理解 context window 是有限的滑動視窗，超出部分模型真的看不到。 要打破的誤解是：「AI 記得整段對話」——視窗外的內容，對它來說不存在。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
 <button class="btn" id="copyPrompt" type="button">複製 prompt</button>
 </details>
 <p class="closing">它不是忘了，是視窗裝不下——重要資訊要放在它看得到的地方。</p>
@@ -89,6 +106,33 @@ function updateLab(){
     L.metric('視窗使用率',L.pct(Math.min(1,total/cap),0),total>cap?'已溢出':'未溢出');
 }
 L.init(updateLab);
+
+// --- 上下文處理方法互動 ---
+var STRATS=[
+ {name:'滑動視窗',desc:'只留最近的對話，舊的直接丟。聊天機器人最常見的預設。',keep:35,cost:30,speed:90,risk:'早期指示消失，AI 突然「忘記」你交代過的事。'},
+ {name:'截斷保頭尾',desc:'超長就砍中間，保留開頭任務＋結尾最新問題。',keep:45,cost:30,speed:90,risk:'中間的關鍵細節被砍掉，而且你不會知道砍了什麼。'},
+ {name:'摘要壓縮',desc:'舊對話壓成摘要塞回視窗，重點還在、原話不在。',keep:70,cost:55,speed:60,risk:'摘要可能漏掉或寫錯細節，錯誤還會一路被當事實。'},
+ {name:'RAG 檢索',desc:'文件切塊存好，提問只撈相關片段進視窗。',keep:80,cost:45,speed:70,risk:'撈錯片段就自信地答錯；切塊切壞也會斷章取義。'},
+ {name:'Prompt caching',desc:'固定前綴只算一次重複用，省錢省時不省視窗。',keep:100,cost:35,speed:85,risk:'內容一改 cache 就失效；視窗還是那麼大。'},
+ {name:'長上下文模型',desc:'視窗直接做大到 128K–1M，整份文件塞進去。',keep:95,cost:100,speed:35,risk:'貴又慢；lost in the middle——中間的資訊容易被忽略。'}
+];
+var stratIdx=0;
+function bar(label,val,color){
+ return '<div style="margin:.35rem 0"><span style="display:inline-block;width:7.5em">'+label+'</span><span style="display:inline-block;vertical-align:middle;width:min(320px,55%);height:14px;background:#e9e2f5;border-radius:7px;overflow:hidden"><span style="display:block;height:100%;width:'+val+'%;background:'+color+'"></span></span> <b>'+val+'</b></div>';
+}
+function renderStrat(){
+ var st=STRATS[stratIdx];
+ document.querySelectorAll('#stratBtns button').forEach(function(b,i){b.className=i===stratIdx?'on':'';});
+ L.el('stratBox').innerHTML='<p><b>'+st.name+'</b>：'+st.desc+'</p>'+bar('資訊保留',st.keep,'#6d28d9')+bar('相對成本',st.cost,'#be185d')+bar('相對速度',st.speed,'#0e7490');
+ L.el('stratMetrics').innerHTML='<p class="note" style="grid-column:1/-1"><b>主要風險：</b>'+st.risk+'（上方數字為示意量級，非實測）</p>';
+}
+STRATS.forEach(function(st,i){
+ var b=document.createElement('button');b.type='button';b.textContent=st.name;
+ b.onclick=function(){stratIdx=i;renderStrat();};
+ L.el('stratBtns').appendChild(b);
+});
+renderStrat();
+
 
 </script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
