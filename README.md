@@ -82,7 +82,7 @@ python3 generate.py   # 資料驅動，可重跑，產出一致
 | 學術誠信情境 | `labs/academic-integrity.html` | 12 分鐘 |
 | 釣魚與 AI 詐騙 | `labs/phishing-red-flags.html` | 12 分鐘 |
 
-### F. 用 AI 做事（工作流與 Agent，6 個）
+### F. AI 代理（工作流與工具，6 個）
 
 | Lab | slug | 建議時間 |
 |---|---|---|
