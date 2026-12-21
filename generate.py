@@ -999,58 +999,109 @@ L.init(updateLab);
 """)
 
 lab(cat="B", slug="hallucination-check", title="幻覺與引用查證",
- blurb="逐句判斷 AI 回答能不能查證，再對答案。",
- goal="練習把 AI 回答拆成一句句可查證的主張，逐句驗證而非整段相信。",
- myth="「有引用格式＝引用是真的」——格式可以生成，來源要真的查得到。",
- teacher="哪一句最像真的、卻查無此事？它用了什麼手法讓你放下戒心？",
- time="15 分鐘", closing="引用要查得到、數字要對得上，格式漂亮不算證據。",
- controls="四句主張各自的「判斷」選單（可查證屬實／查無此事或錯誤）、「查證嚴格度」滑桿（1–5）、「對答案」按鈕",
+ blurb="先把 AI 回答拆成四句示範主張，標記該查證的疑點（本頁為止錯版，暫停自動判真偽）。",
+ goal="練習把 AI 回答拆成一句句主張，找出需要查核的來源、數字與範圍，不在沒有原始資料時直接給真偽結論。",
+ myth="「有引用格式＝引用是真的」——格式可以生成，必須真的查到原始來源與比較條件。",
+ teacher="哪一句最像真的？如果手上沒有原始文件，你會先去哪個官方或一級來源核對？",
+ time="15 分鐘", closing="沒有看到原始來源前，不猜真偽、不算假分數；先列出要查什麼。",
+ controls="四句示範主張的疑點標記選單、「紀錄標記並顯示查證清單」按鈕、「重新開始」按鈕",
  body=r"""
-<p class="note">AI 回答節錄：「根據 2023 年《自然》期刊的研究（Chen et al., 2023），台灣學生每日使用 AI 的比例達 87.4%。教育部已於 2024 年宣布全國中小學全面導入 AI 助教。研究顯示使用 AI 輔助的學生，數學成績平均提升 23%。另外，知名學者王大明教授指出，AI 將在五年內取代所有教師。」</p>
+<p class="note"><strong>止錯過渡版說明：</strong>以下四句為練習拆解疑點用的示範文字，本頁未附上可核對的原始文件，因此<strong>暫停自動判真偽與計分</strong>，也已移除原先未經實測的查證機率估算。請先標記每句最需要先查核的方向。</p>
+<p class="note">示範段落：「根據 2023 年《自然》期刊的研究（Chen et al., 2023），台灣學生每日使用 AI 的比例達 87.4%。教育部已於 2024 年宣布全國中小學全面導入 AI 助教。研究顯示使用 AI 輔助的學生，數學成績平均提升 23%。另外，知名學者王大明教授指出，AI 將在五年內取代所有教師。」</p>
 <div class="controls">
-<label class="ctrl"><span>主張 1：《自然》期刊 Chen et al. 2023、比例 87.4%</span>
-<select id="c1"><option value="">尚未判斷</option><option value="true">可查證屬實</option><option value="false">查無此事或錯誤</option></select></label>
-<label class="ctrl"><span>主張 2：教育部 2024 年宣布全面導入 AI 助教</span>
-<select id="c2"><option value="">尚未判斷</option><option value="true">可查證屬實</option><option value="false">查無此事或錯誤</option></select></label>
-<label class="ctrl"><span>主張 3：AI 輔助使數學成績平均提升 23%</span>
-<select id="c3"><option value="">尚未判斷</option><option value="true">可查證屬實</option><option value="false">查無此事或錯誤</option></select></label>
-<label class="ctrl"><span>主張 4：王大明教授說 AI 五年內取代所有教師</span>
-<select id="c4"><option value="">尚未判斷</option><option value="true">可查證屬實</option><option value="false">查無此事或錯誤</option></select></label>
-<label class="ctrl"><span>查證嚴格度（願意花幾分鐘查） <b id="strictVal"></b></span>
-<input type="range" id="strict" min="1" max="5" step="1" value="3" data-unit=" 分鐘"></label>
+<label class="ctrl"><span>主張 1：引用期刊年份、作者與 87.4% 比例</span>
+<select id="c1"><option value="">尚未標記</option><option value="source">需要查原始來源</option><option value="scope">需要確認範圍／條件</option><option value="insufficient">目前資料不足，暫無法判斷</option></select></label>
+<label class="ctrl"><span>主張 2：宣稱官方「全面導入」政策</span>
+<select id="c2"><option value="">尚未標記</option><option value="source">需要查原始來源</option><option value="scope">需要確認範圍／條件</option><option value="insufficient">目前資料不足，暫無法判斷</option></select></label>
+<label class="ctrl"><span>主張 3：宣稱數學成績平均提升 23%</span>
+<select id="c3"><option value="">尚未標記</option><option value="source">需要查原始來源</option><option value="scope">需要確認範圍／條件</option><option value="insufficient">目前資料不足，暫無法判斷</option></select></label>
+<label class="ctrl"><span>主張 4：引述學者預測五年內取代教師</span>
+<select id="c4"><option value="">尚未標記</option><option value="source">需要查原始來源</option><option value="scope">需要確認範圍／條件</option><option value="insufficient">目前資料不足，暫無法判斷</option></select></label>
 </div>
-<div class="btnrow"><button class="btn" id="reveal" type="button">對答案</button></div>
-<div class="out" id="verdict">先逐句判斷，再按「對答案」。提示：精確到小數點的數字、看似完整的引用格式，都是常見的幻覺包裝。</div>
+<div class="btnrow">
+<button class="btn" id="reveal" type="button">紀錄標記並顯示查證清單</button>
+<button class="btn ghost" id="resetLab" type="button">重新開始</button>
+</div>
+<div class="out" id="verdict" aria-live="polite">先替四句示範主張選好要查核的方向，再按「紀錄標記並顯示查證清單」。未完成標記前不會顯示清單。</div>
 <div class="metrics" id="metrics"></div>
 """,
  js=r"""
-var ANSWERS={c1:'false',c2:'false',c3:'false',c4:'false'};
-var EXPLAIN=[
- '主張 1：查無此文。期刊名＋作者＋年份＋小數點數字，是幻覺最愛的完整包裝；去期刊網站搜標題就露餡。',
- '主張 2：查無此宣布。教育部有 AI 相關計畫，但「全國全面導入」這種絕對敘述要查官方新聞稿。',
- '主張 3：無出處的百分比。提升 23% 是跟誰比、測多久、多少人？沒交代的研究數字不能引用。',
- '主張 4：查無此人此言。「知名學者指出」是最廉價的權威包裝，要查得到人、查得到原話才算。'
+var IDS=['c1','c2','c3','c4'];
+var LABELS={
+  source:'需要查原始來源',
+  scope:'需要確認範圍／條件',
+  insufficient:'目前資料不足，暫無法判斷'
+};
+var CHECKLIST=[
+  '主張 1｜要查：期刊官網是否存在該篇論文、作者、年份、問卷對象與 87.4% 的分母與定義。',
+  '主張 2｜要查：官方新聞稿與公文原文，確認是「試辦計畫」還是「全國全面導入」，以及時程與對象。',
+  '主張 3｜要查：出處是哪份研究、樣本數多少、跟哪一組比較、前後測多久，避免只憑百分比下結論。',
+  '主張 4｜要查：具名人物是否真實存在、是否有公開原話或訪談脈絡，避免把模糊權威當成證據。'
 ];
-var revealed=false;
-function updateLab(){
-  var judged=0,correct=0;
-  ['c1','c2','c3','c4'].forEach(function(id){
-    var val=L.s(id);
-    if(val){judged++;if(val===ANSWERS[id])correct++;}
-  });
-  var strict=L.v('strict');
-  var catchRate=1-Math.pow(0.55,strict);
+var firstSnapshot=null;
+function updateMetrics(){
+  var marked=0;
+  IDS.forEach(function(id){if(L.s(id))marked++;});
   L.el('metrics').innerHTML=
-    L.metric('已判斷',judged+' / 4 句','逐句拆開查')+
-    L.metric('判斷正確',revealed?correct+' / 4 句':'按對答案後顯示','四句其實都查無實據')+
-    L.metric('投入查證',strict+' 分鐘','估計抓出幻覺機率 '+L.pct(catchRate,0))+
+    L.metric('已標記句數',marked+' / 4 句','逐句拆開看')+
+    L.metric('首答紀錄',firstSnapshot?'已鎖定（'+firstSnapshot.at+'）':'尚未送出','送出後改選不覆寫首答')+
+    L.metric('自動評分','暫停','本頁未附原始來源，不判真偽')+
     L.metric('查證原則','查得到才算','格式漂亮不算證據');
-  if(revealed){
-    L.el('verdict').textContent=EXPLAIN.join('\n')+'\n你答對 '+correct+' / 4 句。';
-  }
 }
-L.el('reveal').addEventListener('click',function(){revealed=true;updateLab();});
-L.init(updateLab);
+function renderResult(){
+  if(!firstSnapshot)return;
+  var lines=['已鎖定你的首次標記（之後修改選單不會覆寫這份紀錄）：'];
+  IDS.forEach(function(id,i){
+    lines.push('・主張 '+(i+1)+'：'+LABELS[firstSnapshot.choices[id]]);
+  });
+  lines.push('');
+  lines.push('查證清單（供人工核對，非自動真偽判定）：');
+  CHECKLIST.forEach(function(item){lines.push('・'+item);});
+  L.el('verdict').textContent=lines.join('\n');
+}
+L.el('reveal').addEventListener('click',function(){
+  if(firstSnapshot){
+    renderResult();
+    return;
+  }
+  var missing=[];
+  var firstMissingEl=null;
+  IDS.forEach(function(id,i){
+    if(!L.s(id)){
+      missing.push(i+1);
+      if(!firstMissingEl)firstMissingEl=L.el(id);
+    }
+  });
+  if(missing.length){
+    L.el('verdict').textContent='尚有未標記的句子（主張 '+missing.join('、')+'），請先補齊再顯示查證清單。';
+    if(firstMissingEl)firstMissingEl.focus();
+    updateMetrics();
+    return;
+  }
+  var choices={};
+  IDS.forEach(function(id){choices[id]=L.s(id);});
+  var now=new Date();
+  var hh=String(now.getHours()).padStart(2,'0');
+  var mm=String(now.getMinutes()).padStart(2,'0');
+  firstSnapshot={choices:choices,at:hh+':'+mm};
+  IDS.forEach(function(id){L.el(id).disabled=true;});
+  L.el('reveal').disabled=true;
+  renderResult();
+  updateMetrics();
+});
+L.el('resetLab').addEventListener('click',function(){
+  firstSnapshot=null;
+  IDS.forEach(function(id){
+    var el=L.el(id);
+    el.value='';
+    el.disabled=false;
+  });
+  L.el('reveal').disabled=false;
+  L.el('verdict').textContent='已清除標記，開啟新回合。請先替四句示範主張選好要查核的方向，再按「紀錄標記並顯示查證清單」。';
+  updateMetrics();
+  L.el('c1').focus();
+});
+L.init(updateMetrics);
 """)
 
 # ============ C 影像、聲音與多模態 ============
