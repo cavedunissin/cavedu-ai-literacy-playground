@@ -13,9 +13,27 @@ CATS = [
     ("C", "影像、聲音與多模態", "AI 怎麼感知", "#0f766e", "#f0fdfa"),
     ("D", "判斷與查證", "數字素養", "#b45309", "#fffbeb"),
     ("E", "倫理、隱私與安全", "安全地用", "#be123c", "#fff1f2"),
-    ("F", "用 AI 做事", "工作流與 Agent", "#1d4ed8", "#eff6ff"),
+    ("F", "AI 代理", "工作流與工具", "#1d4ed8", "#eff6ff"),
+    ("G", "圖表與統計", "科學與統計基礎", "#0e7490", "#ecfeff"),
 ]
 CAT = {c[0]: c for c in CATS}
+
+# 統計腳本（須在四種頁面模板中保留，避免重跑產生器時被覆寫）
+GOATCOUNTER_TAG = '<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
+
+# 由手動 HTML 維護、尚未遷入 generate.py LABS 的 7 個擴充實驗室與獨立頁
+STANDALONE_LAB_SLUGS = [
+    "sampling-bias",
+    "error-bars",
+    "chart-choice",
+    "percent-change",
+    "distribution-shape",
+    "regression-to-mean",
+    "model-scaling",
+]
+STANDALONE_PAGES = ["time-capsule.html"]
+# 已升級為獨立互動架構（Evidence Desk），預設受保護不被舊模板覆寫
+PROTECTED_LAB_SLUGS = ["hallucination-check"]
 
 CSS = r"""
 :root{--ink:#241533;--muted:#5b4b6b;--line:#e3d9ef;--bg:#faf6ef;--card:#fffdf8;
@@ -3195,6 +3213,7 @@ clearBtn.addEventListener("click", function(){
 renderFilters();
 render();
 </script>
+""" + GOATCOUNTER_TAG + """
 </body>
 </html>
 """
@@ -3244,6 +3263,7 @@ __BODY__
 <script>
 __JS__
 </script>
+""" + GOATCOUNTER_TAG + """
 </body>
 </html>
 """
@@ -3327,6 +3347,7 @@ document.getElementById('shuffleQ').addEventListener('click',drawQ);drawQ();
 </script>
 <footer class="site"><p>CAVEDU Education｜問題先行、論文是路標；原文與官方來源在每篇頁尾。批判線兩篇（人臉辨識公平、隨機鸚鵡）和技術線一樣重要。</p></footer>
 </main>
+""" + GOATCOUNTER_TAG + """
 </body>
 </html>
 """
@@ -3365,6 +3386,7 @@ PAPER_TEMPLATE = """<!DOCTYPE html>
 <p class="crumb"><a href="../papers.html">← 回時間軸看全部節點</a></p>
 <footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
 </main>
+""" + GOATCOUNTER_TAG + """
 </body>
 </html>
 """
@@ -3709,18 +3731,28 @@ def render_readme():
     return "\n".join(lines)
 
 def main():
-    assert len(LABS) == 36, "lab 數應為 36，實際 %d" % len(LABS)
+    import sys
+    force = "--force" in sys.argv
+    assert len(LABS) == 36, "基礎產生器 lab 數應為 36，實際 %d" % len(LABS)
     slugs = [l["slug"] for l in LABS]
     assert len(set(slugs)) == len(slugs), "slug 重複"
     for code, _n, _s, _c, _soft in CATS:
-        n = sum(1 for l in LABS if l["cat"] == code)
-        assert n == 6, "分類 %s 應為 6 個，實際 %d" % (code, n)
+        if code in "ABCDEF":
+            n = sum(1 for l in LABS if l["cat"] == code)
+            assert n == 6, "分類 %s 應為 6 個，實際 %d" % (code, n)
     assert len(PAPERS) == 51, "脈絡節點應為 51 個，實際 %d" % len(PAPERS)
     pslugs = [pp["slug"] for pp in PAPERS]
     assert len(set(pslugs)) == len(pslugs), "論文 slug 重複"
     for pp in PAPERS:
         for slug in pp["labs"]:
             assert slug in slugs, "論文 %s 連到不存在的 lab %s" % (pp["slug"], slug)
+    if not force:
+        print("[安全攔截] 目前公開站含有以下手動維護／升級頁面，直接覆寫會遺失改動：")
+        print("  - 獨立擴充 Lab (%d): %s" % (len(STANDALONE_LAB_SLUGS), ", ".join(STANDALONE_LAB_SLUGS)))
+        print("  - 獨立頁面: %s" % ", ".join(STANDALONE_PAGES))
+        print("  - 受保護升級 Lab: %s" % ", ".join(PROTECTED_LAB_SLUGS))
+        print("若已確認並備份差異，請加上 --force 執行。")
+        return
     os.makedirs(os.path.join(ROOT, "labs"), exist_ok=True)
     os.makedirs(os.path.join(ROOT, "papers"), exist_ok=True)
     os.makedirs(os.path.join(ROOT, "assets"), exist_ok=True)
@@ -3732,12 +3764,15 @@ def main():
     write(os.path.join(ROOT, "assets", "lab.js"), LAB_JS.strip() + "\n")
     write(os.path.join(ROOT, "index.html"), render_index())
     for l in LABS:
+        if l["slug"] in PROTECTED_LAB_SLUGS:
+            print("skipped protected lab:", l["slug"])
+            continue
         write(os.path.join(ROOT, "labs", l["slug"] + ".html"), render_lab(l))
     write(os.path.join(ROOT, "papers.html"), render_papers_index())
     for pp in PAPERS:
         write(os.path.join(ROOT, "papers", pp["slug"] + ".html"), render_paper(pp))
     write(os.path.join(ROOT, "README.md"), render_readme())
-    print("done: %d labs + %d timeline nodes" % (len(LABS), len(PAPERS)))
+    print("done: %d generated labs + %d standalone labs + %d timeline nodes" % (len(LABS), len(STANDALONE_LAB_SLUGS), len(PAPERS)))
 
 if __name__ == "__main__":
     main()
