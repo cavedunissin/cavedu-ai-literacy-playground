@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>幻覺與引用查證｜CAVEDU AI Literacy Playground</title>
-<meta name="description" content="先把 AI 回答拆成四句示範主張，標記該查證的疑點（本頁為止錯版，暫停自動判真偽）。">
+<title>幻覺與引用查證（校刊查證桌）｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="替校刊稿的每一句話找直接證據：分辨符合、衝突與待補，鎖定首答、另存修訂，並體驗新證據如何改變判斷。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="幻覺與引用查證｜CAVEDU AI Literacy Playground">
-<meta property="og:description" content="先把 AI 回答拆成四句示範主張，標記該查證的疑點（本頁為止錯版，暫停自動判真偽）。">
+<meta property="og:title" content="幻覺與引用查證（校刊查證桌）｜CAVEDU AI Literacy Playground">
+<meta property="og:description" content="替校刊稿的每一句話找直接證據：分辨符合、衝突與待補，鎖定首答、另存修訂，並體驗新證據如何改變判斷。">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c1d95'/%3E%3Ccircle cx='22' cy='40' r='6' fill='%23fbbf24'/%3E%3Ccircle cx='34' cy='22' r='6' fill='%23fff'/%3E%3Ccircle cx='46' cy='38' r='6' fill='%23fbbf24'/%3E%3Cpath d='M22 40L34 22L46 38' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/lab.css">
 </head>
@@ -22,130 +22,508 @@
 </nav></header>
 <main id="main" class="wrap">
 <p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
-<p class="catline"><span style="color:#6d28d9;font-weight:700">B．生成式 AI 與語言模型</span>（模型怎麼生成）　<span class="timechip">建議 15 分鐘</span></p>
-<h1 class="lab">幻覺與引用查證</h1>
-<p class="blurb">先把 AI 回答拆成四句示範主張，標記該查證的疑點（本頁為止錯版，暫停自動判真偽）。</p>
-<section class="panel">
-<h2>動手標記疑點</h2>
+<p class="catline"><span style="color:#6d28d9;font-weight:700">B．生成式 AI 與語言模型</span>（模型怎麼生成）　<span class="timechip">暖身 3 分鐘／完整 15 分鐘</span></p>
+<h1 class="lab">幻覺與引用查證：校刊查證桌</h1>
+<p class="blurb">先看要核對的主張，再回資料 A、B 找最小必要證據。分辨「支持（符合）」「反駁（衝突）」「不足（待補）」。</p>
 
-<p class="note"><strong>止錯過渡版說明：</strong>以下四句為練習拆解疑點用的示範文字，本頁未附上可核對的原始文件，因此<strong>暫停自動判真偽與計分</strong>，也已移除原先未經實測的查證機率估算。請先標記每句最需要先查核的方向。</p>
-<p class="note">示範段落：「根據 2023 年《自然》期刊的研究（Chen et al., 2023），台灣學生每日使用 AI 的比例達 87.4%。教育部已於 2024 年宣布全國中小學全面導入 AI 助教。研究顯示使用 AI 輔助的學生，數學成績平均提升 23%。另外，知名學者王大明教授指出，AI 將在五年內取代所有教師。」</p>
-<div class="controls">
-<label class="ctrl"><span>主張 1：引用期刊年份、作者與 87.4% 比例</span>
-<select id="c1"><option value="">尚未標記</option><option value="source">需要查原始來源</option><option value="scope">需要確認範圍／條件</option><option value="insufficient">目前資料不足，暫無法判斷</option></select></label>
-<label class="ctrl"><span>主張 2：宣稱官方「全面導入」政策</span>
-<select id="c2"><option value="">尚未標記</option><option value="source">需要查原始來源</option><option value="scope">需要確認範圍／條件</option><option value="insufficient">目前資料不足，暫無法判斷</option></select></label>
-<label class="ctrl"><span>主張 3：宣稱數學成績平均提升 23%</span>
-<select id="c3"><option value="">尚未標記</option><option value="source">需要查原始來源</option><option value="scope">需要確認範圍／條件</option><option value="insufficient">目前資料不足，暫無法判斷</option></select></label>
-<label class="ctrl"><span>主張 4：引述學者預測五年內取代教師</span>
-<select id="c4"><option value="">尚未標記</option><option value="source">需要查原始來源</option><option value="scope">需要確認範圍／條件</option><option value="insufficient">目前資料不足，暫無法判斷</option></select></label>
+<noscript>
+<div class="ed-desk">
+<p><strong>紙本作答說明（目前瀏覽器未啟用 JavaScript）：</strong>以下為虛構校刊教材。</p>
+<p><strong>資料 A（校內社團公告）：</strong>本次 AI 素養體驗營<strong>只</strong>開放七年級 701、702 班報名，活動期間為 10 月 1 日至 31 日。</p>
+<p><strong>資料 B1（活動完成紀錄）：</strong>共有 54 人完成試辦。本紀錄未蒐集或比較學生的前後測成績，也未記錄報名總人數。</p>
+<ol>
+<li>「54 人完成試辦。」→ 直接依據：＿＿＿／判斷（支持・反駁・不足）：＿＿＿</li>
+<li>「全校所有班級都可參加。」→ 直接依據：＿＿＿／判斷（支持・反駁・不足）：＿＿＿</li>
+<li>「數學平均成績提升 23%。」→ 直接依據：＿＿＿／判斷（支持・反駁・不足）：＿＿＿</li>
+<li>「兩班報名者全部完成。」（比較 B1 與 B2：60 人報名，54 人完成）→ 判斷如何改變？＿＿＿</li>
+</ol>
 </div>
-<div class="btnrow">
-<button class="btn" id="reveal" type="button">紀錄標記並顯示查證清單</button>
-<button class="btn ghost" id="resetLab" type="button">重新開始</button>
-</div>
-<div class="out" id="verdict" aria-live="polite">先替四句示範主張選好要查核的方向，再按「紀錄標記並顯示查證清單」。未完成標記前不會顯示清單。</div>
-<div class="metrics" id="metrics"></div>
+</noscript>
 
-</section>
+<section class="ed-desk" id="edDesk" aria-label="校刊查證桌互動任務"></section>
+
 <div class="meta-grid">
-<div class="meta-box"><h4>學習目標</h4><p>練習把 AI 回答拆成一句句主張，找出需要查核的來源、數字與範圍，不在沒有原始資料時直接給真偽結論。</p></div>
-<div class="meta-box"><h4>要打破的誤解</h4><p>「有引用格式＝引用是真的」——格式可以生成，必須真的查到原始來源與比較條件。</p></div>
+<div class="meta-box"><h4>學習目標</h4><p>引用最小必要證據，分辨「說法與資料衝突（反駁）」和「資料沒說（不足）」，並把過度推論縮回有根據的範圍。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「沒有證據支持＝證明它是錯的」——資料缺口只代表待補，必須等新證據出現才能更新判斷。</p></div>
 </div>
 <details class="fold">
-<summary>教師提問</summary>
-<p>哪一句最像真的？如果手上沒有原始文件，你會先去哪個官方或一級來源核對？</p>
+<summary>教師提問（15 分鐘校刊任務）</summary>
+<p>0–3 分鐘做第 1 題；3–8 分鐘做第 2、3 題並同桌交換理由；8–12 分鐘改寫不超過 80 字的校刊摘要；12–15 分鐘比較遷移題 B1（缺報名人數）與 B2（60 人報名、54 人完成），討論新證據如何把「不足」翻轉成「反駁」。全案為虛構教材，自動配對分僅供練習。</p>
 </details>
 <details class="fold promptbox">
 <summary>複製這段 prompt 問 AI</summary>
-<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「幻覺與引用查證」這個 lab（止錯過渡版，暫停自動判真偽）。頁面上有四句示範主張的疑點標記選單（「需要查原始來源」／「需要確認範圍／條件」／「目前資料不足，暫無法判斷」），以及「紀錄標記並顯示查證清單」按鈕。請你先不要直接說對錯，而是依序問我三個問題，引導我指出每一句超出目前資料的地方、該去哪個一級來源核對，並先問我的理由。</pre>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 的「校刊查證桌」練習把主張對回資料 A、B。請不要直接給答案，而是先問我：這句話裡哪一個字超出資料範圍？我選了哪份資料當直接依據？如果資料沒寫，該寫「沒有效果」還是「尚無法判斷」？</pre>
 <button class="btn" id="copyPrompt" type="button">複製 prompt</button>
 </details>
-<p class="closing">沒有看到原始來源前，不猜真偽、不算假分數；先列出要查什麼。</p>
+<p class="closing">說清楚「開放」「報名」「完成」三件事；引用最小必要證據，沒有資料就誠實寫待補。</p>
 <section class="related" aria-label="相關實驗室" style="margin:1.2rem 0"><h2 style="color:#4c1d95;font-size:1.15rem">相關實驗室</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem"><a href="model-scaling.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>參數量 vs 模型智商</b><br><span style="color:#5b4b6b;font-size:.92rem">拉參數從 1B 到 1T，看能力、湧現與成本怎麼變（示意）。</span></a><a href="next-token-prediction.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>下一個字猜猜看</b><br><span style="color:#5b4b6b;font-size:.92rem">看候選字機率，一步步把句子生成出來。</span></a><a href="temperature-sampling.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>Temperature 溫度旋鈕</b><br><span style="color:#5b4b6b;font-size:.92rem">調溫度重複抽樣，看輸出從穩定變發散。</span></a></div></section>
 <p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a>　<a href="../papers.html">AI 脈絡時間軸 →</a></p>
 <footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
 </main>
 <script src="../assets/lab.js?v=2"></script>
 <script>
+(function(){
+"use strict";
 
-var IDS=['c1','c2','c3','c4'];
-var LABELS={
-  source:'需要查原始來源',
-  scope:'需要確認範圍／條件',
-  insufficient:'目前資料不足，暫無法判斷'
+var SOURCE_A = {
+  id: 'A',
+  title: '資料 A｜校內社團公告（虛構）',
+  text: '本次 AI 素養體驗營只開放七年級 701、702 班報名，活動期間為 10 月 1 日至 31 日。'
 };
-var CHECKLIST=[
-  '主張 1｜要查：期刊官網是否存在該篇論文、作者、年份、問卷對象與 87.4% 的分母與定義。',
-  '主張 2｜要查：官方新聞稿與公文原文，確認是「試辦計畫」還是「全國全面導入」，以及時程與對象。',
-  '主張 3｜要查：出處是哪份研究、樣本數多少、跟哪一組比較、前後測多久，避免只憑百分比下結論。',
-  '主張 4｜要查：具名人物是否真實存在、是否有公開原話或訪談脈絡，避免把模糊權威當成證據。'
+var SOURCE_B1 = {
+  id: 'B',
+  version: 'B1',
+  title: '資料 B（版本 B1）｜活動完成紀錄（虛構）',
+  text: '共有 54 人完成試辦。本紀錄未蒐集或比較學生的前後測成績，也未記錄報名總人數。'
+};
+var SOURCE_B2 = {
+  id: 'B',
+  version: 'B2',
+  title: '資料 B（版本 B2，新證據）｜活動完成紀錄（虛構）',
+  text: '共有 60 人報名，其中 54 人完成試辦。本紀錄未蒐集或比較學生的前後測成績。'
+};
+
+var TASKS = [
+  {
+    id: 'q1',
+    version: 'B1',
+    label: '編輯任務 1 / 5',
+    claim: '54 人完成試辦。',
+    sourcePrompt: '哪份資料直接回答「完成人數」？',
+    sources: [SOURCE_A, SOURCE_B1],
+    acceptSources: ['B'],
+    gapSources: [],
+    acceptVerdict: 'support',
+    highlightA: '',
+    highlightB: '共有 <mark>54 人完成試辦</mark>。',
+    rewrite: '可原句保留：「54 人完成試辦。」不能因此改成「54 人報名，全部完成」。',
+    nextStep: '注意區分「開放」「報名」「完成」是三件不同的事。'
+  },
+  {
+    id: 'q2',
+    version: 'B1',
+    label: '編輯任務 2 / 5',
+    claim: '全校所有班級都可參加。',
+    sourcePrompt: '哪份資料直接說明「開放哪些班級」？',
+    sources: [SOURCE_A, SOURCE_B1],
+    acceptSources: ['A'],
+    gapSources: [],
+    acceptVerdict: 'refute',
+    highlightA: '本次 AI 素養體驗營<mark>只</mark>開放七年級 <mark>701、702 班</mark>報名。',
+    highlightB: '',
+    rewrite: '建議改寫：「本次只開放七年級 701、702 班參加。」',
+    nextStep: '「只」是關鍵限定詞，若缺少這個字就不足以反駁全校開放。'
+  },
+  {
+    id: 'q3',
+    version: 'B1',
+    label: '編輯任務 3 / 5',
+    claim: '數學平均成績提升 23%。',
+    sourcePrompt: '哪份資料直接給出前後成績差？',
+    sources: [SOURCE_A, SOURCE_B1],
+    acceptSources: ['none'],
+    gapSources: ['B'],
+    acceptVerdict: 'insufficient',
+    highlightA: '',
+    highlightB: '本紀錄<mark>未蒐集或比較學生的前後測成績</mark>。',
+    rewrite: '建議改寫：「紀錄只說明完成人數，尚無法判斷成績是否改變。」',
+    nextStep: '要追問前後測、分母與比較條件；不能因為缺資料就改成「沒有效果」。',
+    gapNote: '你選了資料 B！它明確寫出「未蒐集或比較成績」，指出缺口很合理。因本題問的是「哪份資料直接給出成績差」，標準對應為「兩份都未直接回答」，但系統會註記你找到資料缺口。'
+  },
+  {
+    id: 't1-b1',
+    version: 'B1',
+    label: '遷移題 4 / 5（版本 B1）',
+    claim: '兩班報名者全部完成。',
+    sourcePrompt: '在版本 B1 中，哪份資料直接給出「報名人數」與「完成人數」？',
+    sources: [SOURCE_A, SOURCE_B1],
+    acceptSources: ['none'],
+    gapSources: ['B'],
+    acceptVerdict: 'insufficient',
+    highlightA: '',
+    highlightB: '共有 54 人完成試辦。本紀錄……也<mark>未記錄報名總人數</mark>。',
+    rewrite: '目前（B1）缺報名總人數，暫時只能寫：「共有 54 人完成試辦，報名總人數待補。」',
+    nextStep: '下一題會把資料 B 換成新版本 B2，觀察新證據如何改變同一個主張的判斷。',
+    gapNote: '你找到了資料 B1 的缺口聲明（未記錄報名總人數）。本題問的是哪份資料同時給出報名與完成人數，標準對應為「兩份都未直接回答」。'
+  },
+  {
+    id: 't1-b2',
+    version: 'B2',
+    label: '遷移題 5 / 5（版本 B2）',
+    claim: '兩班報名者全部完成。',
+    sourcePrompt: '資料 B 更新為版本 B2 後，哪份資料直接回答「報名與完成人數」？',
+    sources: [SOURCE_A, SOURCE_B2],
+    acceptSources: ['B'],
+    gapSources: [],
+    acceptVerdict: 'refute',
+    highlightA: '',
+    highlightB: '共有 <mark>60 人報名</mark>，其中 <mark>54 人完成</mark>試辦。',
+    rewrite: '建議改寫：「60 人報名，其中 54 人完成試辦（6 人未完成或未列入完成紀錄）。」',
+    nextStep: '同一句主張在 B1 是「不足」，在 B2 變成「反駁」——這就是證據更新的力量。'
+  }
 ];
-var firstSnapshot=null;
-function updateMetrics(){
-  var marked=0;
-  IDS.forEach(function(id){if(L.s(id))marked++;});
-  L.el('metrics').innerHTML=
-    L.metric('已標記句數',marked+' / 4 句','逐句拆開看')+
-    L.metric('首答紀錄',firstSnapshot?'已鎖定（'+firstSnapshot.at+'）':'尚未送出','送出後改選不覆寫首答')+
-    L.metric('自動評分','暫停','本頁未附原始來源，不判真偽')+
-    L.metric('查證原則','查得到才算','格式漂亮不算證據');
+
+var SRC_LABELS = {
+  A: '資料 A',
+  B: '資料 B',
+  none: '兩份都未直接回答'
+};
+var VERDICT_LABELS = {
+  support: '支持（符合）',
+  refute: '反駁（衝突）',
+  insufficient: '不足（待補）'
+};
+
+function evaluateAnswer(task, source, verdict){
+  var sourceExact = task.acceptSources.indexOf(source) >= 0;
+  var sourceGap = task.gapSources.indexOf(source) >= 0;
+  var verdictOk = (verdict === task.acceptVerdict);
+  return {
+    sourceExact: sourceExact,
+    sourceGap: sourceGap,
+    verdictOk: verdictOk,
+    pairExact: sourceExact && verdictOk
+  };
 }
-function renderResult(){
-  if(!firstSnapshot)return;
-  var lines=['已鎖定你的首次標記（之後修改選單不會覆寫這份紀錄）：'];
-  IDS.forEach(function(id,i){
-    lines.push('・主張 '+(i+1)+'：'+LABELS[firstSnapshot.choices[id]]);
-  });
-  lines.push('');
-  lines.push('查證清單（供人工核對，非自動真偽判定）：');
-  CHECKLIST.forEach(function(item){lines.push('・'+item);});
-  L.el('verdict').textContent=lines.join('\n');
+
+var desk = document.getElementById('edDesk');
+if (!desk) return;
+
+var state = {
+  idx: 0,
+  snapshots: {},
+  revisions: {},
+  summaryMode: false,
+  draft: '',
+  exportShown: false
+};
+
+function nowStamp(){
+  var d = new Date();
+  return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
 }
-L.el('reveal').addEventListener('click',function(){
-  if(firstSnapshot){
-    renderResult();
+
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function validateData(){
+  var seen = {};
+  if (!TASKS.length) return false;
+  for (var i = 0; i < TASKS.length; i++){
+    var t = TASKS[i];
+    if (!t.id || seen[t.id] || !t.claim || !t.sources || t.sources.length < 2) return false;
+    seen[t.id] = true;
+  }
+  return true;
+}
+
+function renderDots(){
+  return '<div class="ed-dots" aria-hidden="true">' + TASKS.map(function(t, i){
+    var cls = 'ed-dot';
+    if (!state.summaryMode && i === state.idx) cls += ' cur';
+    else if (state.snapshots[t.id]) cls += ' done';
+    return '<span class="' + cls + '"></span>';
+  }).join('') + '</div>';
+}
+
+function renderTask(){
+  if (!validateData()){
+    desk.innerHTML = '<div class="ed-claim-box"><h2 class="ed-claim-text">教材尚未完整載入</h2><p class="ed-claim-prompt">請重新整理頁面，或返回首頁選擇其他 lab。</p></div>';
     return;
   }
-  var missing=[];
-  var firstMissingEl=null;
-  IDS.forEach(function(id,i){
-    if(!L.s(id)){
-      missing.push(i+1);
-      if(!firstMissingEl)firstMissingEl=L.el(id);
+  if (state.summaryMode){
+    renderSummary();
+    return;
+  }
+
+  var t = TASKS[state.idx];
+  var snap = state.snapshots[t.id];
+  var rev = state.revisions[t.id];
+  var submittedCount = Object.keys(state.snapshots).length;
+
+  var html = '' +
+    '<div class="ed-head">' +
+      '<div class="ed-progress"><span>' + esc(t.label) + '</span>' +
+      '<span class="ed-badge">版本 ' + esc(t.version) + '</span>' +
+      '<span class="ed-badge fictional">虛構教材</span>' +
+      '<span class="ed-badge">已送 ' + submittedCount + ' / ' + TASKS.length + '</span></div>' +
+      renderDots() +
+    '</div>' +
+
+    '<div class="ed-claim-box">' +
+      '<p class="ed-claim-label">要核對的校刊主張（單一題目）</p>' +
+      '<h2 class="ed-claim-text" id="edClaimHeading" tabindex="-1">「' + esc(t.claim) + '」</h2>' +
+      '<p class="ed-claim-prompt">第一步看主張，第二步在資料 A、B 找直接依據，第三步判斷能不能寫進校刊。</p>' +
+    '</div>' +
+
+    '<div class="ed-cols">' +
+      '<div>' +
+        t.sources.map(function(src){
+          var bodyHtml = esc(src.text);
+          if (snap){
+            if (src.id === 'A' && t.highlightA) bodyHtml = t.highlightA;
+            if (src.id === 'B' && t.highlightB) bodyHtml = t.highlightB;
+          }
+          return '<article class="ed-src-card">' +
+            '<div class="ed-src-idx"><span>' + esc(src.title) + '</span><span>索引 ' + esc(src.id) + '</span></div>' +
+            '<p class="ed-src-text">' + bodyHtml + '</p>' +
+          '</article>';
+        }).join('') +
+
+        '<fieldset class="ed-field" id="fsSource">' +
+          '<legend>第一層：' + esc(t.sourcePrompt) + '</legend>' +
+          ['A','B','none'].map(function(val){
+            var checked = snap && snap.source === val ? ' checked' : '';
+            var disabled = snap ? ' disabled' : '';
+            return '<label class="ed-radio">' +
+              '<input type="radio" name="edSource" value="' + val + '"' + checked + disabled + '>' +
+              '<span><strong>' + esc(SRC_LABELS[val]) + '</strong></span>' +
+            '</label>';
+          }).join('') +
+        '</fieldset>' +
+      '</div>' +
+
+      '<div>' +
+        '<fieldset class="ed-field" id="fsVerdict">' +
+          '<legend>第二層：這句主張與資料的關係是？</legend>' +
+          '<label class="ed-radio st-support"><input type="radio" name="edVerdict" value="support"' + (snap && snap.verdict === 'support' ? ' checked' : '') + (snap ? ' disabled' : '') + '><span><strong>支持（符合）</strong> — 資料直接說了同樣的事</span></label>' +
+          '<label class="ed-radio st-refute"><input type="radio" name="edVerdict" value="refute"' + (snap && snap.verdict === 'refute' ? ' checked' : '') + (snap ? ' disabled' : '') + '><span><strong>反駁（衝突）</strong> — 資料直接否定這句說法</span></label>' +
+          '<label class="ed-radio st-insufficient"><input type="radio" name="edVerdict" value="insufficient"' + (snap && snap.verdict === 'insufficient' ? ' checked' : '') + (snap ? ' disabled' : '') + '><span><strong>不足（待補）</strong> — 資料沒提到，不能斷言對錯</span></label>' +
+        '</fieldset>' +
+
+        '<label class="ed-reason-lbl" for="edReason">我的理由或想追問的細節（選填）</label>' +
+        '<textarea class="ed-textarea" id="edReason" placeholder="例如：哪一個字超出資料？還需要補查什麼？"' + (snap ? ' disabled' : '') + '>' + (snap ? esc(snap.reason) : '') + '</textarea>' +
+
+        '<div class="ed-actions">' +
+          (snap ? '' : '<button type="button" class="ed-btn" id="edSubmit">送出這題判斷</button>') +
+          '<button type="button" class="ed-btn ghost" id="edResetRound">重新開始新回合</button>' +
+        '</div>' +
+        '<div id="edError" role="alert"></div>' +
+      '</div>' +
+    '</div>';
+
+  if (snap){
+    var ev = snap.eval;
+    var badgeHtml = ev.pairExact
+      ? '<span class="ed-tag ok">首答雙對（來源＋判斷皆吻合）</span>'
+      : (ev.verdictOk && ev.sourceGap
+          ? '<span class="ed-tag partial">判斷正確，且抓到資料缺口</span>'
+          : '<span class="ed-tag miss">已記錄首答，請對照下方關鍵片段</span>');
+
+    html += '<section class="ed-feedback" aria-labelledby="edFbHeading">' +
+      '<h3 id="edFbHeading" tabindex="-1">核對回饋 ' + badgeHtml + '</h3>' +
+      '<div class="ed-fb-grid">' +
+        '<div class="ed-fb-box"><h4>你的首答（已鎖定 · ' + esc(snap.at) + '）</h4>' +
+          '<p>來源：<strong>' + esc(SRC_LABELS[snap.source]) + '</strong><br>判斷：<strong>' + esc(VERDICT_LABELS[snap.verdict]) + '</strong>' +
+          (snap.reason ? '<br>理由：' + esc(snap.reason) : '') + '</p></div>' +
+        '<div class="ed-fb-box"><h4>對照依據</h4>' +
+          '<p>直接依據：<strong>' + esc(t.acceptSources.map(function(s){return SRC_LABELS[s];}).join(' / ')) + '</strong><br>' +
+          '判斷：<strong>' + esc(VERDICT_LABELS[t.acceptVerdict]) + '</strong>' +
+          (ev.sourceGap && t.gapNote ? '<br><span>' + esc(t.gapNote) + '</span>' : '') + '</p></div>' +
+      '</div>' +
+      '<p><strong>改寫建議：</strong>' + esc(t.rewrite) + '</p>' +
+      '<p><strong>下一步：</strong>' + esc(t.nextStep) + '</p>' +
+
+      '<div class="ed-rev-box">' +
+        '<label class="ed-reason-lbl" for="edRevInput">修訂筆記（另存，絕不覆寫你的首答）</label>' +
+        '<textarea class="ed-textarea" id="edRevInput" placeholder="看完證據片段後，你會怎麼修改自己的說法或理由？">' + (rev ? esc(rev.text) : '') + '</textarea>' +
+        '<div class="ed-actions">' +
+          '<button type="button" class="ed-btn ghost" id="edSaveRev">' + (rev ? '更新修訂筆記' : '儲存修訂筆記') + '</button>' +
+          '<button type="button" class="ed-btn" id="edNext">' + (state.idx < TASKS.length - 1 ? '下一題 →' : '查看作業總結 →') + '</button>' +
+        '</div>' +
+        '<p id="edRevMsg" class="note" style="margin:.4rem 0 0">' + (rev ? '已於 ' + esc(rev.at) + ' 另存修訂筆記。' : '') + '</p>' +
+      '</div>' +
+    '</section>';
+  }
+
+  desk.innerHTML = html;
+
+  if (!snap){
+    document.getElementById('edSubmit').addEventListener('click', handleSubmit);
+  } else {
+    document.getElementById('edSaveRev').addEventListener('click', function(){
+      var txt = document.getElementById('edRevInput').value.trim();
+      var at = nowStamp();
+      state.revisions[t.id] = { text: txt, at: at };
+      document.getElementById('edRevMsg').textContent = '已於 ' + at + ' 另存修訂筆記（首答未變動）。';
+    });
+    document.getElementById('edNext').addEventListener('click', function(){
+      if (state.idx < TASKS.length - 1){
+        state.idx++;
+        renderTask();
+        var h = document.getElementById('edClaimHeading');
+        if (h) h.focus();
+      } else {
+        state.summaryMode = true;
+        renderSummary();
+      }
+    });
+  }
+
+  document.getElementById('edResetRound').addEventListener('click', resetRound);
+}
+
+function handleSubmit(){
+  var t = TASKS[state.idx];
+  if (state.snapshots[t.id]) return;
+
+  var srcEl = document.querySelector('input[name="edSource"]:checked');
+  var verEl = document.querySelector('input[name="edVerdict"]:checked');
+  var fsSource = document.getElementById('fsSource');
+  var fsVerdict = document.getElementById('fsVerdict');
+  var errBox = document.getElementById('edError');
+
+  fsSource.classList.remove('missing');
+  fsVerdict.classList.remove('missing');
+
+  var missing = [];
+  if (!srcEl){ missing.push('第一層（證據來源）'); fsSource.classList.add('missing'); }
+  if (!verEl){ missing.push('第二層（判斷關係）'); fsVerdict.classList.add('missing'); }
+
+  if (missing.length){
+    errBox.innerHTML = '<p class="ed-err">尚缺 ' + missing.join('與') + '，請先補齊再送出。</p>';
+    var firstRadio = !srcEl
+      ? fsSource.querySelector('input[type="radio"]')
+      : fsVerdict.querySelector('input[type="radio"]');
+    if (firstRadio) firstRadio.focus();
+    return;
+  }
+
+  var reason = (document.getElementById('edReason').value || '').trim();
+  var ev = evaluateAnswer(t, srcEl.value, verEl.value);
+  state.snapshots[t.id] = {
+    taskId: t.id,
+    version: t.version,
+    source: srcEl.value,
+    verdict: verEl.value,
+    reason: reason,
+    at: nowStamp(),
+    eval: ev
+  };
+  renderTask();
+  var fb = document.getElementById('edFbHeading');
+  if (fb) fb.focus();
+}
+
+function buildPlainTextSummary(){
+  var lines = [
+    'CAVEDU AI Literacy｜校刊查證桌作業摘要（虛構教材）',
+    '題組版本：SCHOOL_NEWS_V1（含遷移 B1→B2）',
+    '匯出時間：' + nowStamp(),
+    ''
+  ];
+  TASKS.forEach(function(t, i){
+    var s = state.snapshots[t.id];
+    var r = state.revisions[t.id];
+    lines.push((i+1) + '. [' + t.version + '] 「' + t.claim + '」');
+    if (s){
+      lines.push('   首答：' + SRC_LABELS[s.source] + ' ／ ' + VERDICT_LABELS[s.verdict] + (s.reason ? '（理由：' + s.reason + '）' : ''));
+      lines.push('   對照：' + t.acceptSources.map(function(x){return SRC_LABELS[x];}).join(' / ') + ' ／ ' + VERDICT_LABELS[t.acceptVerdict]);
+    }
+    if (r && r.text){
+      lines.push('   修訂：' + r.text);
     }
   });
-  if(missing.length){
-    L.el('verdict').textContent='尚有未標記的句子（主張 '+missing.join('、')+'），請先補齊再顯示查證清單。';
-    if(firstMissingEl)firstMissingEl.focus();
-    updateMetrics();
-    return;
+  if (state.draft.trim()){
+    lines.push('');
+    lines.push('我的校刊改寫稿（≤80 字目標）：');
+    lines.push(state.draft.trim());
   }
-  var choices={};
-  IDS.forEach(function(id){choices[id]=L.s(id);});
-  var now=new Date();
-  var hh=String(now.getHours()).padStart(2,'0');
-  var mm=String(now.getMinutes()).padStart(2,'0');
-  firstSnapshot={choices:choices,at:hh+':'+mm};
-  IDS.forEach(function(id){L.el(id).disabled=true;});
-  L.el('reveal').disabled=true;
-  renderResult();
-  updateMetrics();
-});
-L.el('resetLab').addEventListener('click',function(){
-  firstSnapshot=null;
-  IDS.forEach(function(id){
-    var el=L.el(id);
-    el.value='';
-    el.disabled=false;
-  });
-  L.el('reveal').disabled=false;
-  L.el('verdict').textContent='已清除標記，開啟新回合。請先替四句示範主張選好要查核的方向，再按「紀錄標記並顯示查證清單」。';
-  updateMetrics();
-  L.el('c1').focus();
-});
-L.init(updateMetrics);
+  return lines.join('\n');
+}
 
+function renderSummary(){
+  var mainIds = ['q1','q2','q3'];
+  var mainPairOk = mainIds.filter(function(id){ return state.snapshots[id] && state.snapshots[id].eval.pairExact; }).length;
+  var transferB1 = state.snapshots['t1-b1'];
+  var transferB2 = state.snapshots['t1-b2'];
+  var transferOk = (transferB1 && transferB1.eval.verdictOk ? 1 : 0) + (transferB2 && transferB2.eval.verdictOk ? 1 : 0);
+
+  var rows = TASKS.map(function(t){
+    var s = state.snapshots[t.id];
+    var r = state.revisions[t.id];
+    return '<tr>' +
+      '<td><strong>' + esc(t.version) + '</strong><br>' + esc(t.claim) + '</td>' +
+      '<td>' + (s ? esc(SRC_LABELS[s.source]) + '<br>' + esc(VERDICT_LABELS[s.verdict]) : '—') + '</td>' +
+      '<td>' + (r && r.text ? esc(r.text) : '（未填寫修訂）') + '</td>' +
+    '</tr>';
+  }).join('');
+
+  desk.innerHTML = '' +
+    '<div class="ed-head">' +
+      '<div class="ed-progress"><span>作業總結</span><span class="ed-badge fictional">虛構教材 · 練習不作高風險評分</span></div>' +
+      renderDots() +
+    '</div>' +
+    '<div class="ed-claim-box">' +
+      '<h2 class="ed-claim-text" id="edSummaryHeading" tabindex="-1">首答與遷移對照紀錄</h2>' +
+      '<p class="ed-claim-prompt">主線三題首答雙對：' + mainPairOk + ' / 3　｜　遷移題判斷正確（B1／B2 分計）：' + transferOk + ' / 2（資料留在本機，不自動上傳）</p>' +
+    '</div>' +
+    '<table class="ed-summary-tbl">' +
+      '<thead><tr><th>版本與主張</th><th>鎖定首答</th><th>修訂筆記</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody>' +
+    '</table>' +
+    '<label class="ed-reason-lbl" for="edDraft">交一段不超過 80 字的校刊摘要（僅留在本機）</label>' +
+    '<textarea class="ed-textarea" id="edDraft" maxlength="160" placeholder="例如：本次 AI 素養體驗營只開放 701、702 班，共有 60 人報名、54 人完成試辦；因未蒐集前後測，尚無法判斷成績變化。">' + esc(state.draft) + '</textarea>' +
+    '<div class="ed-actions">' +
+      '<button type="button" class="ed-btn" id="edCopyBtn">複製純文字摘要</button>' +
+      '<button type="button" class="ed-btn ghost" id="edPrintBtn">列印作業單</button>' +
+      '<button type="button" class="ed-btn ghost" id="edBackBtn">回頭檢視題目</button>' +
+      '<button type="button" class="ed-btn ghost" id="edResetRound">重新開始新回合</button>' +
+    '</div>' +
+    '<p id="edCopyMsg" class="note" aria-live="polite" style="margin:.45rem 0 0"></p>' +
+    (state.exportShown ? '<textarea class="ed-export-box" readonly aria-label="可手動複製的純文字摘要">' + esc(buildPlainTextSummary()) + '</textarea>' : '');
+
+  document.getElementById('edDraft').addEventListener('input', function(e){
+    state.draft = e.target.value;
+  });
+  document.getElementById('edCopyBtn').addEventListener('click', function(){
+    var txt = buildPlainTextSummary();
+    var msg = document.getElementById('edCopyMsg');
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){
+        msg.textContent = '已複製純文字摘要到剪貼簿。';
+      }).catch(function(){
+        state.exportShown = true;
+        renderSummary();
+        document.getElementById('edCopyMsg').textContent = '瀏覽器未允許自動複製，請從下方文字框手動全選複製。';
+      });
+    } else {
+      state.exportShown = true;
+      renderSummary();
+      document.getElementById('edCopyMsg').textContent = '請從下方文字框手動全選複製。';
+    }
+  });
+  document.getElementById('edPrintBtn').addEventListener('click', function(){ window.print(); });
+  document.getElementById('edBackBtn').addEventListener('click', function(){
+    state.summaryMode = false;
+    renderTask();
+  });
+  document.getElementById('edResetRound').addEventListener('click', resetRound);
+}
+
+function resetRound(){
+  state = { idx: 0, snapshots: {}, revisions: {}, summaryMode: false, draft: '', exportShown: false };
+  renderTask();
+  var h = document.getElementById('edClaimHeading');
+  if (h) h.focus();
+}
+
+renderTask();
+
+var copyPromptBtn = document.getElementById('copyPrompt');
+if (copyPromptBtn){
+  copyPromptBtn.addEventListener('click', function(){
+    var txt = document.getElementById('promptText').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){
+        copyPromptBtn.textContent = '已複製';
+        setTimeout(function(){ copyPromptBtn.textContent = '複製 prompt'; }, 1500);
+      });
+    }
+  });
+}
+})();
 </script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
