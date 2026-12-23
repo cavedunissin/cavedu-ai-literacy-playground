@@ -216,6 +216,7 @@ fetch('https://cavedu.goatcounter.com/counter/'+encodeURIComponent('/cavedu-ai-l
  if(Number.isFinite(n)){el.textContent=n.toLocaleString()}else{el.closest('.stat').style.display='none'}})
 .catch(function(){el.closest('.stat').style.display='none'})})();
 </script>
+<script>if(new URLSearchParams(location.search).get("egg")==="1")document.write('<script src="assets/ajige-quote-card.js?v=2"><\/script>');</script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

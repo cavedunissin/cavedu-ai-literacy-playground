@@ -453,7 +453,8 @@
   var KEY = 'cavedu-ai-literacy-ajige-quote-v1';
   var NEED = 10;
   var slug = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
-  if (!slug || new URLSearchParams(location.search).get('embed') === '1') return;
+  var direct = new URLSearchParams(location.search).get('egg') === '1';
+  if ((!slug && !direct) || new URLSearchParams(location.search).get('embed') === '1') return;
 
   function load() {
     try {
@@ -465,7 +466,7 @@
   function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
 
   var state = load();
-  if (state.visited.indexOf(slug) === -1) state.visited.push(slug);
+  if (slug && slug !== 'index' && state.visited.indexOf(slug) === -1) state.visited.push(slug);
   var justUnlocked = state.visited.length >= NEED && !state.shown;
   if (state.visited.length >= NEED) state.unlocked = true;
   save(state);
@@ -617,8 +618,9 @@
   }
 
   function start() {
-    if (!state.unlocked) return;
+    if (!state.unlocked && !direct) return;
     mountButton();
+    if (direct) { setTimeout(open, 300); return; }
     if (justUnlocked) {
       state.shown = true; save(state);
       setTimeout(open, 600);
