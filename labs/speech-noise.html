@@ -38,6 +38,15 @@
 <label class="ctrl"><span>麥克風距離 <b id="distVal"></b></span>
 <input type="range" id="dist" min="0.2" max="5" step="0.1" value="0.5" data-unit=" 公尺"></label>
 </div>
+<div style="display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0">
+<button class="btn" type="button" id="playClean">🔊 聽乾淨語音</button>
+<button class="btn" type="button" id="playCurrent">🔊 聽目前設定（SNR <span id="snrNow"></span>）</button>
+<button class="btn" type="button" data-snr="20">SNR +20 dB</button>
+<button class="btn" type="button" data-snr="0">SNR 0 dB</button>
+<button class="btn" type="button" data-snr="-10">SNR −10 dB</button>
+<button class="btn" type="button" id="stopAudio">⏹ 停止</button>
+</div>
+<p class="note">戴耳機聽最明顯：SNR 越低，噪音越蓋過人聲——這就是辨識錯誤的來源。音量已限幅保護耳朵。</p>
 <div class="out" id="transcript"></div>
 <div class="metrics" id="metrics"></div>
 <p class="note">原句：「明天下午三點，我們在圖書館討論機器人專題，記得帶筆記型電腦。」每個詞依訊噪比與語速有出錯機率，錯法是換成發音相近的詞——這正是真實辨識錯誤的長相。</p>
@@ -86,6 +95,67 @@ function updateLab(){
 }
 L.init(updateLab);
 
+</script>
+<script>
+(function(){
+var actx=null,noiseSrc=null,noiseGain=null;
+var SENT='明天下午三點，我們在圖書館討論機器人專題，記得帶筆記型電腦。';
+function ensureCtx(){
+  if(actx)return actx;
+  actx=new (window.AudioContext||window.webkitAudioContext)();
+  var comp=actx.createDynamicsCompressor();
+  comp.threshold.value=-18;comp.ratio.value=12;
+  var master=actx.createGain();master.gain.value=0.5;
+  comp.connect(master);master.connect(actx.destination);
+  actx._out=comp;return actx;
+}
+function stopAll(){
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  if(noiseSrc){try{noiseSrc.stop()}catch(e){}noiseSrc=null;}
+}
+function startNoise(snrDb,durSec){
+  var ctx=ensureCtx();ctx.resume();
+  var len=ctx.sampleRate*Math.ceil(durSec+1);
+  var buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0),last=0;
+  for(var i=0;i<len;i++){var w=Math.random()*2-1;last=(last+0.02*w)/1.02;d[i]=last*3.2;}
+  noiseSrc=ctx.createBufferSource();noiseSrc.buffer=buf;noiseSrc.loop=true;
+  var lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1200;
+  noiseGain=ctx.createGain();
+  var g=Math.min(0.9,0.25*Math.pow(10,-snrDb/20));
+  noiseGain.gain.setValueAtTime(0,ctx.currentTime);
+  noiseGain.gain.linearRampToValueAtTime(g,ctx.currentTime+0.15);
+  noiseGain.gain.setValueAtTime(g,ctx.currentTime+durSec);
+  noiseGain.gain.linearRampToValueAtTime(0,ctx.currentTime+durSec+0.4);
+  noiseSrc.connect(lp);lp.connect(noiseGain);noiseGain.connect(ctx._out);
+  noiseSrc.start();noiseSrc.stop(ctx.currentTime+durSec+0.5);
+}
+function speak(snrDb){
+  stopAll();
+  var rate=L.v('rate');
+  var u=new SpeechSynthesisUtterance(SENT);
+  u.lang='zh-TW';u.rate=rate;
+  var vs=speechSynthesis.getVoices().filter(function(v){return /zh|Chinese/i.test(v.lang+v.name)});
+  if(vs.length)u.voice=vs[0];
+  if(snrDb!==null)startNoise(snrDb,7/rate);
+  u.onend=function(){if(noiseSrc){try{noiseSrc.stop()}catch(e){}noiseSrc=null;}};
+  speechSynthesis.speak(u);
+}
+function currentSnr(){
+  var db=L.v('db'),dist=L.v('dist');
+  return (65-20*Math.log10(Math.max(dist,0.2)/0.3))-db;
+}
+function refreshSnr(){document.getElementById('snrNow').textContent=currentSnr().toFixed(0)+' dB';}
+['db','dist'].forEach(function(id){document.getElementById(id).addEventListener('input',refreshSnr);});
+refreshSnr();
+document.getElementById('playClean').addEventListener('click',function(){speak(null);});
+document.getElementById('playCurrent').addEventListener('click',function(){speak(currentSnr());});
+document.querySelectorAll('[data-snr]').forEach(function(b){
+  b.addEventListener('click',function(){speak(parseFloat(b.dataset.snr));});
+});
+document.getElementById('stopAudio').addEventListener('click',stopAll);
+document.addEventListener('visibilitychange',function(){if(document.hidden)stopAll();});
+window.addEventListener('pagehide',stopAll);
+})();
 </script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
