@@ -3004,13 +3004,15 @@ labs=["deepfake-verification", "speech-noise"])
 # ============ 模板與產出 ============
 FAVICON_TAG = """<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c1d95'/%3E%3Ccircle cx='22' cy='40' r='6' fill='%23fbbf24'/%3E%3Ccircle cx='34' cy='22' r='6' fill='%23fff'/%3E%3Ccircle cx='46' cy='38' r='6' fill='%23fbbf24'/%3E%3Cpath d='M22 40L34 22L46 38' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">"""
 
-SISTER_LINKS = """<a class="skip-link" href="#main">跳到主要內容</a>
-<header class="topbar"><nav aria-label="CAVEDU Playground 導覽">
+SITES_NAV = """<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="topbar"><nav aria-label="CAVEDU 系列網站">
 <span class="brand">CAVEDU Playground</span>
-<a href="__HOME__" aria-current="page">AI Literacy</a>
 <a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
 <a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="__HOME__" aria-current="page">AI 素養</a>
 <a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a>
+<a href="https://cavedunissin.github.io/cavedu-ai-game-playground/">AI Game</a>
+<a href="https://cavedunissin.github.io/cavedu-music-playground/">Music</a>
 </nav></header>"""
 
 def _isvg(paths):
@@ -3111,7 +3113,7 @@ __TOPBAR__
 <section id="labs-section" aria-label="互動 Lab 列表">
 <div class="toolbar-wrap">
 <div class="toolbar-top">
-<p class="showing" id="showing" aria-live="polite"></p>
+<p class="showing" id="showing" aria-live="polite">顯示 43 / 43 個 lab</p>
 <div class="search">
 <input type="search" id="search" placeholder="搜尋 lab（標題、關鍵字或主題）" aria-label="搜尋 lab">
 <button type="button" class="search-clear" id="clearSearch" aria-label="清除搜尋">×</button>
@@ -3126,11 +3128,14 @@ __TOPBAR__
 <footer class="site">
 <div class="footer-inner">
 <div>
-<strong>CAVEDU Education</strong>｜四站互連：
+<strong>CAVEDU Education</strong>｜六站互連：
 <span class="footer-links">
-<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a>
-<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a>
-<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker Playground</a>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="index.html">AI 素養</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a>
+<a href="https://cavedunissin.github.io/cavedu-ai-game-playground/">AI Game</a>
+<a href="https://cavedunissin.github.io/cavedu-music-playground/">Music</a>
 </span>
 </div>
 <a class="back-top" href="#top">回到頂部 ↑</a>
@@ -3291,7 +3296,7 @@ def render_index():
         ensure_ascii=False)
     cats_json = json.dumps(CATS, ensure_ascii=False)
     return (INDEX_TEMPLATE
-            .replace("__TOPBAR__", SISTER_LINKS.replace("__HOME__", "index.html"))
+            .replace("__TOPBAR__", SITES_NAV.replace("__HOME__", "index.html"))
             .replace("__LAB_COUNT__", str(len(LABS)))
             .replace("__PAPER_COUNT__", str(len(PAPERS)))
             .replace("__CATS_JSON__", cats_json)
@@ -3301,7 +3306,7 @@ def render_lab(l):
     cat = CAT[l["cat"]]
     page = LAB_TEMPLATE
     repl = {
-        "__TOPBAR__": SISTER_LINKS.replace("__HOME__", "../index.html"),
+        "__TOPBAR__": SITES_NAV.replace("__HOME__", "../index.html"),
         "__TITLE__": html.escape(l["title"]),
         "__BLURB__": html.escape(l["blurb"]),
         "__CATCOLOR__": cat[3], "__CATCODE__": cat[0],
@@ -3658,7 +3663,7 @@ def render_papers_index():
    cards.append('<a class="paper-card" style="--ec:%s" href="papers/%s.html"><span class="yr">%d</span><h3>%s</h3><p class="en">%s</p><p>%s</p>%s</a>' % (color, pp["slug"], pp["year"], html.escape(pp["nick"]), html.escape(pp["en"]), html.escape(pp["one"]), crit))
   era_html.append('<section class="era"><div class="era-band" style="--ec:%s"><div class="years">%s</div><h2>%s</h2><p class="q">%s</p><p>%s</p></div><div class="paper-grid">%s</div></section>' % (color, years, name, html.escape(question), html.escape(story), "".join(cards)))
  allq = json.dumps([{"slug": pp["slug"], "nick": pp["nick"], "one": pp["one"]} for pp in PAPERS], ensure_ascii=False)
- return PAPERS_INDEX_TEMPLATE % (SISTER_LINKS.replace("__HOME__", "index.html"), len(PAPERS), len(ERAS), "".join(top), STAGES_HTML, "".join(era_html), allq)
+ return PAPERS_INDEX_TEMPLATE % (SITES_NAV.replace("__HOME__", "index.html"), len(PAPERS), len(ERAS), "".join(top), STAGES_HTML, "".join(era_html), allq)
 
 def render_paper(pp):
  name, years, color, _q, _st = ERAS[pp["era"]]
@@ -3666,7 +3671,7 @@ def render_paper(pp):
  lab_links = "".join('<a href="../labs/%s.html">%s →</a>' % (slug, html.escape(lab_by_slug[slug]["title"])) for slug in pp["labs"])
  crit = '<p><span class="crit">批判線：這篇是提醒，不是新模型</span></p>' if "批判線" in pp["nick"] else ""
  title = pp["nick"].replace("", "")
- return PAPER_TEMPLATE % (html.escape(title), pp["year"], html.escape(pp["one"]), SISTER_LINKS.replace("__HOME__", "../index.html"), color, pp["year"], html.escape(title), html.escape(pp["en"]), name, years, crit, paper_svg(pp["icon"]), INTERACTIVES.get(pp["slug"], ""), html.escape(pp["stuck"]), html.escape(pp["insight"]), html.escape(pp["metaphor"]), html.escape(pp["world"]), lab_links, html.escape(pp["authors"]), pp["year"], html.escape(pp["venue"]), pp["level"], pp["url"], pp["url"])
+ return PAPER_TEMPLATE % (html.escape(title), pp["year"], html.escape(pp["one"]), SITES_NAV.replace("__HOME__", "../index.html"), color, pp["year"], html.escape(title), html.escape(pp["en"]), name, years, crit, paper_svg(pp["icon"]), INTERACTIVES.get(pp["slug"], ""), html.escape(pp["stuck"]), html.escape(pp["insight"]), html.escape(pp["metaphor"]), html.escape(pp["world"]), lab_links, html.escape(pp["authors"]), pp["year"], html.escape(pp["venue"]), pp["level"], pp["url"], pp["url"])
 
 def render_readme():
     lines = [
@@ -3677,9 +3682,12 @@ def render_readme():
         "本站回答的問題：AI 怎麼學、怎麼生成、怎麼判斷它對不對、怎麼安全地用？",
         "不訓練真模型、不需帳號、不需 API Key、無外部 CDN，純 HTML/CSS/JS，離線可跑。",
         "",
-        "四站互連：[STEAM](https://cavedunissin.github.io/cavedu-steam-playground/)、"
+        "六站互連：[STEAM](https://cavedunissin.github.io/cavedu-steam-playground/)、"
         "[Physical AI](https://cavedunissin.github.io/cavedu-physical-ai-playground/)、"
-        "[Maker](https://cavedunissin.github.io/cavedu-maker-playground/)。",
+        "[AI 素養](https://cavedunissin.github.io/cavedu-ai-literacy-playground/)、"
+        "[Maker](https://cavedunissin.github.io/cavedu-maker-playground/)、"
+        "[AI Game](https://cavedunissin.github.io/cavedu-ai-game-playground/)、"
+        "[Music](https://cavedunissin.github.io/cavedu-music-playground/)。",
         "",
         "## 本機開啟",
         "",

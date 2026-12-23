@@ -5,7 +5,7 @@
 本站回答的問題：AI 怎麼學、怎麼生成、怎麼判斷它對不對、怎麼安全地用？
 不訓練真模型、不需帳號、不需 API Key、無外部 CDN，純 HTML/CSS/JS，離線可跑。
 
-四站互連：[STEAM](https://cavedunissin.github.io/cavedu-steam-playground/)、[Physical AI](https://cavedunissin.github.io/cavedu-physical-ai-playground/)、[Maker](https://cavedunissin.github.io/cavedu-maker-playground/)。
+六站互連：[STEAM](https://cavedunissin.github.io/cavedu-steam-playground/)、[Physical AI](https://cavedunissin.github.io/cavedu-physical-ai-playground/)、[AI 素養](https://cavedunissin.github.io/cavedu-ai-literacy-playground/)、[Maker](https://cavedunissin.github.io/cavedu-maker-playground/)、[AI Game](https://cavedunissin.github.io/cavedu-ai-game-playground/)、[Music](https://cavedunissin.github.io/cavedu-music-playground/)。
 
 ## 本機開啟
 
