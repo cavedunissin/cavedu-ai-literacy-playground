@@ -51,7 +51,7 @@
 <p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a>　<a href="../papers.html">AI 脈絡時間軸 →</a></p>
 <footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
 </main>
-<script src="../assets/lab.js?v=2"></script>
+<script src="../assets/lab.js?v=3"></script>
 <script>
 function updateLab(){var bias=L.v('bias')/100,n=L.v('n');var measured=0.5+bias*0.45;var moe=1.96*Math.sqrt(0.25/n);
   L.bars('viz',[{label:'真實支持率',value:50,max:100,color:'#6d28d9',text:'50.0%'},{label:'量到的支持率',value:measured*100,max:100,color:'#be185d',text:L.pct(measured)},{label:'隨機誤差範圍 ±',value:moe*100,max:100,color:'#b45309',text:'±'+L.fmt(moe*100,1)+' 個百分點'}]);

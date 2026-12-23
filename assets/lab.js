@@ -127,3 +127,11 @@ document.addEventListener("DOMContentLoaded",function(){
    if(Number.isFinite(n))pill.textContent="👁️ 真實瀏覽 "+n.toLocaleString()+" 次";else pill.style.display="none"})
   .catch(function(){pill.style.display="none"});
 });
+
+/* Per-lab mischievous easter eggs (assets/fun-eggs-ai.js, daily batches) */
+(function(){
+ if(!/\/labs\/[^/]+\.html$/.test(location.pathname))return;
+ var s=document.createElement("script");
+ s.src="../assets/fun-eggs-ai.js?v=1";
+ document.head.appendChild(s);
+})();

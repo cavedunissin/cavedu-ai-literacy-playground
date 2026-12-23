@@ -427,6 +427,14 @@ window.L = (function(){
   return {el:el,v:v,s:s,chk:chk,fmt:fmt,pct:pct,rng:rng,gauss:gauss,cdf:cdf,
     softmax:softmax,metric:metric,bars:bars,lines:lines,scatter:scatter,init:init,ctx:ctx};
 })();
+
+/* Per-lab mischievous easter eggs (assets/fun-eggs-ai.js, daily batches) */
+(function(){
+ if(!/\/labs\/[^/]+\.html$/.test(location.pathname))return;
+ var s=document.createElement("script");
+ s.src="../assets/fun-eggs-ai.js?v=1";
+ document.head.appendChild(s);
+})();
 """
 
 LABS = []
@@ -3259,7 +3267,7 @@ __BODY__
 <p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a>　<a href="../papers.html">AI 脈絡時間軸 →</a></p>
 <footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
 </main>
-<script src="../assets/lab.js"></script>
+<script src="../assets/lab.js?v=3"></script>
 <script>
 __JS__
 </script>
