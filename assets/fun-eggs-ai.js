@@ -48,7 +48,7 @@
     '.ai-fun-egg-btn{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:rgba(15,23,42,.92);border:2px solid rgba(250,204,21,.65);color:#fef08a;font:700 13px "Noto Sans TC",sans-serif;cursor:pointer;transition:transform .15s,background .15s}' +
     '.ai-fun-egg-btn:hover{transform:translateY(-1px)}' +
     '.ai-fun-egg-btn.active{background:linear-gradient(135deg,#b45309,#facc15);color:#1c1917;border-color:#fef08a}' +
-    '.ai-fun-toast{position:fixed;right:18px;bottom:24px;z-index:9999;max-width:min(320px,86vw);padding:10px 14px;border-radius:12px;background:rgba(15,23,42,.95);border:1px solid rgba(56,189,248,.45);color:#f8fafc;font-size:13px;line-height:1.5;box-shadow:0 10px 28px rgba(0,0,0,.5);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}' +
+    '.ai-fun-toast{position:fixed;right:18px;bottom:24px;z-index:10000;max-width:min(340px,88vw);padding:11px 16px;border-radius:12px;background:#1e1330;border:1.5px solid #fbbf24;color:#ffffff;font-size:13.5px;font-weight:600;line-height:1.5;box-shadow:0 12px 32px rgba(0,0,0,.55);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .18s,transform .18s}' +
     '.ai-fun-toast.show{opacity:1;transform:translateY(0)}' +
     '.ai-fun-particle{position:fixed;top:-28px;z-index:9998;pointer-events:none;font-size:22px;animation:ai-fun-fall 3s linear forwards}' +
     '@keyframes ai-fun-fall{to{transform:translateY(105vh) rotate(360deg);opacity:.2}}' +

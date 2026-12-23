@@ -86,8 +86,8 @@
 <a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a>
 <a href="https://cavedunissin.github.io/cavedu-ai-game-playground/">AI Game</a>
 <a href="https://cavedunissin.github.io/cavedu-music-playground/">Music</a>
-<a href="time-capsule.html">AI 時間膠囊</a>
 </span>
+<span style="margin-left:.6rem">｜站內：<a href="time-capsule.html" style="color:var(--violet2);font-weight:600;text-decoration:none">AI 時間膠囊</a></span>
 </div>
 <a class="back-top" href="#top">回到頂部 ↑</a>
 </div>
@@ -184,7 +184,12 @@ function render(){
     return;
   }
 
-  grid.innerHTML = list.map(function(l){
+  var ordered = list.slice().sort(function(a, b){
+    if (a.cat !== b.cat) return a.cat < b.cat ? -1 : 1;
+    return 0;
+  });
+
+  grid.innerHTML = ordered.map(function(l){
     var c = catOf(l.cat);
     var tLabel = l.time.indexOf('暖身') >= 0 ? l.time : ('建議 ' + l.time);
     return '<a class="card" style="--c:' + c[3] + ';--c-soft:' + c[4] + '" href="labs/' + l.slug + '.html">' +
@@ -216,7 +221,7 @@ fetch('https://cavedu.goatcounter.com/counter/'+encodeURIComponent('/cavedu-ai-l
  if(Number.isFinite(n)){el.textContent=n.toLocaleString()}else{el.closest('.stat').style.display='none'}})
 .catch(function(){el.closest('.stat').style.display='none'})})();
 </script>
-<script>if(new URLSearchParams(location.search).get("egg")==="1")document.write('<script src="assets/ajige-quote-card.js?v=2"><\/script>');</script>
+<script>(function(){if(new URLSearchParams(location.search).get("egg")==="1"){var s=document.createElement("script");s.src="assets/ajige-quote-card.js?v=2";document.body.appendChild(s);}})();</script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

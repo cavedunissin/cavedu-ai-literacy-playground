@@ -1,6 +1,52 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>阿吉的 AI 時間膠囊</title><style>
-body{margin:0;font-family:"Microsoft JhengHei",sans-serif;background:#0f1226;color:#eef}header{padding:48px 20px;text-align:center;background:radial-gradient(circle at 50% 0,#3b2d8f,#0f1226 70%)}h1{font-size:2.2rem}.sub{opacity:.85}.wrap{max-width:860px;margin:auto;padding:20px}.era{border-left:4px solid #8b7cff;margin:28px 0;padding:16px 20px;background:#1a1e3d;border-radius:0 16px 16px 0}.year{font-size:1.6rem;font-weight:900;color:#c9bfff}.quote{margin-top:10px;padding:12px;background:#262b55;border-radius:12px}.quote b{color:#ffd166}textarea{width:100%;min-height:90px;border-radius:12px;padding:12px;font-size:1rem}button{background:#ffd166;border:0;padding:12px 22px;border-radius:999px;font-weight:900;cursor:pointer}.note{opacity:.7;font-size:.9rem}
-</style></head><body><header><h1>⏳ 阿吉的 AI 時間膠囊</h1><p class="sub">1956 → 2026，每個年代一句阿吉說。最後一格，留給你。</p></header><div class="wrap" id="wrap"></div>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿吉的 AI 時間膠囊｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="1956 → 2026，每個年代一句阿吉說。最後一格 2027 留給你寫。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c1d95'/%3E%3Ccircle cx='22' cy='40' r='6' fill='%23fbbf24'/%3E%3Ccircle cx='34' cy='22' r='6' fill='%23fff'/%3E%3Ccircle cx='46' cy='38' r='6' fill='%23fbbf24'/%3E%3Cpath d='M22 40L34 22L46 38' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#0f1226;color:#eef;line-height:1.65}
+.tc-nav{background:rgba(20,16,44,.92);border-bottom:1px solid rgba(255,255,255,.12);padding:.6rem 1rem}
+.tc-nav nav{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem}
+.tc-nav a{color:#ffd166;text-decoration:none;font-weight:700;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
+.tc-nav a:hover{text-decoration:underline}
+.tc-nav .nav-links{display:flex;flex-wrap:wrap;gap:.4rem 1rem}
+header{padding:44px 20px 36px;text-align:center;background:radial-gradient(circle at 50% 0,#3b2d8f,#0f1226 70%)}
+h1{font-size:2.1rem;margin:0 0 .5rem;line-height:1.25}
+.sub{opacity:.88;margin:0 auto;max-width:34em}
+main.wrap{max-width:860px;margin:0 auto;padding:20px 18px 36px}
+.era{border-left:4px solid #8b7cff;margin:24px 0;padding:16px 20px;background:#1a1e3d;border-radius:0 16px 16px 0}
+.year{font-size:1.6rem;font-weight:900;color:#c9bfff}
+.quote{margin-top:10px;padding:12px;background:#262b55;border-radius:12px}
+.quote b{color:#ffd166}
+textarea{width:100%;min-height:96px;border-radius:12px;padding:12px;font:inherit;font-size:1rem;border:1px solid #4c5385;background:#12152e;color:#fff}
+button{background:#ffd166;color:#1a1433;border:0;padding:12px 24px;border-radius:999px;font:inherit;font-weight:900;cursor:pointer;min-height:44px}
+button:hover{background:#ffe08a}
+.note{opacity:.8;font-size:.9rem}
+footer.tc-foot{max-width:860px;margin:0 auto;padding:20px 18px 40px;border-top:1px solid rgba(255,255,255,.12);
+display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;font-size:.9rem;color:#c9bfff}
+footer.tc-foot a{color:#ffd166;text-decoration:none;font-weight:700}
+footer.tc-foot a:hover{text-decoration:underline}
+@media(max-width:640px){h1{font-size:1.62rem}header{padding:32px 16px 26px}}
+</style>
+</head>
+<body id="top">
+<div class="tc-nav"><nav aria-label="時間膠囊導覽">
+<a href="index.html">← 回 AI Literacy Playground 首頁</a>
+<span class="nav-links"><a href="papers.html">AI 脈絡時間軸 →</a></span>
+</nav></div>
+<header>
+<h1>⏳ 阿吉的 AI 時間膠囊</h1>
+<p class="sub">1956 → 2026，每個年代一句阿吉說。最後一格，留給你。</p>
+</header>
+<main class="wrap" id="wrap"></main>
+<footer class="tc-foot">
+<span>CAVEDU AI Literacy Playground｜預測只存在你這台裝置的瀏覽器</span>
+<a href="#top">回到頂部 ↑</a>
+</footer>
 <script>
 const eras=[
 [1956,"AI 這個詞誕生，達特茅斯會議","新興科技 – 每天在發生(別怕)"],
@@ -14,7 +60,7 @@ const eras=[
 [2026,"Physical AI，機器人走進生活","AI 負責協助，教師負責判斷。"]];
 const w=document.getElementById('wrap');
 eras.forEach(([y,t,q])=>{w.innerHTML+=`<section class="era"><div class="year">${y}</div><h2>${t}</h2><div class="quote"><b>阿吉說：</b>${q}</div></section>`});
-w.innerHTML+=`<section class="era"><div class="year">2027</div><h2>這一格留白，給你寫</h2><p>你預測 2027 年 AI 會做到什麼？寫下來，封進膠囊。</p><textarea id="pred" placeholder="我預測 2027 年…"></textarea><p><button onclick="save()">封進時間膠囊 🔒</button></p><p class="note" id="msg">只存在你這台裝置的瀏覽器，不上傳。</p></section>`;
+w.innerHTML+=`<section class="era"><div class="year">2027</div><h2>這一格留白，給你寫</h2><p>你預測 2027 年 AI 會做到什麼？寫下來，封進膠囊。</p><textarea id="pred" aria-label="2027 年預測" placeholder="我預測 2027 年…"></textarea><p><button type="button" onclick="save()">封進時間膠囊 🔒</button></p><p class="note" id="msg">只存在你這台裝置的瀏覽器，不上傳。</p></section>`;
 const old=localStorage.getItem('capsule2027');if(old){document.getElementById('pred').value=old;document.getElementById('msg').textContent='膠囊裡已有你的預測，可修改後重新封存。'}
 function save(){localStorage.setItem('capsule2027',document.getElementById('pred').value);document.getElementById('msg').textContent='封好了 🔒 明年回來看你猜中沒。'}
 </script><script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
