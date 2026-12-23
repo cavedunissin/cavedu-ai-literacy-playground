@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Context Window 會忘記｜CAVEDU AI Literacy Playground</title>
-<meta name="description" content="塞入長對話，看最早的內容被擠出視窗。">
+<meta name="description" content="一則長故事逐 token 塞入視窗，看開頭的指示什麼時候被擠掉、AI 還記不記得。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Context Window 會忘記｜CAVEDU AI Literacy Playground">
-<meta property="og:description" content="塞入長對話，看最早的內容被擠出視窗。">
+<meta property="og:description" content="一則長故事逐 token 塞入視窗，看開頭的指示什麼時候被擠掉、AI 還記不記得。">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c1d95'/%3E%3Ccircle cx='22' cy='40' r='6' fill='%23fbbf24'/%3E%3Ccircle cx='34' cy='22' r='6' fill='%23fff'/%3E%3Ccircle cx='46' cy='38' r='6' fill='%23fbbf24'/%3E%3Cpath d='M22 40L34 22L46 38' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/lab.css">
 </head>
@@ -26,21 +26,26 @@
 <p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
 <p class="catline"><span style="color:#6d28d9;font-weight:700">B．生成式 AI 與語言模型</span>（模型怎麼生成）　<span class="timechip">建議 10 分鐘</span></p>
 <h1 class="lab">Context Window 會忘記</h1>
-<p class="blurb">塞入長對話，看最早的內容被擠出視窗。</p>
+<p class="blurb">一則長故事逐 token 塞入視窗，看開頭的指示什麼時候被擠掉、AI 還記不記得。</p>
 <section class="panel">
 <h2>動手玩</h2>
 
+<p class="note" style="font-size:1rem">示範：一則真實長句子逐 token 塞進視窗。開頭先交代一件重要的事，中間是阿吉老師的上課故事，最後問 AI 還記不記得——看它什麼時候開始「忘記」。</p>
 <div class="controls">
 <label class="ctrl"><span>Context 容量 <b id="capVal"></b></span>
-<input type="range" id="cap" min="500" max="8000" step="100" value="2000" data-unit=" token"></label>
-<label class="ctrl"><span>對話訊息數 <b id="msgsVal"></b></span>
-<input type="range" id="msgs" min="4" max="60" step="1" value="24" data-unit=" 則"></label>
-<label class="ctrl"><span>每則訊息長度 <b id="lenVal"></b></span>
-<input type="range" id="len" min="50" max="600" step="10" value="150" data-unit=" token"></label>
+<input type="range" id="cap" min="40" max="320" step="10" value="110" data-unit=" token"></label>
+<label class="ctrl"><span>已塞入 <b id="progVal"></b></span>
+<input type="range" id="prog" min="0" max="100" step="1" value="100" data-unit=" %"></label>
 </div>
-<canvas class="viz" id="viz" width="680" height="300"></canvas>
+<div class="btnrow">
+<button class="btn" id="playBtn" type="button">▶ 逐 token 播放</button>
+<button class="btn ghost" id="resetBtn" type="button">↺ 重來</button>
+</div>
+<div class="type-btns" id="modeBtns" aria-label="超出視窗時的處理方式"></div>
+<div id="stream" aria-live="polite" style="line-height:2.15;background:#fdfaff;border:1px solid #e3d9ef;border-radius:12px;padding:1rem 1.1rem;min-height:180px;font-size:1.02rem"></div>
+<div id="verdict" style="margin-top:.8rem;padding:.8rem 1rem;border-radius:12px;font-weight:700"></div>
 <div class="metrics" id="metrics"></div>
-<p class="note">每格是一則訊息（第 1 則是你的重要指示）。紫色＝還在視窗內、灰色＝已被擠出。系統提示通常固定保留，這裡只算對話部分。</p>
+<p class="note">每個小片是一個 token（中文約 1–2 字一片，這裡為示意切法）。<span style="color:#be185d;font-weight:700">粉紅＝開頭的重要指示</span>、紫色＝還在視窗內的文字、<span style="color:#9a8fb0;text-decoration:line-through">灰色刪除線＝已被擠出、模型看不到</span>、黃色＝摘要。系統提示通常固定保留，這裡只算對話部分。</p>
 
 </section>
 <section class="panel">
@@ -70,7 +75,7 @@
 </details>
 <details class="fold promptbox">
 <summary>複製這段 prompt 問 AI</summary>
-<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「Context Window 會忘記」這個 lab。頁面上有這些真實控制項：「Context 容量」滑桿（500–8000 token）、「對話訊息數」滑桿（4–60 則）、「每則訊息長度」滑桿（50–600 token），以及「上下文處理方法」按鈕（滑動視窗／截斷／摘要壓縮／RAG／prompt caching／長上下文）。學習目標是：理解 context window 是有限的滑動視窗，超出部分模型真的看不到。 要打破的誤解是：「AI 記得整段對話」——視窗外的內容，對它來說不存在。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「Context Window 會忘記」這個 lab。頁面上有這些真實控制項：「Context 容量」滑桿（40–320 token）、「已塞入」進度滑桿與「逐 token 播放」按鈕（把一則阿吉老師上課長故事逐 token 塞入，開頭埋了「下課前用鴨子叫聲提醒交作業」的指示）、處理方式按鈕（滑動視窗／截斷保頭尾／摘要壓縮），以及「上下文處理方法」按鈕（滑動視窗／截斷／摘要壓縮／RAG／prompt caching／長上下文）。學習目標是：理解 context window 是有限的滑動視窗，超出部分模型真的看不到。 要打破的誤解是：「AI 記得整段對話」——視窗外的內容，對它來說不存在。 請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察畫面與數字（分數／誤差／機率／成本等量化回饋）怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
 <button class="btn" id="copyPrompt" type="button">複製 prompt</button>
 </details>
 <p class="closing">它不是忘了，是視窗裝不下——重要資訊要放在它看得到的地方。</p>
@@ -81,32 +86,103 @@
 <script src="../assets/lab.js?v=4"></script>
 <script>
 
-function updateLab(){
-  var cap=L.v('cap'),msgs=L.v('msgs'),len=L.v('len');
-  var total=msgs*len;
-  var kept=Math.min(msgs,Math.floor(cap/len));
-  var forgotten=msgs-kept;
-  var c=L.el('viz'),g=c.getContext('2d');
-  g.clearRect(0,0,c.width,c.height);
-  var cols=12,cellW=(c.width-40)/cols,cellH=34;
-  g.font='12px sans-serif';g.textAlign='center';
-  for(var i=0;i<msgs;i++){
-    var x=20+(i%cols)*cellW,y=20+Math.floor(i/cols)*(cellH+8);
-    var alive=i>=forgotten;
-    g.fillStyle=alive?(i===0?'#be185d':'#6d28d9'):'#d6cdea';
-    g.fillRect(x+2,y,cellW-4,cellH);
-    g.fillStyle='#fff';
-    g.fillText(i===0?'指示':'#'+(i+1),x+cellW/2,y+21);
+// --- 長句子 token 流示範 ---
+var SEGMENTS=[
+ {t:'instr',text:'記住喔：下課前要用鴨子叫聲提醒大家交作業，這件事最重要，千萬不要忘記！'},
+ {t:'story',text:'好，我們開始上課。今天阿吉老師帶了一隻黃色小鴨機器人進教室，它一進門就跌倒， 全班笑成一團。老師說，跌倒不可怕，可怕的是不知道為什麼跌倒。我們把感測器的數字一筆一筆印出來，發現它左腳的馬達比右腳慢了零點三秒，難怪走路像在跳恰恰。於是大家分組，一組量電壓、一組改程式、一組負責在小鴨跌倒的時候喊加油。改了七次之後，小鴨終於穩穩走完一整圈，還自己轉了一個圈謝幕。老師說，這就是工程：先求有梗好玩，再談學習成效，按圖施工，保證成功。'},
+ {t:'question',text:'老師，剛剛你說下課前要做什麼事？'}
+];
+function tokenize(text){
+  var out=[],i=0;
+  while(i<text.length){
+    var ch=text[i];
+    if(/[，。！？、：；「」]/.test(ch)){out.push(ch);i++;}
+    else if(/[A-Za-z0-9]/.test(ch)){var j=i;while(j<text.length&&/[A-Za-z0-9.]/.test(text[j]))j++;out.push(text.slice(i,j));i=j;}
+    else if(ch===' '){i++;}
+    else{out.push(text.slice(i,i+2));i+=2;}
   }
-  var rows=Math.ceil(msgs/cols);
-  g.fillStyle='#3b2d5c';g.textAlign='left';
-  g.fillText(forgotten>0?'灰色訊息已被擠出視窗，模型看不到':'全部訊息都在視窗內',20,20+rows*(cellH+8)+22);
-  L.el('metrics').innerHTML=
-    L.metric('對話總長',total.toLocaleString()+' token','容量 '+cap.toLocaleString())+
-    L.metric('還看得到的訊息',kept+' / '+msgs+' 則','最近的 '+kept+' 則')+
-    L.metric('已被擠出',forgotten+' 則',forgotten>0?'含最早的指示！':'尚未擠出')+
-    L.metric('視窗使用率',L.pct(Math.min(1,total/cap),0),total>cap?'已溢出':'未溢出');
+  return out;
 }
+var TOKENS=[];
+SEGMENTS.forEach(function(seg){tokenize(seg.text).forEach(function(tk){TOKENS.push({tk:tk,type:seg.t});});});
+var TOTAL=TOKENS.length;
+var INSTR_END=0;while(INSTR_END<TOTAL&&TOKENS[INSTR_END].type==='instr')INSTR_END++;
+var MODES=[
+ {id:'sliding',name:'滑動視窗（丟最舊）'},
+ {id:'trunc',name:'截斷保頭尾（砍中間）'},
+ {id:'summary',name:'摘要壓縮（舊的變摘要）'}
+];
+var mode='sliding',playing=null;
+var SUMMARY_TOKENS=14;
+function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function chip(tk,style){return '<span style="display:inline-block;padding:.02em .28em;margin:.12em .1em;border-radius:.45em;'+style+'">'+esc(tk)+'</span>';}
+function updateLab(){
+  var cap=L.v('cap'),prog=L.v('prog');
+  var entered=Math.round(TOTAL*prog/100);
+  // decide which entered tokens stay in window
+  var keep={},summarized=false;
+  if(entered<=cap){for(var i=0;i<entered;i++)keep[i]=1;}
+  else if(mode==='sliding'){for(var i=entered-cap;i<entered;i++)keep[i]=1;}
+  else if(mode==='trunc'){
+    var head=Math.max(INSTR_END,Math.round(cap*0.3));
+    for(var i=0;i<Math.min(head,entered);i++)keep[i]=1;
+    for(var i=Math.max(head,entered-(cap-head));i<entered;i++)keep[i]=1;
+  }else{ // summary: keep instr + summary chip + tail
+    summarized=true;
+    var tail=cap-SUMMARY_TOKENS;
+    for(var i=Math.max(0,entered-tail);i<entered;i++)keep[i]=1;
+  }
+  var html='',summaryPlaced=false,outCount=0,inCount=0;
+  for(var i=0;i<TOTAL;i++){
+    var T=TOKENS[i];
+    if(i>=entered){html+=chip(T.tk,'color:#c9bfe0;border:1px dashed #ddd3f2');continue;}
+    if(keep[i]){
+      inCount++;
+      html+=chip(T.tk,T.type==='instr'?'background:#be185d;color:#fff;font-weight:700':(T.type==='question'?'background:#0e7490;color:#fff;font-weight:700':'background:#ede9fe;color:#3b2d5c'));
+    }else{
+      outCount++;
+      if(summarized&&!summaryPlaced){
+        summaryPlaced=true;
+        html+=chip('📝 摘要：阿吉老師用跌倒的小鴨機器人教工程，改了七次終於走完一圈。','background:#fef3c7;color:#92400e;border:1px solid #f59e0b;font-weight:700');
+      }
+      if(!summarized)html+=chip(T.tk,'color:#9a8fb0;text-decoration:line-through;background:#f3f0fa');
+    }
+  }
+  L.el('stream').innerHTML=html;
+  var instrAlive=0;for(var i=0;i<INSTR_END;i++)if(keep[i])instrAlive++;
+  var asked=entered>=TOTAL;
+  var v=L.el('verdict');
+  if(!asked){v.style.background='#f3f0fa';v.style.color='#3b2d5c';v.textContent='…故事還在塞進來（'+entered+' / '+TOTAL+' token），塞滿之後看 AI 還記不記得開頭那件事。';}
+  else if(instrAlive===INSTR_END){v.style.background='#dcfce7';v.style.color='#166534';v.textContent='🤖 AI 回答：「記得！下課前要用鴨子叫聲提醒大家交作業 🦆」——指示還在視窗內。';}
+  else if(summarized){v.style.background='#fef3c7';v.style.color='#92400e';v.textContent='🤖 AI 回答：「好像跟小鴨和下課有關……細節我想不起來了。」——摘要保住了故事，指示的原話被壓掉了。';}
+  else{v.style.background='#fee2e2';v.style.color='#991b1b';v.textContent='🤖 AI 回答：「呃……下課前要做什麼？我這邊沒有這段紀錄。」——指示被擠出視窗，對它來說不存在。';}
+  L.el('metrics').innerHTML=
+    L.metric('整段長度',TOTAL+' token','指示 '+INSTR_END+' token 在開頭')+
+    L.metric('視窗內',inCount+(summarized?' + 摘要':'')+' token','容量 '+cap+' token')+
+    L.metric('已被擠出',outCount+' token',outCount>0?(instrAlive<INSTR_END?'含開頭的指示！':'指示還活著'):'尚未擠出')+
+    L.metric('指示存活',instrAlive+' / '+INSTR_END+' token',instrAlive===INSTR_END?'完整記得':'已遺失');
+}
+MODES.forEach(function(m){
+  var b=document.createElement('button');b.type='button';b.textContent=m.name;
+  if(m.id===mode)b.className='on';
+  b.onclick=function(){mode=m.id;document.querySelectorAll('#modeBtns button').forEach(function(x){x.className='';});b.className='on';updateLab();};
+  L.el('modeBtns').appendChild(b);
+});
+L.el('playBtn').onclick=function(){
+  if(playing){clearInterval(playing);playing=null;this.textContent='▶ 逐 token 播放';return;}
+  var p=L.el('prog');if(+p.value>=100)p.value=0;
+  this.textContent='⏸ 暫停';
+  var btn=this;
+  playing=setInterval(function(){
+    p.value=Math.min(100,+p.value+1);
+    p.dispatchEvent(new Event('input'));
+    if(+p.value>=100){clearInterval(playing);playing=null;btn.textContent='▶ 逐 token 播放';}
+  },90);
+};
+L.el('resetBtn').onclick=function(){
+  if(playing){clearInterval(playing);playing=null;L.el('playBtn').textContent='▶ 逐 token 播放';}
+  var p=L.el('prog');p.value=0;p.dispatchEvent(new Event('input'));
+};
 L.init(updateLab);
 
 // --- 上下文處理方法互動 ---
