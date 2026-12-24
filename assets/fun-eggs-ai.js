@@ -36,7 +36,26 @@
     'bayes-base-rate': { label: '🦆 陽性鴨子跌倒', sound: 'fall', effect: 'fall', quote: '檢測陽性先別慌！盛行率低的時候，假陽性比真病人還多 🦆🧪' },
     'search-ranking': { label: '🦾 搜尋排序 HUD', sound: 'power', effect: 'ironman', quote: 'J.A.R.V.I.S.：排序掃描完成，廣告和自然結果已分開標記！' },
     'mean-median': { label: '💰 老闆薪資雨', sound: 'chime', effect: 'rain', glyphs: ['💰', '🦆', '📊', '✨'], quote: '老闆一人把平均拉上天，員工的錢包還在地上！看中位數啦 💰🦆' },
-    'quasi-identifier': { label: '🧩 個資拼圖大爆炸', sound: 'boom', effect: 'boom', quote: '砰！郵遞區號加生日加性別，拼圖拼出身分（卡通版，馬上復原）🧩💥' }
+    'quasi-identifier': { label: '🧩 個資拼圖大爆炸', sound: 'boom', effect: 'boom', quote: '砰！郵遞區號加生日加性別，拼圖拼出身分（卡通版，馬上復原）🧩💥' },
+    // Batch 2026-12-24: remaining 18 (catalog #26-36 + 7 standalone).
+    'fairness-metrics': { label: '⚖️ 公平指標大打架', sound: 'boom', effect: 'shake', quote: '兩個公平指標同時滿分？搖到頭暈也找不到全贏解，先講清楚你要哪種公平 ⚖️' },
+    'face-recognition-threshold': { label: '🦾 人臉掃描 HUD', sound: 'power', effect: 'ironman', quote: 'J.A.R.V.I.S.：門檻掃描完成，誤認和漏認已分開標記，別只看一個數字！' },
+    'phishing-red-flags': { label: '🚩 紅旗滿天飛', sound: 'quack', effect: 'rain', glyphs: ['🚩', '🎣', '📩', '🦆'], quote: '催你匯款又不讓你查證？紅旗雨下好下滿，先停下來打官方電話 🚩🎣' },
+    'copyright-citation': { label: '✨ 引用聖衣著裝', sound: 'cloth', effect: 'cloth', quote: '燃燒吧小宇宙！出處聖衣著裝，AI 生成和改寫都要標示清楚 ✨📚' },
+    'academic-integrity': { label: '🛡️ 誠信護盾霓虹秀', sound: 'laser', effect: 'neon', quote: '可用、需揭露、不可用，霓虹一照分級現形！交作業前先對一次 🛡️🌈' },
+    'agent-loop': { label: '🌀 Agent 迴圈大迴旋', sound: 'boing', effect: 'spin', quote: 'plan→act→check 轉起來！把 check 關掉，錯誤就跟著一起轉大圈 🌀🤖' },
+    'task-decomposition': { label: '🧩 任務拆解拼圖雨', sound: 'chime', effect: 'rain', glyphs: ['🧩', '📋', '➡️', '🦆'], quote: '大任務拆成小拼圖！誰等誰先講清楚，總時間才不會被依賴卡住 🧩' },
+    'tool-selection': { label: '🦾 工具裝甲 HUD', sound: 'power', effect: 'ironman', quote: 'J.A.R.V.I.S.：計算配計算機、查證配搜尋，工具選錯裝甲再帥也沒用！' },
+    'spec-acceptance': { label: '✅ 驗收清單雨', sound: 'chime', effect: 'rain', glyphs: ['✅', '📋', '🎯', '✨'], quote: '規格欄位補齊、驗收標準寫明，合格率才不會靠運氣 ✅🎯' },
+    'human-approval-gates': { label: '🚧 核准閘門大搖晃', sound: 'boom', effect: 'shake', quote: '高風險動作先過人工閘門！閘門搖一搖，期望損失和延遲成本一起算 🚧' },
+    'cost-speed-quality': { label: '💸 三角取捨金幣雨', sound: 'chime', effect: 'rain', glyphs: ['💸', '⚡', '🏆', '🦆'], quote: '又快又好又便宜？金幣雨提醒你：三個角通常只能先顧兩個 💸⚡' },
+    'sampling-bias': { label: '🦆 問錯人鴨子跌倒', sound: 'fall', effect: 'fall', quote: '只問方便問到的人，民調直接跌倒！問誰，答案就偏向誰 🦆🗳️' },
+    'error-bars': { label: '🍮 誤差線果凍晃', sound: 'boing', effect: 'jelly', quote: '數字不是一個點，是一段ㄉㄨㄞ ㄉㄨㄞ 的範圍！樣本越大晃得越小 🍮📏' },
+    'chart-choice': { label: '📊 圖型霓虹換裝秀', sound: 'laser', effect: 'neon', quote: '長條比大小、折線看趨勢、圓餅看占比，霓虹換裝也要選對圖 📊🌈' },
+    'percent-change': { label: '🦆 漲跌回不去跌倒', sound: 'fall', effect: 'fall', quote: '漲 50% 再跌 50%，鴨子跌回原地以下！百分比的基準不一樣啦 🦆📉' },
+    'distribution-shape': { label: '🔔 分布形狀鈴鐺雨', sound: 'chime', effect: 'rain', glyphs: ['🔔', '📊', '🦆', '✨'], quote: '平均一樣、形狀天差地遠！鈴鐺雨下完，記得看偏斜和長尾 🔔📊' },
+    'regression-to-mean': { label: '🍮 回歸平均果凍彈', sound: 'boing', effect: 'jelly', quote: '最差的一次之後彈回來，不一定是療法神奇，可能只是回歸平均 🍮↩️' },
+    'model-scaling': { label: '💥 參數放大大爆炸', sound: 'boom', effect: 'boom', quote: '砰！參數從 1B 炸到 1T，能力、湧現和帳單一起放大（卡通版）💥🧠' }
   };
 
   const egg = EGGS[slug];

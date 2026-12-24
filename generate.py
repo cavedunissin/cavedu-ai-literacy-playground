@@ -446,7 +446,7 @@ document.addEventListener("DOMContentLoaded",function(){
 (function(){
  if(!/\/labs\/[^/]+\.html$/.test(location.pathname))return;
  var s=document.createElement("script");
- s.src="../assets/fun-eggs-ai.js?v=1";
+ s.src="../assets/fun-eggs-ai.js?v=2";
  document.head.appendChild(s);
 })();
 
@@ -3294,7 +3294,7 @@ __BODY__
 <p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a>　<a href="../papers.html">AI 脈絡時間軸 →</a></p>
 <footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
 </main>
-<script src="../assets/lab.js?v=4"></script>
+<script src="../assets/lab.js?v=6"></script>
 <script>
 __JS__
 </script>
