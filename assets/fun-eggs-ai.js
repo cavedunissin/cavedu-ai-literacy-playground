@@ -55,7 +55,8 @@
     'percent-change': { label: '🦆 漲跌回不去跌倒', sound: 'fall', effect: 'fall', quote: '漲 50% 再跌 50%，鴨子跌回原地以下！百分比的基準不一樣啦 🦆📉' },
     'distribution-shape': { label: '🔔 分布形狀鈴鐺雨', sound: 'chime', effect: 'rain', glyphs: ['🔔', '📊', '🦆', '✨'], quote: '平均一樣、形狀天差地遠！鈴鐺雨下完，記得看偏斜和長尾 🔔📊' },
     'regression-to-mean': { label: '🍮 回歸平均果凍彈', sound: 'boing', effect: 'jelly', quote: '最差的一次之後彈回來，不一定是療法神奇，可能只是回歸平均 🍮↩️' },
-    'model-scaling': { label: '💥 參數放大大爆炸', sound: 'boom', effect: 'boom', quote: '砰！參數從 1B 炸到 1T，能力、湧現和帳單一起放大（卡通版）💥🧠' }
+    'model-scaling': { label: '💥 參數放大大爆炸', sound: 'boom', effect: 'boom', quote: '砰！參數從 1B 炸到 1T，能力、湧現和帳單一起放大（卡通版）💥🧠' },
+    'ascii-animation': { label: '🦆 字元鴨子雨', sound: 'quack', effect: 'rain', glyphs: ['@', '#', '%', '🦆'], quote: '影像就是數字！鴨子拆成 @#% 還是鴨子，取樣太粗就只剩馬賽克 🦆🔤' }
   };
 
   const egg = EGGS[slug];

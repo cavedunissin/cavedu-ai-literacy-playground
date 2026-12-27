@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DYR311T154"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DYR311T154');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASCII 動畫：影像就是數字｜CAVEDU AI Literacy Playground</title>
+<meta name="description" content="把圖案取樣、量化成字元密度，ASCII 圖案隨機切換，滑鼠攪動它。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ASCII 動畫：影像就是數字｜CAVEDU AI Literacy Playground">
+<meta property="og:description" content="把圖案取樣、量化成字元密度，ASCII 圖案隨機切換，滑鼠攪動它。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c1d95'/%3E%3Ccircle cx='22' cy='40' r='6' fill='%23fbbf24'/%3E%3Ccircle cx='34' cy='22' r='6' fill='%23fff'/%3E%3Ccircle cx='46' cy='38' r='6' fill='%23fbbf24'/%3E%3Cpath d='M22 40L34 22L46 38' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.ascii-stage{background:#070b12;border-radius:14px;padding:.6rem;overflow:hidden}
+#ascii{font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.05;letter-spacing:0;color:#7dd3c8;white-space:pre;margin:0;text-align:center;user-select:none;cursor:crosshair}
+.ascii-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.7rem 0}
+.ascii-bar .now{font-weight:700;color:#0f766e}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="topbar"><nav aria-label="CAVEDU 系列網站">
+<span class="brand">CAVEDU Playground</span>
+<a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a>
+<a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a>
+<a href="../index.html" aria-current="page">AI 素養</a>
+<a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a>
+<a href="https://cavedunissin.github.io/cavedu-ai-game-playground/">AI Game</a>
+<a href="https://cavedunissin.github.io/cavedu-music-playground/">Music</a>
+</nav></header>
+<main id="main" class="wrap">
+<p class="crumb"><a href="../index.html">← 回 AI Literacy Playground 首頁</a></p>
+<p class="catline"><span style="color:#0f766e;font-weight:700">C．影像、聲音與多模態</span>（AI 怎麼感知）　<span class="timechip">建議 10 分鐘</span></p>
+<h1 class="lab">ASCII 動畫：影像就是數字</h1>
+<p class="blurb">圖案每 6 秒隨機換一個。把滑鼠（或手指）放上去攪動它，看字元怎麼重新排隊。</p>
+<section class="panel">
+<h2>動手玩</h2>
+<div class="controls">
+<label class="ctrl"><span>取樣密度（字元欄數） <b id="colsVal"></b></span>
+<input type="range" id="cols" min="40" max="110" step="2" value="84" data-unit=" 欄"></label>
+<label class="ctrl"><span>量化階數（字元種類） <b id="levelsVal"></b></span>
+<input type="range" id="levels" min="3" max="12" step="1" value="10" data-unit=" 階"></label>
+<label class="ctrl"><span>流動速度 <b id="speedVal"></b></span>
+<input type="range" id="speed" min="0" max="100" step="1" value="40" data-unit="%"></label>
+</div>
+<div class="ascii-bar">
+<button class="btn" id="nextBtn" type="button">🎲 隨機換圖案</button>
+<button class="btn" id="pauseBtn" type="button">⏸ 暫停</button>
+<span>現在是：<span class="now" id="nowName">—</span></span>
+</div>
+<div class="ascii-stage"><pre id="ascii" aria-label="ASCII 字元動畫"></pre></div>
+<div class="metrics" id="metrics"></div>
+<p class="note">原理：每個圖案先是一張「亮度地圖」（每個位置一個 0–1 的數字），再依亮度挑字元——越亮用越密的字（@ % #），越暗用越疏的字（. : 空格）。取樣密度決定解析度，量化階數決定亮度切多細。AI 看影像也是這樣：一堆數字，沒有「圖」。</p>
+</section>
+<div class="meta-grid">
+<div class="meta-box"><h4>學習目標</h4><p>理解影像在電腦裡是數字矩陣，取樣與量化決定你還看不看得出原圖。</p></div>
+<div class="meta-box"><h4>要打破的誤解</h4><p>「電腦看到的圖跟我一樣」——它只看到數字，字元畫和照片在它眼裡是同一種東西。</p></div>
+</div>
+<details class="fold">
+<summary>教師提問</summary>
+<p>欄數降到多少，鴨子就認不出來了？量化只剩 3 階時，資訊丟了多少？這跟照片壓縮、模型輸入縮圖有什麼關係？</p>
+</details>
+<details class="fold promptbox">
+<summary>複製這段 prompt 問 AI</summary>
+<pre id="promptText">我在 CAVEDU AI Literacy Playground 玩「ASCII 動畫：影像就是數字」這個 lab。頁面上有這些真實控制項：「取樣密度」滑桿（40–110 欄）、「量化階數」滑桿（3–12 階）、「流動速度」滑桿、隨機換圖案按鈕，圖案會自動隨機切換（鴨子、機器人、齒輪、火箭、CAVEDU 字樣、波浪），滑鼠移動會擾動字元。學習目標是：理解影像在電腦裡是數字矩陣，取樣與量化決定還看不看得出原圖。請你先不要直接給結論，而是依序問我三個問題，帶我實際調整這些控制項、觀察圖案怎麼變；最後請我用一句話總結這個 lab 的結論，你再幫我檢查說得對不對。</pre>
+<button class="btn" id="copyPrompt" type="button">複製 prompt</button>
+</details>
+<p class="closing">影像就是數字，字元只是把數字穿上衣服。</p>
+<section class="related" aria-label="相關實驗室" style="margin:1.2rem 0"><h2 style="color:#4c1d95;font-size:1.15rem">相關實驗室</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem"><a href="resolution-recognition.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>解析度與辨識</b><br><span style="color:#5b4b6b;font-size:.92rem">降解析度、加噪點，看分類信心怎麼掉。</span></a><a href="ocr-degradation.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>OCR 與手寫</b><br><span style="color:#5b4b6b;font-size:.92rem">歪斜、塗改、連筆，看文字辨識崩到哪裡。</span></a><a href="deepfake-verification.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>深偽查證流程</b><br><span style="color:#5b4b6b;font-size:.92rem">不看破綻，走來源查證步驟更新可信度。</span></a></div></section>
+<p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a>　<a href="../papers.html">AI 脈絡時間軸 →</a></p>
+<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+</main>
+<script src="../assets/lab.js?v=6"></script>
+<script>
+(function(){
+var RAMP=' .:-=+*#%@';
+var pre=document.getElementById('ascii');
+var shapes=[],cur=0,blend=1,prev=null,t0=performance.now(),paused=false;
+var mouse={x:-9,y:-9};
+function S(name,fn){shapes.push({name:name,fn:fn});}
+function blob(x,y,cx,cy,rx,ry){var dx=(x-cx)/rx,dy=(y-cy)/ry;var d=dx*dx+dy*dy;return Math.max(0,1-d);}
+S('鴨子',function(x,y,t){
+  var bob=Math.sin(t*2)*0.02;
+  var v=blob(x,y,0.46,0.62+bob,0.34,0.24)*0.9;          // 身體
+  v=Math.max(v,blob(x,y,0.72,0.34+bob,0.16,0.17));      // 頭
+  v=Math.max(v,blob(x,y,0.88,0.40+bob,0.09,0.05)*0.95); // 嘴
+  v=Math.max(v,blob(x,y,0.16,0.48+bob,0.10,0.13)*0.85); // 尾巴
+  v=Math.max(v,blob(x,y,0.44,0.60+bob,0.20,0.13)*0.55); // 翅膀
+  if(blob(x,y,0.76,0.30+bob,0.035,0.04)>0.4)v*=0.15;    // 眼睛
+  var wave=Math.sin((x*9-t*3))*0.5+0.5;
+  if(y>0.86)v=Math.max(v,wave*0.35*(1-(y-0.86)*4));
+  return v;
+});
+S('機器人',function(x,y,t){
+  var v=0,blink=(Math.sin(t*1.4)>0.92)?0.1:1;
+  function box(cx,cy,hw,hh,val){if(Math.abs(x-cx)<hw&&Math.abs(y-cy)<hh)v=Math.max(v,val);}
+  box(0.5,0.36,0.20,0.17,0.85);            // 頭
+  box(0.5,0.68,0.24,0.20,0.7);             // 身體
+  box(0.20,0.68,0.06,0.20,0.6);box(0.80,0.68,0.06,0.20,0.6); // 手臂
+  box(0.5,0.13,0.015,0.06,0.8);            // 天線
+  v=Math.max(v,blob(x,y,0.5,0.06,0.035,0.035)*(0.6+0.4*Math.sin(t*4)));
+  box(0.42,0.34,0.045,0.035,0.15*blink+0.0);box(0.58,0.34,0.045,0.035,0.15);
+  if(Math.abs(x-0.42)<0.045&&Math.abs(y-0.34)<0.035)v=blink>0.5?0.1:0.85;
+  if(Math.abs(x-0.58)<0.045&&Math.abs(y-0.34)<0.035)v=blink>0.5?0.1:0.85;
+  box(0.5,0.45,0.09,0.015,0.2);            // 嘴
+  box(0.5,0.66,0.10,0.09,0.35+0.25*Math.sin(t*3)); // 胸口燈
+  return v;
+});
+S('齒輪',function(x,y,t){
+  var dx=x-0.5,dy=(y-0.5)*1.15,r=Math.sqrt(dx*dx+dy*dy),a=Math.atan2(dy,dx);
+  var teeth=0.30+0.055*Math.sign(Math.sin(a*9+t*0.9));
+  var v=(r<teeth&&r>0.13)?0.9:0;
+  if(r<=0.13)v=0.15;
+  v=Math.max(v,blob(x,y,0.5,0.5,0.05,0.05));
+  var dx2=x-0.82,dy2=(y-0.78)*1.15,r2=Math.sqrt(dx2*dx2+dy2*dy2),a2=Math.atan2(dy2,dx2);
+  var teeth2=0.13+0.03*Math.sign(Math.sin(a2*7-t*1.3));
+  if(r2<teeth2&&r2>0.05)v=Math.max(v,0.75);
+  return v;
+});
+S('火箭',function(x,y,t){
+  var sway=Math.sin(t*1.6)*0.02,cx=0.5+sway;
+  var v=blob(x,y,cx,0.42,0.13,0.30)*0.95;
+  v=Math.max(v,blob(x,y,cx-0.16,0.72,0.08,0.14)*0.8);
+  v=Math.max(v,blob(x,y,cx+0.16,0.72,0.08,0.14)*0.8);
+  if(blob(x,y,cx,0.36,0.05,0.06)>0.35)v*=0.2; // 窗
+  var flame=(y>0.78)?Math.max(0,1-(y-0.78)*4.5)*Math.max(0,1-Math.abs(x-cx)*9)*(0.7+0.3*Math.sin(t*22+x*40)):0;
+  v=Math.max(v,flame);
+  var star=Math.sin(x*127.1+y*311.7)>0.997?0.5:0;
+  return Math.max(v,star*(0.5+0.5*Math.sin(t*3+x*50)));
+});
+S('CAVEDU',function(x,y,t){
+  var word='CAVEDU',n=word.length,cell=1/n;
+  var i=Math.min(n-1,Math.floor(x/cell)),lx=(x-i*cell)/cell,ly=y;
+  var font={
+   C:['01110','10001','10000','10000','10001','01110'],
+   A:['01110','10001','11111','10001','10001','10001'],
+   V:['10001','10001','10001','10001','01010','00100'],
+   E:['11111','10000','11110','10000','10000','11111'],
+   D:['11110','10001','10001','10001','10001','11110'],
+   U:['10001','10001','10001','10001','10001','01110']};
+  var g=font[word[i]],col=Math.min(4,Math.floor(lx*5)),row=Math.min(5,Math.floor((ly-0.22)/0.56*6));
+  if(ly<0.22||ly>0.78)return 0;
+  var on=g[row][col]==='1';
+  var shine=0.65+0.35*Math.sin(t*2.5-x*6);
+  return on?shine:0.03;
+});
+S('波浪干涉',function(x,y,t){
+  var d1=Math.sqrt((x-0.3)*(x-0.3)+(y-0.5)*(y-0.5));
+  var d2=Math.sqrt((x-0.7)*(x-0.7)+(y-0.5)*(y-0.5));
+  var v=Math.sin(d1*40-t*3)+Math.sin(d2*40-t*3);
+  return Math.max(0,v/2)*0.95;
+});
+function pickRandom(){
+  prev=cur;var n;do{n=Math.floor(Math.random()*shapes.length);}while(n===cur);
+  cur=n;blend=0;
+  document.getElementById('nowName').textContent=shapes[cur].name;
+}
+document.getElementById('nowName').textContent=shapes[0].name;
+document.getElementById('nextBtn').addEventListener('click',pickRandom);
+document.getElementById('pauseBtn').addEventListener('click',function(){
+  paused=!paused;this.textContent=paused?'▶ 繼續':'⏸ 暫停';
+});
+setInterval(function(){if(!paused)pickRandom();},6000);
+function setMouse(e){
+  var r=pre.getBoundingClientRect();
+  var cx=(e.touches?e.touches[0].clientX:e.clientX),cy=(e.touches?e.touches[0].clientY:e.clientY);
+  mouse.x=(cx-r.left)/r.width;mouse.y=(cy-r.top)/r.height;
+}
+pre.addEventListener('mousemove',setMouse);
+pre.addEventListener('touchmove',setMouse,{passive:true});
+pre.addEventListener('mouseleave',function(){mouse.x=-9;mouse.y=-9;});
+function frame(now){
+  requestAnimationFrame(frame);
+  if(paused)return;
+  var cols=L.v('cols'),levels=L.v('levels'),speed=L.v('speed')/100;
+  var rows=Math.round(cols*0.42);
+  var t=(now-t0)/1000*(0.3+speed*1.7);
+  if(blend<1)blend=Math.min(1,blend+0.02);
+  var fs=Math.max(6,Math.min(15,760/cols));
+  pre.style.fontSize=fs+'px';
+  var out='';
+  for(var j=0;j<rows;j++){
+    var y=j/(rows-1),line='';
+    for(var i=0;i<cols;i++){
+      var x=i/(cols-1);
+      var v=shapes[cur].fn(x,y,t);
+      if(blend<1&&prev!==null)v=v*blend+shapes[prev].fn(x,y,t)*(1-blend);
+      var dx=x-mouse.x,dy=(y-mouse.y)*1.6,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<0.18)v=Math.min(1,v+(0.18-d)*2.2*Math.sin(t*6-d*30));
+      v+= (Math.sin(x*23+t*1.3)+Math.sin(y*19-t))*0.015;
+      v=Math.max(0,Math.min(1,v));
+      var q=Math.round(v*(levels-1))/(levels-1);
+      var idx=Math.round(q*(RAMP.length-1));
+      line+=RAMP[idx];
+    }
+    out+=line+'\n';
+  }
+  pre.textContent=out;
+  document.getElementById('metrics').innerHTML=
+    L.metric('圖案',shapes[cur].name,'每 6 秒隨機切換')+
+    L.metric('取樣格',cols+' × '+rows,(cols*rows).toLocaleString()+' 個數字')+
+    L.metric('量化',levels+' 階','亮度切成 '+levels+' 種字元')+
+    L.metric('資料量',(cols*rows)+' bytes','一格一字元，未壓縮');
+}
+function updateLab(){}
+L.init(updateLab);
+requestAnimationFrame(frame);
+})();
+</script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
