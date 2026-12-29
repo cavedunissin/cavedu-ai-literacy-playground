@@ -309,6 +309,46 @@ h1.lab{font-size:1.5rem}
 .filters::-webkit-scrollbar{display:none}
 .filters button{min-height:42px;padding:.4rem .8rem}
 .wrap{padding:.85rem .8rem 2.4rem}}
+
+/* ===== CAVEDU unified lab layout v1 (2026-12-29, benchmark: Physical vla.html one-screen) =====
+   Structure/density unified across sites; AI-literacy violet #6d28d9 + paper bg kept.
+   topbar 34px single row / title single line 18px+12px ellipsis, eyebrow hidden /
+   injected egg row after lab / compact panel. Scoped to lab pages via :has(>h1.lab)
+   so index/papers keep their editorial layout (topbar only). */
+@media (min-width:641px){
+.topbar{height:34px;padding:0 18px;overflow:hidden}
+.topbar nav{max-width:1420px;height:34px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;gap:2px}
+.topbar nav::-webkit-scrollbar{display:none}
+.topbar .brand{font-size:15px;padding:0;flex:none}
+.topbar a{padding:3px 10px;font-size:13px;max-height:28px;flex:none}
+.topbar #labVisits{padding:2px 10px!important;font-size:12px!important;max-height:28px;margin-left:8px!important;flex:none}
+main.wrap:has(>h1.lab){display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;max-width:1420px;padding:0 18px 8px}
+main.wrap:has(>h1.lab)>*{flex:1 1 100%;min-width:0;order:10}
+main.wrap:has(>h1.lab)>p.crumb:first-child,main.wrap:has(>h1.lab)>.catline{display:none}
+main.wrap:has(>h1.lab)>h1.lab{order:1;flex:0 1 auto;max-height:30px;margin:6px 0 0;font-size:18px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main.wrap:has(>h1.lab)>.blurb{order:1;flex:1 1 0;min-width:0;max-height:30px;margin:6px 0 0;font-size:12px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main.wrap:has(>h1.lab)>.panel,main.wrap:has(>h1.lab)>.ed-desk{order:3;margin-top:6px}
+main.wrap:has(>h1.lab)>.ai-fun-egg-row{order:20!important;margin:.8rem 0 0!important}
+main.wrap:has(>h1.lab)>.meta-grid{order:21;margin:.8rem 0;gap:12px}
+main.wrap:has(>h1.lab)>details.fold{order:22;margin:.6rem 0;padding:.55rem .9rem}
+main.wrap:has(>h1.lab)>.closing{order:23;margin:.8rem 0}
+main.wrap:has(>h1.lab)>.related{order:24}
+main.wrap:has(>h1.lab)>p.crumb{order:25}
+main.wrap:has(>h1.lab)>footer.site{order:26;margin-top:1.2rem}
+.panel{padding:.8rem 1rem}
+.panel h2{margin:0 0 .5rem;font-size:15px}
+.controls{gap:.5rem 1.2rem;margin-bottom:.6rem}
+.btnrow{margin:.2rem 0 .6rem;flex-wrap:nowrap;overflow-x:auto}
+.btn{padding:.35rem .9rem}
+canvas.viz{display:block;width:min(100%,880px);margin-inline:auto}
+.metrics{gap:.5rem;margin-top:.6rem}
+.metric{padding:.45rem .7rem}
+.metric .v{font-size:1.3rem}
+.panel .note{max-width:80ch}
+.type-btns{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.15rem;margin-bottom:.6rem}
+.type-btns button{padding:4px 10px;font-size:11.5px;white-space:nowrap;flex:none}
+}
+@media print{main.wrap:has(>h1.lab){display:block}}
 """
 
 LAB_JS = r"""
@@ -3091,7 +3131,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <meta property="og:title" content="CAVEDU AI Literacy Playground｜看懂 AI、查證 AI、安全地用 AI">
 <meta property="og:description" content="__LAB_COUNT__ 個互動 lab＋__PAPER_COUNT__ 個 AI 脈絡節點，瀏覽器打開就能玩，不需帳號與 API Key。">
 """ + FAVICON_TAG + """
-<link rel="stylesheet" href="assets/lab.css">
+<link rel="stylesheet" href="assets/lab.css?v=1">
 </head>
 <body id="top">
 __TOPBAR__
@@ -3264,7 +3304,7 @@ LAB_TEMPLATE = """<!DOCTYPE html>
 <meta property="og:title" content="__TITLE__｜CAVEDU AI Literacy Playground">
 <meta property="og:description" content="__BLURB__">
 """ + FAVICON_TAG + """
-<link rel="stylesheet" href="../assets/lab.css">
+<link rel="stylesheet" href="../assets/lab.css?v=1">
 </head>
 <body>
 __TOPBAR__
@@ -3353,7 +3393,7 @@ PAPERS_INDEX_TEMPLATE = """<!DOCTYPE html>
 <meta property="og:title" content="AI 脈絡：大家最想問的問題｜CAVEDU AI Literacy Playground">
 <meta property="og:description" content="用大眾問題串起 AI 脈絡，先回答問題，再講背後關鍵一步。">
 """ + FAVICON_TAG.replace("%", "%%") + """
-<link rel="stylesheet" href="assets/lab.css">
+<link rel="stylesheet" href="assets/lab.css?v=1">
 </head>
 <body>
 %s
@@ -3396,7 +3436,7 @@ PAPER_TEMPLATE = """<!DOCTYPE html>
 <meta name="description" content="%s">
 <meta property="og:type" content="article">
 """ + FAVICON_TAG.replace("%", "%%") + """
-<link rel="stylesheet" href="../assets/lab.css">
+<link rel="stylesheet" href="../assets/lab.css?v=1">
 </head>
 <body>
 %s
