@@ -50,7 +50,7 @@
 <button class="btn" id="pauseBtn" type="button">⏸ 暫停</button>
 <span>現在是：<span class="now" id="nowName">—</span></span>
 </div>
-<div class="ascii-stage"><pre id="ascii" aria-label="ASCII 字元動畫"></pre></div>
+<div class="ascii-stage" role="img" aria-label="ASCII 字元動畫：圖案由字元密度組成，調取樣與量化會改變清晰度"><pre id="ascii" aria-hidden="true"></pre></div>
 <div class="metrics" id="metrics"></div>
 <p class="note">原理：每個圖案先是一張「亮度地圖」（每個位置一個 0–1 的數字），再依亮度挑字元——越亮用越密的字（@ % #），越暗用越疏的字（. : 空格）。取樣密度決定解析度，量化階數決定亮度切多細。AI 看影像也是這樣：一堆數字，沒有「圖」。</p>
 </section>
@@ -75,9 +75,10 @@
 <script src="../assets/lab.js?v=6"></script>
 <script>
 (function(){
-var RAMP=' .:-=+*#%@';
+var RAMP=' .,:;-=+*#%@'; /* 12 種字元，對應量化上限 12 階 */
 var pre=document.getElementById('ascii');
-var shapes=[],cur=0,blend=1,prev=null,t0=performance.now(),paused=false;
+var shapes=[],cur=0,blend=1,prev=null,animT=0,lastNow=null,switchAcc=0,lastMetricKey='';
+var paused=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var mouse={x:-9,y:-9};
 function S(name,fn){shapes.push({name:name,fn:fn});}
 function blob(x,y,cx,cy,rx,ry){var dx=(x-cx)/rx,dy=(y-cy)/ry;var d=dx*dx+dy*dy;return Math.max(0,1-d);}
@@ -154,31 +155,37 @@ S('波浪干涉',function(x,y,t){
 });
 function pickRandom(){
   prev=cur;var n;do{n=Math.floor(Math.random()*shapes.length);}while(n===cur);
-  cur=n;blend=0;
+  cur=n;blend=paused?1:0;switchAcc=0;
   document.getElementById('nowName').textContent=shapes[cur].name;
 }
 document.getElementById('nowName').textContent=shapes[0].name;
 document.getElementById('nextBtn').addEventListener('click',pickRandom);
-document.getElementById('pauseBtn').addEventListener('click',function(){
-  paused=!paused;this.textContent=paused?'▶ 繼續':'⏸ 暫停';
-});
-setInterval(function(){if(!paused)pickRandom();},6000);
+var pauseBtn=document.getElementById('pauseBtn');
+function syncPauseBtn(){pauseBtn.textContent=paused?'▶ 繼續':'⏸ 暫停';}
+pauseBtn.addEventListener('click',function(){paused=!paused;syncPauseBtn();});
+syncPauseBtn();
+if(paused)document.getElementById('nowName').textContent=shapes[0].name+'（已依系統減少動態設定暫停）';
 function setMouse(e){
   var r=pre.getBoundingClientRect();
-  var cx=(e.touches?e.touches[0].clientX:e.clientX),cy=(e.touches?e.touches[0].clientY:e.clientY);
+  var cx=e.clientX,cy=e.clientY;
   mouse.x=(cx-r.left)/r.width;mouse.y=(cy-r.top)/r.height;
 }
-pre.addEventListener('mousemove',setMouse);
-pre.addEventListener('touchmove',setMouse,{passive:true});
-pre.addEventListener('mouseleave',function(){mouse.x=-9;mouse.y=-9;});
+pre.addEventListener('pointermove',setMouse);
+pre.addEventListener('pointerleave',function(){mouse.x=-9;mouse.y=-9;});
 function frame(now){
   requestAnimationFrame(frame);
-  if(paused)return;
+  var dt=lastNow===null?0:Math.min(0.05,(now-lastNow)/1000);lastNow=now;
   var cols=L.v('cols'),levels=L.v('levels'),speed=L.v('speed')/100;
   var rows=Math.round(cols*0.42);
-  var t=(now-t0)/1000*(0.3+speed*1.7);
-  if(blend<1)blend=Math.min(1,blend+0.02);
-  var fs=Math.max(6,Math.min(15,760/cols));
+  if(!paused){
+    animT+=dt*speed*2; /* 速度 0% 真的靜止，100% 約兩倍速 */
+    switchAcc+=dt;
+    if(switchAcc>=6){switchAcc=0;pickRandom();}
+    if(blend<1)blend=Math.min(1,blend+dt/0.8);
+  }
+  var t=animT;
+  var stageW=pre.parentElement.clientWidth-20;
+  var fs=Math.max(4.5,Math.min(15,stageW/(cols*0.6))); /* 等寬字寬約 0.6em，手機不裁切 */
   pre.style.fontSize=fs+'px';
   var out='';
   for(var j=0;j<rows;j++){
@@ -198,11 +205,13 @@ function frame(now){
     out+=line+'\n';
   }
   pre.textContent=out;
-  document.getElementById('metrics').innerHTML=
-    L.metric('圖案',shapes[cur].name,'每 6 秒隨機切換')+
+  var metricKey=cur+'|'+cols+'|'+levels;
+  if(metricKey!==lastMetricKey){lastMetricKey=metricKey;
+    document.getElementById('metrics').innerHTML=
+    L.metric('圖案',shapes[cur].name,'每 6 秒隨機切換（暫停時不切）')+
     L.metric('取樣格',cols+' × '+rows,(cols*rows).toLocaleString()+' 個數字')+
     L.metric('量化',levels+' 階','亮度切成 '+levels+' 種字元')+
-    L.metric('資料量',(cols*rows)+' bytes','一格一字元，未壓縮');
+    L.metric('資料量',(cols*rows).toLocaleString()+' bytes','一格一字元，未壓縮（不含換行）');}
 }
 function updateLab(){}
 L.init(updateLab);
