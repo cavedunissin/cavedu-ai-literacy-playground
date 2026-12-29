@@ -446,7 +446,7 @@ document.addEventListener("DOMContentLoaded",function(){
 (function(){
  if(!/\/labs\/[^/]+\.html$/.test(location.pathname))return;
  var s=document.createElement("script");
- s.src="../assets/fun-eggs-ai.js?v=2";
+ s.src="../assets/fun-eggs-ai.js?v=3";
  document.head.appendChild(s);
 })();
 
