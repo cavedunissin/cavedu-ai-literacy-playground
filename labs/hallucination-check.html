@@ -266,8 +266,25 @@ function renderTask(){
         t.sources.map(function(src){
           var bodyHtml = esc(src.text);
           if (snap){
-            if (src.id === 'A' && t.highlightA) bodyHtml = t.highlightA;
-            if (src.id === 'B' && t.highlightB) bodyHtml = t.highlightB;
+            var hl = src.id === 'A' ? t.highlightA : (src.id === 'B' ? t.highlightB : '');
+            if (hl){
+              var plainHl = hl.replace(/<[^>]+>/g, '').trim();
+              if (plainHl && src.text.indexOf(plainHl) !== -1 && plainHl.length < src.text.length){
+                bodyHtml = esc(src.text).replace(esc(plainHl), '<mark>' + esc(plainHl) + '</mark>');
+              } else if (plainHl && src.text.length <= plainHl.length){
+                bodyHtml = hl;
+              } else {
+                var marks = hl.match(/<mark[^>]*>([\s\S]*?)<\/mark>/gi) || [];
+                var fullEsc = esc(src.text);
+                marks.forEach(function(mk){
+                  var inner = mk.replace(/<[^>]+>/g, '');
+                  if (inner && fullEsc.indexOf(esc(inner)) !== -1){
+                    fullEsc = fullEsc.replace(esc(inner), '<mark>' + esc(inner) + '</mark>');
+                  }
+                });
+                bodyHtml = fullEsc;
+              }
+            }
           }
           return '<article class="ed-src-card">' +
             '<div class="ed-src-idx"><span>' + esc(src.title) + '</span><span>索引 ' + esc(src.id) + '</span></div>' +
@@ -346,11 +363,24 @@ function renderTask(){
   if (!snap){
     document.getElementById('edSubmit').addEventListener('click', handleSubmit);
   } else {
+    var revInp = document.getElementById('edRevInput');
+    if (revInp){
+      revInp.addEventListener('input', function(){
+        var val = revInp.value.trim();
+        if (val){
+          state.revisions[t.id] = { text: val, at: nowStamp(), draft: true };
+          document.getElementById('edRevMsg').textContent = '草稿已暫存於本回合（換題不會遺失，可按「另存修訂筆記」確認）。';
+        } else {
+          delete state.revisions[t.id];
+          document.getElementById('edRevMsg').textContent = '';
+        }
+      });
+    }
     document.getElementById('edSaveRev').addEventListener('click', function(){
       var txt = document.getElementById('edRevInput').value.trim();
       var at = nowStamp();
-      state.revisions[t.id] = { text: txt, at: at };
-      document.getElementById('edRevMsg').textContent = '已於 ' + at + ' 另存修訂筆記（首答未變動）。';
+      state.revisions[t.id] = { text: txt, at: at, draft: false };
+      document.getElementById('edRevMsg').textContent = '已於 ' + at + ' 確認另存修訂筆記（首答未變動）。';
     });
     document.getElementById('edNext').addEventListener('click', function(){
       if (state.idx < TASKS.length - 1){
@@ -467,7 +497,7 @@ function renderSummary(){
       '<thead><tr><th>版本與主張</th><th>鎖定首答</th><th>修訂筆記</th></tr></thead>' +
       '<tbody>' + rows + '</tbody>' +
     '</table>' +
-    '<label class="ed-reason-lbl" for="edDraft">交一段不超過 80 字的校刊摘要（僅留在本機）</label>' +
+    '<label class="ed-reason-lbl" for="edDraft">交一段不超過 80 字的校刊摘要（僅留在本機） <span id="edDraftCount" style="font-weight:700"></span></label>' +
     '<textarea class="ed-textarea" id="edDraft" maxlength="160" placeholder="例如：本次 AI 素養體驗營只開放 701、702 班，共有 60 人報名、54 人完成試辦；因未蒐集前後測，尚無法判斷成績變化。">' + esc(state.draft) + '</textarea>' +
     '<div class="ed-actions">' +
       '<button type="button" class="ed-btn" id="edCopyBtn">複製純文字摘要</button>' +
@@ -478,8 +508,22 @@ function renderSummary(){
     '<p id="edCopyMsg" class="note" aria-live="polite" style="margin:.45rem 0 0"></p>' +
     (state.exportShown ? '<textarea class="ed-export-box" readonly aria-label="可手動複製的純文字摘要">' + esc(buildPlainTextSummary()) + '</textarea>' : '');
 
+  function updateDraftCounter(){
+    var len = Array.from(state.draft || '').length;
+    var el = document.getElementById('edDraftCount');
+    if (!el) return;
+    if (len > 80){
+      el.style.color = '#dc2626';
+      el.textContent = '（' + len + ' / 80 字 — 已超出 ' + (len - 80) + ' 字，請精簡後再交稿）';
+    } else {
+      el.style.color = '#475569';
+      el.textContent = '（' + len + ' / 80 字）';
+    }
+  }
+  updateDraftCounter();
   document.getElementById('edDraft').addEventListener('input', function(e){
     state.draft = e.target.value;
+    updateDraftCounter();
   });
   document.getElementById('edCopyBtn').addEventListener('click', function(){
     var txt = buildPlainTextSummary();
