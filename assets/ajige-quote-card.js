@@ -3,9 +3,9 @@
    Unlock: visit 10 different labs (tracked in localStorage, shown once
    automatically; afterwards a floating button reopens it anytime).
    Quote pool: only Tseng's own 上課金句 / 人生感觸 from
-   ~/workspace/ajige-quotes/quotes.json (121 entries) — entries attributed
+   ~/workspace/ajige-quotes/quotes.json (127 entries) — entries attributed
    to others, retold quotes, and unconfirmed-authorship entries excluded.
-   Pool size: 85. Card download is rendered locally on a <canvas>. */
+   Pool size: 97. Card download is rendered locally on a <canvas>. */
 (function () {
   'use strict';
   var QUOTES = [
@@ -105,7 +105,57 @@
   "c": "幽默梗句"
  },
  {
+  "q": "流暢不等於正確：講得順，不代表講得對",
+  "s": "上課金句",
+  "c": "AI與學習態度"
+ },
+ {
+  "q": "重要數值自行重算，不要只信 AI 的答案",
+  "s": "上課金句",
+  "c": "AI與學習態度"
+ },
+ {
+  "q": "檢核：逐項核對來源，不把推論當原文",
+  "s": "上課金句",
+  "c": "AI與學習態度"
+ },
+ {
+  "q": "依題目表現安排補救，不由分數推斷人格",
+  "s": "上課金句",
+  "c": "教學哲學"
+ },
+ {
+  "q": "記憶：保留必要脈絡，不等於永遠正確",
+  "s": "上課金句",
+  "c": "AI與學習態度"
+ },
+ {
+  "q": "關掉對話框，它還在工作",
+  "s": "上課金句",
+  "c": "AI與機器人"
+ },
+ {
+  "q": "權限是你給的：看什麼、連什麼、動什麼",
+  "s": "上課金句",
+  "c": "AI與學習態度"
+ },
+ {
+  "q": "不能把草稿當發布\n不能把計畫當完成\n以網址與結果驗證",
+  "s": "上課金句",
+  "c": "解決問題"
+ },
+ {
+  "q": "AI 負責協助，教師負責判斷。",
+  "s": "上課金句",
+  "c": "教學哲學"
+ },
+ {
   "q": "有了Google之後，大家比的是誰會找資料，有了 ChatGPT 之後，比的是誰會問問題",
+  "s": "上課金句",
+  "c": "AI與學習態度"
+ },
+ {
+  "q": "不用擔心AI取代你，要擔心會用AI的人取代你",
   "s": "上課金句",
   "c": "AI與學習態度"
  },
@@ -447,6 +497,16 @@
   "q": "AI 已經很強了，真正慢的是大家還沒真的用起來。等到每個人手上都有一堆 agent 幫忙做事，缺的就不是做事的人，是知道要做什麼的人。公司以後同時管一堆機器人和 agent，真的出事，機器不會出來負責，最後還是找人——那個人要顧風險、顧法規，還要顧公司自己的 know-how。現在是 AI 興起的時代，這些問題還在等一個更好的處理方式。",
   "s": "人生感觸",
   "c": "AI與學習態度"
+ },
+ {
+  "q": "傻傻累積是我們的特色，趁機學新技術也是挺好的。",
+  "s": "人生感觸",
+  "c": "工作態度"
+ },
+ {
+  "q": "珍惜現在還有人會找我去上課，要珍惜知識還可以變現，之後都被 AI 賺走了。",
+  "s": "人生感觸",
+  "c": "工作態度"
  }
 ];
 
