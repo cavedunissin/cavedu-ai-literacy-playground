@@ -9,7 +9,13 @@
 <meta name="description" content="拿掉循序處理，整句話同時互相對焦，訓練快得多、也放大得起來。">
 <meta property="og:type" content="article">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c1d95'/%3E%3Ccircle cx='22' cy='40' r='6' fill='%23fbbf24'/%3E%3Ccircle cx='34' cy='22' r='6' fill='%23fff'/%3E%3Ccircle cx='46' cy='38' r='6' fill='%23fbbf24'/%3E%3Cpath d='M22 40L34 22L46 38' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/lab.css?v=1">
+<link rel="stylesheet" href="../assets/lab.css?v=7">
+<meta property="og:title" content="為什麼機器突然讀得懂長文章？（2017）｜AI 脈絡｜CAVEDU AI Literacy Playground">
+<meta property="og:description" content="拿掉循序處理，整句話同時互相對焦，訓練快得多、也放大得起來。">
+<meta property="og:url" content="https://cavedunissin.github.io/cavedu-ai-literacy-playground/papers/transformer.html">
+<meta property="og:image" content="https://cavedunissin.github.io/cavedu-ai-literacy-playground/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "為什麼機器突然讀得懂長文章？（2017）｜AI 脈絡｜CAVEDU AI Literacy Playground", "description": "拿掉循序處理，整句話同時互相對焦，訓練快得多、也放大得起來。", "url": "https://cavedunissin.github.io/cavedu-ai-literacy-playground/papers/transformer.html", "inLanguage": "zh-Hant", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "CAVEDU Education"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要內容</a>
@@ -32,17 +38,17 @@
 <div class="art"><svg viewBox="0 0 340 115" role="img" aria-label="示意圖"><circle cx="170" cy="55" r="16" fill="#fbbf24"/><circle cx="60" cy="25" r="9" fill="#fff"/><circle cx="60" cy="85" r="9" fill="#fff"/><circle cx="285" cy="25" r="9" fill="#fff"/><circle cx="285" cy="85" r="9" fill="#fff"/><path d="M70 30 L152 48 M70 80 L152 62 M275 30 L188 48 M275 80 L188 62" stroke="#fff" stroke-width="3" opacity=".75"/></svg></div>
 </section>
 
-<section class="block"><h2>那時候卡在哪</h2><p>處理語言的主流模型要一個詞一個詞依序讀，慢，而且長距離的關係容易遺失。想用更多算力平行加速，架構本身卻卡住。</p></section>
+<div class="triad-grid"><section class="block"><h2>那時候卡在哪</h2><p>處理語言的主流模型要一個詞一個詞依序讀，慢，而且長距離的關係容易遺失。想用更多算力平行加速，架構本身卻卡住。</p></section>
 <section class="block"><h2>關鍵一步</h2><p><strong>只用注意力：每個詞直接和句中所有詞計算關聯，全部位置可以同時處理。</strong></p>
 <p class="metaphor">生活比喻：像開會時全桌人同時聽見彼此，而不是傳話筒一個一個傳——誰跟誰有關，一眼掃完。</p></section>
-<section class="block"><h2>世界變了什麼</h2><p>Transformer 成為之後幾乎所有大型語言模型的骨架，也擴散到影像與多模態。標題說「注意力就夠了」，後來的發展大致站在這句話上。</p></section>
+<section class="block"><h2>世界變了什麼</h2><p>Transformer 成為之後幾乎所有大型語言模型的骨架，也擴散到影像與多模態。標題說「注意力就夠了」，後來的發展大致站在這句話上。</p></section></div>
 <section class="block"><h2>動手玩</h2><p>不用先讀論文，先玩這兩個 lab，感覺會先到：</p>
 <div class="lab-links"><a href="../labs/context-window.html">Context Window 會忘記 →</a><a href="../labs/next-token-prediction.html">下一個字猜猜看 →</a></div></section>
 <p class="src">路標出處：Ashish Vaswani 等（2017），NeurIPS 2017（arXiv 2017）。難度：進階。原文／官方來源：<a href="https://arxiv.org/abs/1706.03762">https://arxiv.org/abs/1706.03762</a><br>
 本頁為白話導讀，圖為自製示意，未使用論文圖文；細節與數字請以原文為準。</p>
 <p class="crumb"><a href="../papers.html">← 回時間軸看全部節點</a></p>
-<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+<footer class="site"><div class="footer-inner"><div><strong>CAVEDU Education</strong>｜六站互連：<span class="footer-links"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a><a href="../index.html">AI 素養</a><a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a><a href="https://cavedunissin.github.io/cavedu-ai-game-playground/">AI Game</a><a href="https://cavedunissin.github.io/cavedu-music-playground/">Music</a></span></div><a class="back-top" href="#main">回到頂部 ↑</a></div></footer>
 </main>
-<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

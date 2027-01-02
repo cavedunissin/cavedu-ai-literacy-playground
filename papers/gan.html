@@ -9,7 +9,13 @@
 <meta name="description" content="一個網路負責造假、一個負責抓假，互相逼對方變強。">
 <meta property="og:type" content="article">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c1d95'/%3E%3Ccircle cx='22' cy='40' r='6' fill='%23fbbf24'/%3E%3Ccircle cx='34' cy='22' r='6' fill='%23fff'/%3E%3Ccircle cx='46' cy='38' r='6' fill='%23fbbf24'/%3E%3Cpath d='M22 40L34 22L46 38' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/lab.css?v=1">
+<link rel="stylesheet" href="../assets/lab.css?v=7">
+<meta property="og:title" content="造假者和鑑定師對練，會發生什麼事？（2014）｜AI 脈絡｜CAVEDU AI Literacy Playground">
+<meta property="og:description" content="一個網路負責造假、一個負責抓假，互相逼對方變強。">
+<meta property="og:url" content="https://cavedunissin.github.io/cavedu-ai-literacy-playground/papers/gan.html">
+<meta property="og:image" content="https://cavedunissin.github.io/cavedu-ai-literacy-playground/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "造假者和鑑定師對練，會發生什麼事？（2014）｜AI 脈絡｜CAVEDU AI Literacy Playground", "description": "一個網路負責造假、一個負責抓假，互相逼對方變強。", "url": "https://cavedunissin.github.io/cavedu-ai-literacy-playground/papers/gan.html", "inLanguage": "zh-Hant", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "CAVEDU Education"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要內容</a>
@@ -53,17 +59,17 @@ ixEl('ixm').innerHTML=ixMetric('對練',n+' 千輪','兩邊一起進步')
 +ixMetric('提醒','造假成本下降','查證要跟上');}
 ixBind('rounds',draw);
 </script>
-<section class="block"><h2>那時候卡在哪</h2><p>讓模型「生成」像真的資料很難：直接教它背分佈的數學太複雜，生成的東西總是糊糊的、不像樣。</p></section>
+<div class="triad-grid"><section class="block"><h2>那時候卡在哪</h2><p>讓模型「生成」像真的資料很難：直接教它背分佈的數學太複雜，生成的東西總是糊糊的、不像樣。</p></section>
 <section class="block"><h2>關鍵一步</h2><p><strong>不直接定義什麼叫像，把問題變成對抗遊戲：生成器想騙過判別器，判別器想抓出假貨，兩邊一起進步。</strong></p>
 <p class="metaphor">生活比喻：像假鈔集團和驗鈔員互相進化：驗鈔員越厲害，假鈔就做得越真；假鈔越真，驗鈔員被迫再升級。</p></section>
-<section class="block"><h2>世界變了什麼</h2><p>GAN 讓影像生成第一次看起來像回事，後來的人臉生成、影像修復都受它影響。它也提前示警：造假的成本會越來越低，查證要跟上。</p></section>
+<section class="block"><h2>世界變了什麼</h2><p>GAN 讓影像生成第一次看起來像回事，後來的人臉生成、影像修復都受它影響。它也提前示警：造假的成本會越來越低，查證要跟上。</p></section></div>
 <section class="block"><h2>動手玩</h2><p>不用先讀論文，先玩這兩個 lab，感覺會先到：</p>
 <div class="lab-links"><a href="../labs/deepfake-verification.html">深偽查證流程 →</a><a href="../labs/hallucination-check.html">幻覺與引用查證 →</a></div></section>
 <p class="src">路標出處：Ian J. Goodfellow 等（2014），NeurIPS 2014（arXiv 2014）。難度：進階。原文／官方來源：<a href="https://arxiv.org/abs/1406.2661">https://arxiv.org/abs/1406.2661</a><br>
 本頁為白話導讀，圖為自製示意，未使用論文圖文；細節與數字請以原文為準。</p>
 <p class="crumb"><a href="../papers.html">← 回時間軸看全部節點</a></p>
-<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+<footer class="site"><div class="footer-inner"><div><strong>CAVEDU Education</strong>｜六站互連：<span class="footer-links"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a><a href="../index.html">AI 素養</a><a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a><a href="https://cavedunissin.github.io/cavedu-ai-game-playground/">AI Game</a><a href="https://cavedunissin.github.io/cavedu-music-playground/">Music</a></span></div><a class="back-top" href="#main">回到頂部 ↑</a></div></footer>
 </main>
-<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

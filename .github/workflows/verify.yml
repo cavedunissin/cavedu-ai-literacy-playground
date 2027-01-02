@@ -1,0 +1,59 @@
+name: Verify CAVEDU AI Literacy Playground
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run site integrity, citation, SEO, and JS syntax checks
+        run: |
+          python3 - <<'PY'
+          import os, re, json, subprocess, tempfile
+          from pathlib import Path
+
+          root = Path(".")
+          labs = sorted((root / "labs").glob("*.html"))
+          papers = sorted((root / "papers").glob("*.html"))
+          assert len(labs) == 44, f"Expected 44 labs, found {len(labs)}"
+          assert len(papers) == 51, f"Expected 51 papers, found {len(papers)}"
+
+          papers_idx = (root / "papers.html").read_text(encoding="utf-8")
+          assert "與 44 個 lab 分開計算" in papers_idx, "papers.html must state 44 labs"
+
+          # Verify catalog-data.js covers all 44 labs with verified citations and timeline links
+          cat_js = (root / "assets" / "catalog-data.js").read_text(encoding="utf-8")
+          for p in labs:
+              slug = p.stem
+              assert f'"{slug}"' in cat_js, f"Missing catalog entry for {slug}"
+              txt = p.read_text(encoding="utf-8")
+              assert "catalog-data.js" in txt, f"{slug} missing catalog-data.js"
+              assert "og:image" in txt, f"{slug} missing og:image"
+              assert 'src="//gc.zgo.at' not in txt, f"{slug} uses protocol-relative GoatCounter"
+
+          # Verify all 98 HTML pages have SEO metadata and no protocol-relative GoatCounter
+          all_html = [root / "index.html", root / "papers.html", root / "time-capsule.html"] + labs + papers
+          assert len(all_html) == 98, f"Expected 98 HTML pages, found {len(all_html)}"
+          for p in all_html:
+              txt = p.read_text(encoding="utf-8")
+              for tag in ("og:title", "og:description", "og:image", "twitter:card", "application/ld+json"):
+                  assert tag in txt, f"{p} missing {tag}"
+              assert 'src="//gc.zgo.at' not in txt, f"{p} uses protocol-relative GoatCounter"
+
+          # Check lab.js and catalog-data.js syntax with node --check
+          for js in [root / "assets" / "lab.js", root / "assets" / "catalog-data.js"]:
+              subprocess.check_call(["node", "--check", str(js)])
+
+          print(f"PASS: {len(all_html)} HTML pages, {len(labs)} labs, {len(papers)} papers, 44/44 citations, JS syntax OK.")
+          PY

@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>阿吉的 AI 時間膠囊｜CAVEDU AI Literacy Playground</title>
 <meta name="description" content="1956 → 2026，每個年代一句阿吉說。最後一格 2027 留給你寫。">
+<link rel="stylesheet" href="assets/lab.css?v=7">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c1d95'/%3E%3Ccircle cx='22' cy='40' r='6' fill='%23fbbf24'/%3E%3Ccircle cx='34' cy='22' r='6' fill='%23fff'/%3E%3Ccircle cx='46' cy='38' r='6' fill='%23fbbf24'/%3E%3Cpath d='M22 40L34 22L46 38' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
@@ -34,8 +35,16 @@ footer.tc-foot a{color:#ffd166;text-decoration:none;font-weight:700}
 footer.tc-foot a:hover{text-decoration:underline}
 @media(max-width:640px){h1{font-size:1.62rem}header{padding:32px 16px 26px}}
 </style>
+<meta property="og:title" content="阿吉的 AI 時間膠囊｜CAVEDU AI Literacy Playground">
+<meta property="og:description" content="1956 → 2026，每個年代一句阿吉說。最後一格 2027 留給你寫。">
+<meta property="og:url" content="https://cavedunissin.github.io/cavedu-ai-literacy-playground/time-capsule.html">
+<meta property="og:image" content="https://cavedunissin.github.io/cavedu-ai-literacy-playground/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "阿吉的 AI 時間膠囊｜CAVEDU AI Literacy Playground", "description": "1956 → 2026，每個年代一句阿吉說。最後一格 2027 留給你寫。", "url": "https://cavedunissin.github.io/cavedu-ai-literacy-playground/time-capsule.html", "inLanguage": "zh-Hant", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "CAVEDU Education"}}</script>
 </head>
 <body id="top">
+<a class="skip-link" href="#wrap">跳到主要內容</a>
+<header class="topbar"><nav aria-label="CAVEDU 系列網站"><span class="brand">CAVEDU Playground</span><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a><a href="index.html" aria-current="page">AI 素養</a><a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a><a href="https://cavedunissin.github.io/cavedu-ai-game-playground/">AI Game</a><a href="https://cavedunissin.github.io/cavedu-music-playground/">Music</a></nav></header>
 <div class="tc-nav"><nav aria-label="時間膠囊導覽">
 <a href="index.html">← 回 AI Literacy Playground 首頁</a>
 <span class="nav-links"><a href="papers.html">AI 脈絡時間軸 →</a></span>
@@ -65,5 +74,5 @@ eras.forEach(([y,t,q])=>{w.innerHTML+=`<section class="era"><div class="year">${
 w.innerHTML+=`<section class="era"><div class="year">2027</div><h2>這一格留白，給你寫</h2><p>你預測 2027 年 AI 會做到什麼？寫下來，封進膠囊。</p><textarea id="pred" aria-label="2027 年預測" placeholder="我預測 2027 年…"></textarea><p><button type="button" onclick="save()">封進時間膠囊 🔒</button></p><p class="note" id="msg">只存在你這台裝置的瀏覽器，不上傳。</p></section>`;
 const old=localStorage.getItem('capsule2027');if(old){document.getElementById('pred').value=old;document.getElementById('msg').textContent='膠囊裡已有你的預測，可修改後重新封存。'}
 function save(){localStorage.setItem('capsule2027',document.getElementById('pred').value);document.getElementById('msg').textContent='封好了 🔒 明年回來看你猜中沒。'}
-</script><script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</script><script data-goatcounter="https://cavedu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>

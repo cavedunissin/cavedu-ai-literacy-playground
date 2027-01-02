@@ -11,7 +11,11 @@
 <meta property="og:title" content="分布形狀：平均藏了什麼｜CAVEDU AI Literacy Playground">
 <meta property="og:description" content="調偏斜程度，看同一平均、完全不同的世界。">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c1d95'/%3E%3Ccircle cx='22' cy='40' r='6' fill='%23fbbf24'/%3E%3Ccircle cx='34' cy='22' r='6' fill='%23fff'/%3E%3Ccircle cx='46' cy='38' r='6' fill='%23fbbf24'/%3E%3Cpath d='M22 40L34 22L46 38' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/lab.css?v=1">
+<link rel="stylesheet" href="../assets/lab.css?v=7">
+<meta property="og:url" content="https://cavedunissin.github.io/cavedu-ai-literacy-playground/labs/distribution-shape.html">
+<meta property="og:image" content="https://cavedunissin.github.io/cavedu-ai-literacy-playground/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "分布形狀：平均藏了什麼｜CAVEDU AI Literacy Playground", "description": "調偏斜程度，看同一平均、完全不同的世界。", "url": "https://cavedunissin.github.io/cavedu-ai-literacy-playground/labs/distribution-shape.html", "inLanguage": "zh-Hant", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "CAVEDU Education"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要內容</a>
@@ -54,9 +58,10 @@
 <p class="closing">先看分布，再談平均。</p>
 <section class="related" aria-label="相關實驗室" style="margin:1.2rem 0"><h2 style="color:#4c1d95;font-size:1.15rem">相關實驗室</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem"><a href="regression-to-mean.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>回歸平均：神奇療法？</b><br><span style="color:#5b4b6b;font-size:.92rem">最差的一次之後通常變好，不必是療法有效。</span></a><a href="sampling-bias.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>抽樣偏差：問誰決定答案</b><br><span style="color:#5b4b6b;font-size:.92rem">只問方便問到的人，民調結果偏多少。</span></a><a href="error-bars.html" style="display:block;padding:.8rem 1rem;border:1px solid #e3d9ef;border-radius:12px;background:#fffdf8;text-decoration:none;color:#241533"><b>誤差線：數字不是一個點</b><br><span style="color:#5b4b6b;font-size:.92rem">拉樣本數，看信賴區間怎麼縮小。</span></a></div></section>
 <p class="crumb"><a href="../index.html">← 回首頁看全部 lab</a>　<a href="../papers.html">AI 脈絡時間軸 →</a></p>
-<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+<footer class="site"><div class="footer-inner"><div><strong>CAVEDU Education</strong>｜六站互連：<span class="footer-links"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a><a href="../index.html">AI 素養</a><a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a><a href="https://cavedunissin.github.io/cavedu-ai-game-playground/">AI Game</a><a href="https://cavedunissin.github.io/cavedu-music-playground/">Music</a></span></div><a class="back-top" href="#main">回到頂部 ↑</a></div></footer>
 </main>
-<script src="../assets/lab.js?v=6"></script>
+<script src="../assets/catalog-data.js?v=7"></script>
+<script src="../assets/lab.js?v=7"></script>
 <script>
 function updateLab(){var shape=L.s('shape'),sd=L.v('sd');var r=L.rng(11),xs=[];
   for(var i=0;i<600;i++){var x;if(shape==='normal')x=70+L.gauss(r)*sd;
@@ -83,6 +88,6 @@ function updateLab(){var shape=L.s('shape'),sd=L.v('sd');var r=L.rng(11),xs=[];
   L.el('metrics').innerHTML=L.metric('平均',L.fmt(mean,1),'')+L.metric('中位數',L.fmt(med,1),'')+L.metric('形狀',{normal:'常態',skew:'右偏長尾',bimodal:'雙峰'}[shape],'')+L.metric('標準差 σ',L.fmt(sdReal,1),'分')+L.metric('±1σ 內',L.fmt(in1,0),'%')+L.metric('±2σ 內',L.fmt(in2,0),'%');}
   L.init(updateLab);
 </script>
-<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -30,6 +30,7 @@ STANDALONE_LAB_SLUGS = [
     "distribution-shape",
     "regression-to-mean",
     "model-scaling",
+    "ascii-animation",
 ]
 STANDALONE_PAGES = ["time-capsule.html"]
 # 已升級為獨立互動架構（Evidence Desk），預設受保護不被舊模板覆寫
@@ -3175,7 +3176,7 @@ __TOPBAR__
 <section id="labs-section" aria-label="互動 Lab 列表">
 <div class="toolbar-wrap">
 <div class="toolbar-top">
-<p class="showing" id="showing" aria-live="polite">顯示 43 / 43 個 lab</p>
+<p class="showing" id="showing" aria-live="polite">顯示 44 / 44 個 lab</p>
 <div class="search">
 <input type="search" id="search" placeholder="搜尋 lab（標題、關鍵字或主題）" aria-label="搜尋 lab">
 <button type="button" class="search-clear" id="clearSearch" aria-label="清除搜尋">×</button>
@@ -3838,8 +3839,7 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             f.write(content)
         print("wrote", os.path.relpath(path, ROOT))
-    write(os.path.join(ROOT, "assets", "lab.css"), CSS.strip() + "\n")
-    write(os.path.join(ROOT, "assets", "lab.js"), LAB_JS.strip() + "\n")
+    # assets/lab.css and assets/lab.js are standalone source-of-truth files (v7) and are NOT overwritten here.
     write(os.path.join(ROOT, "index.html"), render_index())
     for l in LABS:
         if l["slug"] in PROTECTED_LAB_SLUGS:

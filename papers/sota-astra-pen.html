@@ -9,7 +9,13 @@
 <meta name="description" content="把紙與筆尖遮住、只拍手與筆桿，最新多模態模型能從傾斜軌跡與摩擦聲反推寫了什麼——多數是社群示範，未經獨立實驗室驗證。">
 <meta property="og:type" content="article">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c1d95'/%3E%3Ccircle cx='22' cy='40' r='6' fill='%23fbbf24'/%3E%3Ccircle cx='34' cy='22' r='6' fill='%23fff'/%3E%3Ccircle cx='46' cy='38' r='6' fill='%23fbbf24'/%3E%3Cpath d='M22 40L34 22L46 38' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/lab.css?v=1">
+<link rel="stylesheet" href="../assets/lab.css?v=7">
+<meta property="og:title" content="只看筆桿傾斜，AI 能猜出你在寫什麼字？（2026）｜AI 脈絡｜CAVEDU AI Literacy Playground">
+<meta property="og:description" content="把紙與筆尖遮住、只拍手與筆桿，最新多模態模型能從傾斜軌跡與摩擦聲反推寫了什麼——多數是社群示範，未經獨立實驗室驗證。">
+<meta property="og:url" content="https://cavedunissin.github.io/cavedu-ai-literacy-playground/papers/sota-astra-pen.html">
+<meta property="og:image" content="https://cavedunissin.github.io/cavedu-ai-literacy-playground/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "只看筆桿傾斜，AI 能猜出你在寫什麼字？（2026）｜AI 脈絡｜CAVEDU AI Literacy Playground", "description": "把紙與筆尖遮住、只拍手與筆桿，最新多模態模型能從傾斜軌跡與摩擦聲反推寫了什麼——多數是社群示範，未經獨立實驗室驗證。", "url": "https://cavedunissin.github.io/cavedu-ai-literacy-playground/papers/sota-astra-pen.html", "inLanguage": "zh-Hant", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "CAVEDU Education"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要內容</a>
@@ -27,6 +33,7 @@
 <section class="paper-hero" style="background:#be185d">
 <div class="yr">2026</div>
 <h1>只看筆桿傾斜，AI 能猜出你在寫什麼字？</h1>
+<span class="media-case-badge">🔍 媒體識讀查證案例（社群爆紅影片剖析）</span>
 <p class="en">路標：GPT-6.3 Astra 筆桿判字示範（2026 年 12 月，社群實測）｜開源、代理與算帳 2023–</p>
 
 <div class="art"><svg viewBox="0 0 340 115" role="img" aria-label="示意圖"><path d="M120 95 L215 18 L238 38 L150 105 L112 112Z" fill="#fbbf24" stroke="#2e1065" stroke-width="3" stroke-linejoin="round"/><path d="M215 18 L238 38 L226 50 L203 30Z" fill="#2e1065"/><path d="M60 102 Q110 82 160 100 T290 96" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 10"/></svg></div>
@@ -54,17 +61,16 @@ ixEl('ixm').innerHTML=ixMetric('傾斜角度',ixV('tilt')+'°','筆桿看得到�
 +ixMetric('證據等級','社群示範','非官方 benchmark');}
 ixBind('tilt',draw);
 </script>
-<section class="block"><h2>那時候卡在哪</h2><p>2026 年 12 月 GPT-6.3 Astra 發表後，網路上出現一波「間諜電影」式示範：遮住紙面猜手寫字、聽鍵盤聲猜按鍵。問題是：這是真能力，還是挑過的影片？</p></section>
+<div class="triad-grid"><section class="block"><h2>那時候卡在哪</h2><p>2026 年 12 月 GPT-6.3 Astra 發表後，網路上出現一波「間諜電影」式示範：遮住紙面猜手寫字、聽鍵盤聲猜按鍵。問題是：這是真能力，還是挑過的影片？</p></section>
 <section class="block"><h2>關鍵一步</h2><p><strong>原理不玄：筆桿角度變化能反推筆尖軌跡，摩擦聲能判斷筆尖何時觸紙，再加上語言模型猜最可能的詞。第三方實測（2026-12-17）用 12 段遮住筆尖的影片測試，Astra 全對、開源工具 PenReader 對一半；但原始示範多為單支自選影片、無成功率統計，獨立驗證仍不足。</strong></p>
 <p class="metaphor">生活比喻：像隔著門聽腳步聲猜誰走過去：線索一直都在，只是以前沒人（也沒機器）能同時聽這麼細、算這麼快。</p></section>
-<section class="block"><h2>世界變了什麼</h2><p>這類 SOTA 示範的正確讀法：能力方向是真的（多模態感知越來越細），數字要打折（示範不等於 benchmark）。同時它也是隱私提醒——你以為沒拍到的東西，模型可能推得出來。</p></section>
+<section class="block"><h2>世界變了什麼</h2><p>這類 SOTA 示範的正確讀法：能力方向是真的（多模態感知越來越細），數字要打折（示範不等於 benchmark）。同時它也是隱私提醒——你以為沒拍到的東西，模型可能推得出來。</p></section></div>
 <section class="block"><h2>動手玩</h2><p>不用先讀論文，先玩這兩個 lab，感覺會先到：</p>
 <div class="lab-links"><a href="../labs/deepfake-verification.html">深偽查證流程 →</a><a href="../labs/speech-noise.html">語音辨識與噪音 →</a></div></section>
-<p class="src">路標出處：社群使用者示範與第三方實測（非官方 benchmark）（2026），2026-12-11 GPT-6.3 Astra 發表後社群示範。難度：入門。原文／官方來源：<a href="https://maxintel.org/astra-viral-osint-demos-tested-2026.html">https://maxintel.org/astra-viral-osint-demos-tested-2026.html</a><br>
-本頁為白話導讀，圖為自製示意，未使用論文圖文；細節與數字請以原文為準。</p>
+<p class="src">路標出處：旁道攻擊與手寫聲學推論同儕審查文獻：Yu, T., Jin, H., &amp; Nahrstedt, K. (2016), <em>WritingHacker: Audio-Based Eavesdropping of Handwriting via Mobile Devices</em>, ACM UbiComp (<a href="https://doi.org/10.1145/2971648.2971681" target="_blank" rel="noopener">doi:10.1145/2971648.2971681</a>)；Harrison, J., Toreini, E., &amp; Mehrnezhad, M. (2023), <em>A Practical Deep Learning-Based Acoustic Side Channel Attack on Keyboards</em>, IEEE EuroS&amp;P Workshops (<a href="https://doi.org/10.1109/EuroSPW59978.2023.00034" target="_blank" rel="noopener">doi:10.1109/EuroSPW59978.2023.00034</a>)。<br>本頁為白話導讀，圖為自製示意，未使用論文圖文；細節與數字請以原文為準。</p>
 <p class="crumb"><a href="../papers.html">← 回時間軸看全部節點</a></p>
-<footer class="site"><p>CAVEDU Education｜AI Literacy Playground：看懂 AI、查證 AI、安全地用 AI。</p></footer>
+<footer class="site"><div class="footer-inner"><div><strong>CAVEDU Education</strong>｜六站互連：<span class="footer-links"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a><a href="../index.html">AI 素養</a><a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a><a href="https://cavedunissin.github.io/cavedu-ai-game-playground/">AI Game</a><a href="https://cavedunissin.github.io/cavedu-music-playground/">Music</a></span></div><a class="back-top" href="#main">回到頂部 ↑</a></div></footer>
 </main>
-<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
